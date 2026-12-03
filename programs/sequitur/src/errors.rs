@@ -24,4 +24,6 @@ pub enum SequiturError {
     ZeroOutput,
     #[msg("Unauthorized authority")]
     Unauthorized,
+    #[msg("Output below the trader's minimum (slippage)")]
+    SlippageExceeded,
 }

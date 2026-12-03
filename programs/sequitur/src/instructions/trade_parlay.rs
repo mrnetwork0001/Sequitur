@@ -182,12 +182,14 @@ pub fn handler(
             token_program: ctx.accounts.token_program.to_account_info(),
         },
         swap_a_in,
-        min_a_out,
+        // Slippage is enforced on the total A stake below, not the inner swap leg.
+        1,
         !condition_yes,
         user_active_cond,
     )?;
     let total_cond_stake = user_active_cond.amount.saturating_sub(active_before);
     require!(total_cond_stake > 0, SequiturError::ZeroOutput);
+    require!(total_cond_stake >= min_a_out, SequiturError::SlippageExceeded);
 
     // Step 3: Deploy full amplified A stake into Market B | condition.
     let (wanted_b, unwanted_b) = if target_b_yes {
@@ -235,12 +237,14 @@ pub fn handler(
             token_program: ctx.accounts.token_program.to_account_info(),
         },
         swap_b_in,
-        min_b_out,
+        // Slippage is enforced on the total B shares below, not the inner swap leg.
+        1,
         !target_b_yes,
         wanted_b,
     )?;
     let total_b_out = wanted_b.amount.saturating_sub(wanted_before);
     require!(swapped_b_out > 0 && total_b_out > 0, SequiturError::ZeroOutput);
+    require!(total_b_out >= min_b_out, SequiturError::SlippageExceeded);
 
     let pair = &mut ctx.accounts.pair;
     pair.total_parlay_volume = pair

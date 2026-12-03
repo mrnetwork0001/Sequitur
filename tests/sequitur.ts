@@ -512,6 +512,65 @@ describe("Sequitur Conditional Prediction Markets", () => {
     );
     assert.isAbove(aliceBYesHeld, tradeAmount * 1.25);
 
+    // 5b. Slippage guard applies to the TOTAL B shares received, not just the
+    // inner swap leg. Uses the authority wallet so Alice's balances are untouched.
+    // authAYes / authANo were created during market setup above.
+    const authBYes = await createAssociatedTokenAccountIdempotent(
+      provider.connection, authority, mBGivenA.yesMint, authority.publicKey
+    );
+    const authBNo = await createAssociatedTokenAccountIdempotent(
+      provider.connection, authority, mBGivenA.noMint, authority.publicKey
+    );
+    const slipTrade = (minBOut: number) =>
+      sequitur.methods
+        .tradeIfThen(new BN(10 * 1_000_000), true, true, new BN(minBOut))
+        .accountsStrict({
+          user: authority.publicKey,
+          pair: pairPda,
+          marketA: mA.market,
+          poolA: mA.pool,
+          aCollateralReserve: mA.collateralReserve,
+          aYesMint: mA.yesMint,
+          aNoMint: mA.noMint,
+          userUsdc: authUsdc,
+          userAYes: authAYes,
+          userANo: authANo,
+          collateralMint: usdcMint,
+          marketB: mBGivenA.market,
+          poolB: mBGivenA.pool,
+          bCollateralReserve: mBGivenA.collateralReserve,
+          bYesReserve: mBGivenA.yesReserve,
+          bNoReserve: mBGivenA.noReserve,
+          bYesMint: mBGivenA.yesMint,
+          bNoMint: mBGivenA.noMint,
+          userBYes: authBYes,
+          userBNo: authBNo,
+          pmAmmProgram: PM_AMM_ID,
+          tokenProgram: TOKEN_PROGRAM_ID,
+          collateralTokenProgram: TOKEN_PROGRAM_ID,
+        })
+        .preInstructions([
+          ComputeBudgetProgram.setComputeUnitLimit({ units: 1_200_000 }),
+        ])
+        .rpc({ commitment: "confirmed" });
+
+    let slippageReverted = false;
+    try {
+      await slipTrade(10_000 * 1_000_000); // impossible: 10k shares for $10
+    } catch (err) {
+      slippageReverted = String(err).includes("SlippageExceeded");
+    }
+    assert.isTrue(slippageReverted, "unreachable min_b_out must revert with SlippageExceeded");
+
+    // $10 buys ~13.4 shares in total, but the inner swap leg alone is only ~3.4.
+    // A floor of 12 shares must pass (it failed when the floor applied to the swap leg).
+    const authBYesBefore = Number((await getAccount(provider.connection, authBYes)).amount);
+    await slipTrade(12 * 1_000_000);
+    const authSharesOut =
+      Number((await getAccount(provider.connection, authBYes)).amount) - authBYesBefore;
+    console.log(`  Slippage guard: $10 trade with 12-share floor filled ${(authSharesOut / 1e6).toFixed(2)} shares`);
+    assert.isAtLeast(authSharesOut, 12 * 1_000_000);
+
     // 6. Bob executes Correlated Parlay (A=YES AND B=YES) with 100 USDC
     const bobAYes = await createAssociatedTokenAccountIdempotent(
       provider.connection,

@@ -208,12 +208,15 @@ pub fn handler(
             token_program: ctx.accounts.token_program.to_account_info(),
         },
         swap_in,
-        min_b_out,
+        // The inner swap only produces part of the position; slippage is
+        // enforced below on the total B shares the trader ends up with.
+        1,
         !target_b_yes,
         wanted_b,
     )?;
     let total_b_out = wanted_b.amount.saturating_sub(wanted_before);
     require!(swapped_out > 0 && total_b_out > 0, SequiturError::ZeroOutput);
+    require!(total_b_out >= min_b_out, SequiturError::SlippageExceeded);
 
     let pair = &mut ctx.accounts.pair;
     pair.total_protected_volume = pair
