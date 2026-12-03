@@ -1,0 +1,25 @@
+[toolchain]
+anchor_version = "0.31.1"
+package_manager = "npm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+pm_amm = "JB4K7Uv6vJg3jtJ1Fmq6gdfJSRQQd7XZ7iWFGrReBAvM"
+sequitur = "7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp"
+
+[programs.devnet]
+pm_amm = "JB4K7Uv6vJg3jtJ1Fmq6gdfJSRQQd7XZ7iWFGrReBAvM"
+sequitur = "7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "npx tsx ./node_modules/.bin/mocha -t 1000000 tests/**/*.ts"
