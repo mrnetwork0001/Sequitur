@@ -1,0 +1,1086 @@
+{
+  "address": "7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp",
+  "metadata": {
+    "name": "sequitur",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Sequitur — Conditional Prediction Markets & Causality Layer on Solana pm-AMM"
+  },
+  "instructions": [
+    {
+      "name": "create_conditional_pair",
+      "docs": [
+        "Link Event A, B|A=YES, B|A=NO (and optional standalone B) pm-AMM markets into a Causal Pair."
+      ],
+      "discriminator": [
+        226,
+        208,
+        206,
+        227,
+        215,
+        164,
+        97,
+        123
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "registry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  113,
+                  117,
+                  105,
+                  116,
+                  117,
+                  114,
+                  95,
+                  114,
+                  101,
+                  103,
+                  105,
+                  115,
+                  116,
+                  114,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pair",
+          "writable": true
+        },
+        {
+          "name": "market_a",
+          "docs": [
+            "Base Event A pm-AMM market (collateral = USDC/USDG)."
+          ]
+        },
+        {
+          "name": "market_b_given_a",
+          "docs": [
+            "Conditional market B | A=YES (collateral = market_a.yes_mint)."
+          ]
+        },
+        {
+          "name": "market_b_given_not_a",
+          "docs": [
+            "Conditional market B | A=NO (collateral = market_a.no_mint)."
+          ]
+        },
+        {
+          "name": "market_b_unconditional",
+          "docs": [
+            "Optional standalone Market B (collateral = USDC/USDG) for Bayes arbitrage comparison."
+          ],
+          "optional": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "event_a_title",
+          "type": "string"
+        },
+        {
+          "name": "event_b_title",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "initialize_registry",
+      "docs": [
+        "Initialize the global Sequitur pair registry."
+      ],
+      "discriminator": [
+        189,
+        181,
+        20,
+        17,
+        174,
+        57,
+        249,
+        59
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "registry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  113,
+                  117,
+                  105,
+                  116,
+                  117,
+                  114,
+                  95,
+                  114,
+                  101,
+                  103,
+                  105,
+                  115,
+                  116,
+                  114,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "redeem_conditional_win",
+      "docs": [
+        "One-click redemption across both resolved Market B|condition and Market A directly into USDC."
+      ],
+      "discriminator": [
+        178,
+        234,
+        163,
+        52,
+        48,
+        238,
+        210,
+        39
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "pair"
+        },
+        {
+          "name": "market_a"
+        },
+        {
+          "name": "pool_a",
+          "writable": true
+        },
+        {
+          "name": "a_collateral_reserve",
+          "writable": true
+        },
+        {
+          "name": "a_yes_reserve"
+        },
+        {
+          "name": "a_no_reserve"
+        },
+        {
+          "name": "a_yes_mint",
+          "writable": true
+        },
+        {
+          "name": "a_no_mint",
+          "writable": true
+        },
+        {
+          "name": "user_usdc",
+          "writable": true
+        },
+        {
+          "name": "user_a_yes",
+          "writable": true
+        },
+        {
+          "name": "user_a_no",
+          "writable": true
+        },
+        {
+          "name": "collateral_mint"
+        },
+        {
+          "name": "market_b"
+        },
+        {
+          "name": "pool_b",
+          "writable": true
+        },
+        {
+          "name": "b_collateral_reserve",
+          "writable": true
+        },
+        {
+          "name": "b_yes_reserve"
+        },
+        {
+          "name": "b_no_reserve"
+        },
+        {
+          "name": "b_yes_mint",
+          "writable": true
+        },
+        {
+          "name": "b_no_mint",
+          "writable": true
+        },
+        {
+          "name": "user_b_yes",
+          "writable": true
+        },
+        {
+          "name": "user_b_no",
+          "writable": true
+        },
+        {
+          "name": "pm_amm_program",
+          "address": "JB4K7Uv6vJg3jtJ1Fmq6gdfJSRQQd7XZ7iWFGrReBAvM"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "collateral_token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "condition_yes",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "trade_if_then",
+      "docs": [
+        "Protected IF A -> THEN B bet: splits USDC into A_YES + A_NO, keeps the refund leg,",
+        "and deploys the active conditional leg into Market B|condition in one atomic tx."
+      ],
+      "discriminator": [
+        160,
+        189,
+        185,
+        134,
+        176,
+        16,
+        61,
+        158
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "pair",
+          "writable": true
+        },
+        {
+          "name": "market_a"
+        },
+        {
+          "name": "pool_a",
+          "writable": true
+        },
+        {
+          "name": "a_collateral_reserve",
+          "writable": true
+        },
+        {
+          "name": "a_yes_mint",
+          "writable": true
+        },
+        {
+          "name": "a_no_mint",
+          "writable": true
+        },
+        {
+          "name": "user_usdc",
+          "writable": true
+        },
+        {
+          "name": "user_a_yes",
+          "writable": true
+        },
+        {
+          "name": "user_a_no",
+          "writable": true
+        },
+        {
+          "name": "collateral_mint"
+        },
+        {
+          "name": "market_b"
+        },
+        {
+          "name": "pool_b",
+          "writable": true
+        },
+        {
+          "name": "b_collateral_reserve",
+          "writable": true
+        },
+        {
+          "name": "b_yes_reserve",
+          "writable": true
+        },
+        {
+          "name": "b_no_reserve",
+          "writable": true
+        },
+        {
+          "name": "b_yes_mint",
+          "writable": true
+        },
+        {
+          "name": "b_no_mint",
+          "writable": true
+        },
+        {
+          "name": "user_b_yes",
+          "writable": true
+        },
+        {
+          "name": "user_b_no",
+          "writable": true
+        },
+        {
+          "name": "pm_amm_program",
+          "address": "JB4K7Uv6vJg3jtJ1Fmq6gdfJSRQQd7XZ7iWFGrReBAvM"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "collateral_token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount_usdc",
+          "type": "u64"
+        },
+        {
+          "name": "condition_yes",
+          "type": "bool"
+        },
+        {
+          "name": "target_b_yes",
+          "type": "bool"
+        },
+        {
+          "name": "min_b_out",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "trade_parlay",
+      "docs": [
+        "Correlated Parlay (A AND B) priced at P(A)*P(B|A): converts both A legs into the chosen A branch",
+        "and deploys 100% into Market B|condition in one atomic tx."
+      ],
+      "discriminator": [
+        183,
+        127,
+        19,
+        38,
+        162,
+        177,
+        160,
+        13
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "pair",
+          "writable": true
+        },
+        {
+          "name": "market_a"
+        },
+        {
+          "name": "pool_a",
+          "writable": true
+        },
+        {
+          "name": "a_collateral_reserve",
+          "writable": true
+        },
+        {
+          "name": "a_yes_reserve",
+          "writable": true
+        },
+        {
+          "name": "a_no_reserve",
+          "writable": true
+        },
+        {
+          "name": "a_yes_mint",
+          "writable": true
+        },
+        {
+          "name": "a_no_mint",
+          "writable": true
+        },
+        {
+          "name": "user_usdc",
+          "writable": true
+        },
+        {
+          "name": "user_a_yes",
+          "writable": true
+        },
+        {
+          "name": "user_a_no",
+          "writable": true
+        },
+        {
+          "name": "collateral_mint"
+        },
+        {
+          "name": "market_b"
+        },
+        {
+          "name": "pool_b",
+          "writable": true
+        },
+        {
+          "name": "b_collateral_reserve",
+          "writable": true
+        },
+        {
+          "name": "b_yes_reserve",
+          "writable": true
+        },
+        {
+          "name": "b_no_reserve",
+          "writable": true
+        },
+        {
+          "name": "b_yes_mint",
+          "writable": true
+        },
+        {
+          "name": "b_no_mint",
+          "writable": true
+        },
+        {
+          "name": "user_b_yes",
+          "writable": true
+        },
+        {
+          "name": "user_b_no",
+          "writable": true
+        },
+        {
+          "name": "pm_amm_program",
+          "address": "JB4K7Uv6vJg3jtJ1Fmq6gdfJSRQQd7XZ7iWFGrReBAvM"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "collateral_token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount_usdc",
+          "type": "u64"
+        },
+        {
+          "name": "condition_yes",
+          "type": "bool"
+        },
+        {
+          "name": "target_b_yes",
+          "type": "bool"
+        },
+        {
+          "name": "min_a_out",
+          "type": "u64"
+        },
+        {
+          "name": "min_b_out",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ConditionalPair",
+      "discriminator": [
+        127,
+        148,
+        221,
+        32,
+        51,
+        89,
+        76,
+        175
+      ]
+    },
+    {
+      "name": "Market",
+      "discriminator": [
+        219,
+        190,
+        213,
+        55,
+        0,
+        227,
+        198,
+        154
+      ]
+    },
+    {
+      "name": "Pool",
+      "discriminator": [
+        241,
+        154,
+        109,
+        4,
+        17,
+        177,
+        109,
+        188
+      ]
+    },
+    {
+      "name": "SequiturRegistry",
+      "discriminator": [
+        250,
+        6,
+        173,
+        80,
+        103,
+        255,
+        148,
+        96
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "ConditionalTradeExecuted",
+      "discriminator": [
+        27,
+        81,
+        156,
+        227,
+        113,
+        165,
+        178,
+        176
+      ]
+    },
+    {
+      "name": "ConditionalWinRedeemed",
+      "discriminator": [
+        113,
+        231,
+        50,
+        163,
+        251,
+        215,
+        114,
+        117
+      ]
+    },
+    {
+      "name": "PairCreated",
+      "discriminator": [
+        173,
+        73,
+        77,
+        43,
+        235,
+        157,
+        56,
+        30
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "MathOverflow",
+      "msg": "Math overflow"
+    },
+    {
+      "code": 6001,
+      "name": "ZeroAmount",
+      "msg": "Zero trade amount not allowed"
+    },
+    {
+      "code": 6002,
+      "name": "StringTooLong",
+      "msg": "Title or category exceeds maximum length"
+    },
+    {
+      "code": 6003,
+      "name": "DuplicateMarkets",
+      "msg": "Conditional markets must be distinct"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidBranchACollateral",
+      "msg": "Market B|A collateral must equal Market A YES mint"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidBranchNotACollateral",
+      "msg": "Market B|not-A collateral must equal Market A NO mint"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidUnconditionalCollateral",
+      "msg": "Unconditional Market B collateral must equal Market A collateral"
+    },
+    {
+      "code": 6007,
+      "name": "BranchMarketMismatch",
+      "msg": "Provided conditional market does not match chosen branch"
+    },
+    {
+      "code": 6008,
+      "name": "ConditionAlreadyResolved",
+      "msg": "Condition market A has already resolved"
+    },
+    {
+      "code": 6009,
+      "name": "ZeroOutput",
+      "msg": "Swap produced zero output"
+    },
+    {
+      "code": 6010,
+      "name": "Unauthorized",
+      "msg": "Unauthorized authority"
+    },
+    {
+      "code": 6011,
+      "name": "SlippageExceeded",
+      "msg": "Output below the trader's minimum (slippage)"
+    }
+  ],
+  "types": [
+    {
+      "name": "ConditionalPair",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pair_id",
+            "type": "u64"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "collateral_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_a",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_b_given_a",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_b_given_not_a",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_b_unconditional",
+            "docs": [
+              "Optional standalone Market B (collateral = USDC) for Bayes arbitrage detection."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "total_protected_volume",
+            "type": "u64"
+          },
+          {
+            "name": "total_parlay_volume",
+            "type": "u64"
+          },
+          {
+            "name": "trade_count",
+            "type": "u64"
+          },
+          {
+            "name": "event_a_title",
+            "type": "string"
+          },
+          {
+            "name": "event_b_title",
+            "type": "string"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ConditionalTradeExecuted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pair_id",
+            "type": "u64"
+          },
+          {
+            "name": "trader",
+            "type": "pubkey"
+          },
+          {
+            "name": "mode",
+            "docs": [
+              "0 = protected IF -> THEN (auto-refund), 1 = correlated parlay (A AND B)"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "condition_yes",
+            "type": "bool"
+          },
+          {
+            "name": "target_b_yes",
+            "type": "bool"
+          },
+          {
+            "name": "amount_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "refund_tokens_kept",
+            "type": "u64"
+          },
+          {
+            "name": "conditional_shares_out",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ConditionalWinRedeemed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pair_id",
+            "type": "u64"
+          },
+          {
+            "name": "trader",
+            "type": "pubkey"
+          },
+          {
+            "name": "condition_yes",
+            "type": "bool"
+          },
+          {
+            "name": "usdc_payout",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Market",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "docs": [
+              "Authority that can resolve this market"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "yes_mint",
+            "docs": [
+              "Mint for the YES outcome token"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "no_mint",
+            "docs": [
+              "Mint for the NO outcome token"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "collateral_mint",
+            "docs": [
+              "Collateral token mint (e.g. USDC)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "resolution_time",
+            "docs": [
+              "Unix timestamp when the market can be resolved"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "resolved",
+            "docs": [
+              "Whether the market has been resolved"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "winning_outcome",
+            "docs": [
+              "The winning outcome: true = YES wins, false = NO wins"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "outcome_set",
+            "docs": [
+              "Whether winning_outcome has been set"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "market_id",
+            "docs": [
+              "Unique identifier / nonce for this market"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "title",
+            "docs": [
+              "Market title / question (max 128 bytes)"
+            ],
+            "type": "string"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PairCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pair_id",
+            "type": "u64"
+          },
+          {
+            "name": "pair",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_a",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_b_given_a",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_b_given_not_a",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_b_unconditional",
+            "type": "pubkey"
+          },
+          {
+            "name": "event_a_title",
+            "type": "string"
+          },
+          {
+            "name": "event_b_title",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pool",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "docs": [
+              "The market this pool belongs to"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "yes_reserve",
+            "docs": [
+              "Token account holding YES tokens in the pool"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "no_reserve",
+            "docs": [
+              "Token account holding NO tokens in the pool"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "collateral_reserve",
+            "docs": [
+              "Token account holding collateral in the pool"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "lp_mint",
+            "docs": [
+              "LP token mint"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "liquidity_param",
+            "docs": [
+              "Current liquidity parameter L (scaled by SCALE)"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "initial_liquidity",
+            "docs": [
+              "Initial liquidity L₀ for dynamic variant (scaled by SCALE)"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "creation_time",
+            "docs": [
+              "Market creation timestamp (for dynamic variant time calculation)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "maturity_time",
+            "docs": [
+              "Market maturity timestamp T"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "is_dynamic",
+            "docs": [
+              "Whether this pool uses the dynamic variant (L_t = L₀√(T−t))"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "total_collateral",
+            "docs": [
+              "Total collateral deposited"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "fee_bps",
+            "docs": [
+              "Fee in basis points (0-1000)"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SequiturRegistry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "pair_count",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
