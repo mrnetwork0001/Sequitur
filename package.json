@@ -3,8 +3,13 @@
   "version": "0.1.0",
   "license": "MIT",
   "scripts": {
+    "localnet": "./scripts/localnet.sh",
+    "dev": "npm --prefix app run dev",
+    "build": "anchor build && npm --prefix app run build",
+    "deploy:devnet": "./scripts/deploy-devnet.sh",
     "test:rust": "cargo test",
-    "test:anchor": "npx ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts",
+    "test:anchor": "anchor test --skip-build",
+    "test:e2e": "tsx app/scripts/e2e-wallet.mts",
     "lint:fix": "prettier \"tests/**/*.ts\" -w"
   },
   "dependencies": {
