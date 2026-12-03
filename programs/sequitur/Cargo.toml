@@ -1,0 +1,22 @@
+[package]
+name = "sequitur"
+version = "0.1.0"
+description = "Sequitur — Conditional Prediction Markets & Causality Layer on Solana pm-AMM"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "sequitur"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build", "pm_amm/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "0.31.1", features = ["init-if-needed"] }
+anchor-spl = { version = "0.31.1", features = ["idl-build"] }
+pm_amm = { path = "../pm_amm", features = ["cpi"] }
