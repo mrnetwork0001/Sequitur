@@ -7,11 +7,12 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-pm_amm = "JB4K7Uv6vJg3jtJ1Fmq6gdfJSRQQd7XZ7iWFGrReBAvM"
 sequitur = "7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp"
 
 [programs.devnet]
-pm_amm = "JB4K7Uv6vJg3jtJ1Fmq6gdfJSRQQd7XZ7iWFGrReBAvM"
+sequitur = "7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp"
+
+[programs.mainnet]
 sequitur = "7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp"
 
 [registry]
@@ -22,4 +23,4 @@ cluster = "localnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
-test = "npx tsx ./node_modules/.bin/mocha -t 1000000 tests/**/*.ts"
+test = "cd app && npx tsx scripts/e2e-lifecycle.mts"

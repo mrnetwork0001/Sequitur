@@ -1,6 +1,5 @@
 [workspace]
 members = [
-    "programs/pm_amm",
     "programs/sequitur"
 ]
 resolver = "2"
