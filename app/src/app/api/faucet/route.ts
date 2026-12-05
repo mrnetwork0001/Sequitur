@@ -1,21 +1,96 @@
+// Test-funds faucet. Never available on mainnet.
+//   localnet: airdrops SOL and mints the local USDC stand-in (key in SEQUITUR_KEYS_DIR)
+//   devnet:   airdrops SOL and forwards to PREDICT's devnet USDC faucet
+import fs from "node:fs";
+import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
-import { ensureSeeded, mintFaucetUsdc } from "../../../lib/solana-server";
+import {
+  createAssociatedTokenAccountIdempotentInstruction,
+  createMintToInstruction,
+  getAssociatedTokenAddressSync,
+} from "@solana/spl-token";
+import {
+  Connection,
+  Keypair,
+  LAMPORTS_PER_SOL,
+  PublicKey,
+  Transaction,
+  sendAndConfirmTransaction,
+} from "@solana/web3.js";
+import { CLUSTER, RPC_URL, USDC_MINT } from "../../../lib/config";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(req: NextRequest) {
+const LOCAL_USDC = 5_000;
+const PREDICT_FAUCET = "https://pm-amm-devnet.vercel.app/api/faucet";
+
+function keysDir() {
+  return process.env.SEQUITUR_KEYS_DIR
+    ? path.resolve(process.env.SEQUITUR_KEYS_DIR)
+    : path.resolve(process.cwd(), "..", ".localnet-keys");
+}
+
+async function airdrop(connection: Connection, to: PublicKey, sol: number) {
   try {
-    await ensureSeeded();
-    const body = await req.json().catch(() => ({}));
-    const amountUsdc = Math.min(25_000, Math.max(100, Number(body.amountUsdc || 5000)));
-    const targetAddress =
-      typeof body.targetAddress === "string" && body.targetAddress.trim()
-        ? body.targetAddress.trim()
-        : undefined;
-    const res = await mintFaucetUsdc(amountUsdc, targetAddress);
-    return NextResponse.json({ ok: true, ...res });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Faucet failed";
-    return NextResponse.json({ error: message }, { status: 500 });
+    if ((await connection.getBalance(to)) >= sol * LAMPORTS_PER_SOL) return "already funded";
+    const sig = await connection.requestAirdrop(to, sol * LAMPORTS_PER_SOL);
+    const bh = await connection.getLatestBlockhash();
+    await connection.confirmTransaction({ signature: sig, ...bh }, "confirmed");
+    return `${sol} SOL`;
+  } catch {
+    return null;
   }
+}
+
+export async function POST(req: NextRequest) {
+  if (CLUSTER === "mainnet") {
+    return NextResponse.json({ error: "No faucet on mainnet" }, { status: 404 });
+  }
+  let wallet: PublicKey;
+  try {
+    const body = await req.json();
+    wallet = new PublicKey(String(body.wallet));
+  } catch {
+    return NextResponse.json({ error: "Pass a valid wallet address" }, { status: 400 });
+  }
+  const connection = new Connection(process.env.SOLANA_RPC_URL || RPC_URL, "confirmed");
+
+  if (CLUSTER === "localnet") {
+    const sol = await airdrop(connection, wallet, 2);
+    const keyFile = path.join(keysDir(), "usdc-mint-authority.json");
+    if (!fs.existsSync(keyFile)) {
+      return NextResponse.json({ error: `Missing ${keyFile}: start the validator with scripts/localnet.sh` }, { status: 500 });
+    }
+    const authority = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(keyFile, "utf8"))));
+    await airdrop(connection, authority.publicKey, 1);
+    const ata = getAssociatedTokenAddressSync(USDC_MINT, wallet, true);
+    const tx = new Transaction().add(
+      createAssociatedTokenAccountIdempotentInstruction(authority.publicKey, ata, wallet, USDC_MINT),
+      createMintToInstruction(USDC_MINT, ata, authority.publicKey, BigInt(LOCAL_USDC * 1_000_000))
+    );
+    try {
+      const signature = await sendAndConfirmTransaction(connection, tx, [authority], { commitment: "confirmed" });
+      return NextResponse.json({ ok: true, usdc: LOCAL_USDC, airdrop: sol, signature });
+    } catch (e) {
+      return NextResponse.json({ error: (e as Error).message }, { status: 500 });
+    }
+  }
+
+  // devnet
+  const sol = await airdrop(connection, wallet, 1);
+  const res = await fetch(PREDICT_FAUCET, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ wallet: wallet.toBase58() }),
+  }).catch(() => null);
+  const data = res ? await res.json().catch(() => ({})) : {};
+  if (!res || !res.ok) {
+    const reason = (data as { error?: string }).error ?? "PREDICT faucet unavailable";
+    return NextResponse.json(
+      { error: `${reason}. The PREDICT devnet faucet allows one request per wallet per hour.`, airdrop: sol },
+      { status: res?.status ?? 502 }
+    );
+  }
+  const d = data as { amount?: number; signature?: string };
+  return NextResponse.json({ ok: true, usdc: d.amount ?? 0, airdrop: sol, signature: d.signature });
 }
