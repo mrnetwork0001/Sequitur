@@ -1,402 +1,163 @@
 "use client";
 
-import React, { useState } from "react";
-import { ShieldCheck, Zap, ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
-import type { ConditionalPairView, TradeQuote } from "../lib/types";
-import { buildTradeInstructions } from "../lib/sequitur-tx";
-import { describeTxError, useWalletTx } from "../hooks/useWalletTx";
+import { useMemo, useState } from "react";
+import { useWallet } from "@solana/wallet-adapter-react";
+import { useWalletModal } from "@solana/wallet-adapter-react-ui";
+import { buildTrade, quoteTrade, branchMarket } from "../lib/flows";
+import { pct, price, qty, usd, parseUsdc } from "../lib/format";
+import type { PairView } from "../lib/pairs";
+import type { Side } from "../lib/predict";
+import { useWalletTx } from "../hooks/useWalletTx";
+import { useMarketData } from "./Providers";
+import { Button, Row, Segmented, cx, inputClass } from "./ui";
 
-/** Accept at most this much worse than the quoted shares before the program reverts. */
-const SLIPPAGE_TOLERANCE = 0.03;
+const SLIPPAGE = [50, 100, 200];
 
-interface TradeTicketProps {
-  pair: ConditionalPairView;
-  mode: "if_then" | "parlay";
-  conditionYes: boolean;
-  targetBYes: boolean;
-  stakeUsdc: number;
-  quote: TradeQuote;
-  traderUsdc: number;
-  walletMode: "connected" | "demo";
-  cluster: string;
-  online: boolean;
-  onChangeMode: (m: "if_then" | "parlay") => void;
-  onChangeCondition: (v: boolean) => void;
-  onChangeTarget: (v: boolean) => void;
-  onChangeStake: (v: number) => void;
-  onTradeSuccess: (info: {
-    signature: string;
-    computeUnits: number;
-    mode: "if_then" | "parlay";
-    stakeUsdc: number;
-    sharesOut: number;
-    refundKept: number;
-  }) => void;
-}
+export function TradeTicket({ view }: { view: PairView }) {
+  const { connected } = useWallet();
+  const { setVisible } = useWalletModal();
+  const { usdc } = useMarketData();
+  const { run, busy, publicKey, connection } = useWalletTx();
+  const [branch, setBranch] = useState<Side>("yes");
+  const [side, setSide] = useState<Side>("yes");
+  const [amountText, setAmountText] = useState("100");
+  const [slippageBps, setSlippageBps] = useState(100);
 
-export function TradeTicket({
-  pair,
-  mode,
-  conditionYes,
-  targetBYes,
-  stakeUsdc,
-  quote,
-  traderUsdc,
-  walletMode,
-  cluster,
-  online,
-  onChangeMode,
-  onChangeCondition,
-  onChangeTarget,
-  onChangeStake,
-  onTradeSuccess,
-}: TradeTicketProps) {
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [lastTx, setLastTx] = useState<{
-    signature: string;
-    computeUnits: number;
-  } | null>(null);
+  const amount = parseUsdc(amountText);
+  const market = branchMarket(view, branch);
+  const quote = useMemo(
+    () => quoteTrade(view, { branch, side, amount, slippageBps }),
+    [view, branch, side, amount, slippageBps]
+  );
+  const open = view.status === "open";
+  const pYes = market ? (branch === "yes" ? view.prices.pBGivenA : view.prices.pBGivenNotA) ?? 0.5 : 0.5;
+  const insufficient = usdc !== null && BigInt(amount) > usdc;
+  const branchWord = branch === "yes" ? "happens" : "doesn’t happen";
+  const sideWord = side.toUpperCase();
 
-  const wallet = useWalletTx();
-  const useConnectedWallet = wallet.connected && walletMode === "connected";
-
-  const handleSubmit = async () => {
-    setError(null);
-    setSubmitting(true);
-    try {
-      const params = {
-        pairId: pair.pairId,
-        mode,
-        amountUsdc: stakeUsdc,
-        conditionYes,
-        targetBYes,
-        minSharesOut: quote.sharesOut * (1 - SLIPPAGE_TOLERANCE),
-      };
-      let data: { signature: string; computeUnits: number };
-      if (useConnectedWallet && wallet.publicKey) {
-        // The user's own wallet signs: instructions are built here in the browser.
-        const ixs = await buildTradeInstructions(wallet.connection, wallet.publicKey, params);
-        data = await wallet.send(ixs);
-      } else {
-        // No wallet connected: the server-held demo wallet signs instead.
-        const res = await fetch("/api/trade", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(params),
-        });
-        const body = await res.json();
-        if (!res.ok) {
-          throw new Error(body.error || "Trade failed");
-        }
-        data = body;
-      }
-      setLastTx({
-        signature: data.signature,
-        computeUnits: data.computeUnits || 0,
-      });
-      onTradeSuccess({
-        signature: data.signature,
-        computeUnits: data.computeUnits || 0,
-        mode,
-        stakeUsdc,
-        sharesOut: quote.sharesOut,
-        refundKept: quote.refundTokensKept,
-      });
-    } catch (err) {
-      setError(describeTxError(err));
-    } finally {
-      setSubmitting(false);
-    }
+  const submit = async () => {
+    if (!publicKey) return setVisible(true);
+    await run(async () => [(await buildTrade(connection, view, publicKey, { branch, side, amount, slippageBps })).step], {
+      title: `Buy B ${sideWord} if A ${branch === "yes" ? "YES" : "NO"} · ${usd(amount)}`,
+    });
   };
 
+  let cta = `Buy B ${sideWord} · if A ${branch === "yes" ? "YES" : "NO"}`;
+  if (!connected) cta = "Connect wallet";
+  else if (!open) cta = "Trading closed";
+  else if (amount === 0) cta = "Enter an amount";
+  else if (insufficient) cta = "Insufficient USDC";
+
+  if (!open) {
+    const reason =
+      view.status === "setup"
+        ? "This pair is still being set up by its creator."
+        : view.status === "awaiting_a"
+          ? "Trading has closed. Waiting for the markets to be resolved."
+          : `A resolved ${view.status === "a_yes" ? "YES" : "NO"}. Claims are under Your position.`;
+    return (
+      <section className=" border border-line bg-panel">
+        <header className="flex h-9 items-center border-b border-line px-4">
+          <h2 className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">Trade</h2>
+        </header>
+        <p className="p-3 text-muted">{reason}</p>
+      </section>
+    );
+  }
+
   return (
-    <div className="rounded-xl border border-slate-800/90 bg-[#0d1117] p-5 flex flex-col gap-4">
-      {/* Mode Switcher */}
-      <div className="grid grid-cols-2 gap-2 rounded-lg bg-slate-950 p-1 border border-slate-800">
-        <button
-          type="button"
-          onClick={() => onChangeMode("if_then")}
-          className={`flex items-center justify-center gap-1.5 rounded-md py-2 text-xs font-semibold transition-all ${
-            mode === "if_then"
-              ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-        >
-          <ShieldCheck className="h-3.5 w-3.5" />
-          <span>IF → THEN (Auto-Refund)</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onChangeMode("parlay")}
-          className={`flex items-center justify-center gap-1.5 rounded-md py-2 text-xs font-semibold transition-all ${
-            mode === "parlay"
-              ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-        >
-          <Zap className="h-3.5 w-3.5" />
-          <span>Correlated Parlay (A ∧ B)</span>
-        </button>
-      </div>
-
-      {/* Plain English Thesis Pill */}
-      <div className="rounded-lg border border-slate-800 bg-slate-900/50 p-3 text-xs leading-relaxed text-slate-300">
-        {mode === "if_then" ? (
-          <>
-            <span className="font-mono font-bold text-emerald-400">
-              IF [{pair.eventATitle}] = {conditionYes ? "YES" : "NO"}
-            </span>
-            <span className="mx-1.5 text-slate-500">→</span>
-            <span className="font-mono font-bold text-white">
-              THEN [{pair.eventBTitle}] = {targetBYes ? "YES" : "NO"}
-            </span>
-            <div className="mt-1.5 text-[11px] text-sky-300">
-              If Condition A resolves {conditionYes ? "NO" : "YES"}, your{" "}
-              <span className="font-mono font-semibold">
-                {stakeUsdc.toFixed(2)} {conditionYes ? "A_NO" : "A_YES"}
-              </span>{" "}
-              tokens redeem 1:1 for <span className="font-semibold">100% USDC refund</span>.
-            </div>
-          </>
-        ) : (
-          <>
-            <span className="font-mono font-bold text-amber-300">
-              JOINT PARLAY: [{pair.eventATitle} = {conditionYes ? "YES" : "NO"}] ∧ [
-              {pair.eventBTitle} = {targetBYes ? "YES" : "NO"}]
-            </span>
-            <div className="mt-1.5 text-[11px] text-slate-400">
-              Both A and B legs compound atomically via pm-AMM at true joint probability{" "}
-              <span className="font-mono text-amber-300">
-                {(quote.jointProbability * 100).toFixed(1)}%
-              </span>
-              .
-            </div>
-          </>
-        )}
-      </div>
-
-      {/* Condition & Target Selectors */}
-      <div className="grid grid-cols-2 gap-3">
+    <section className=" border border-line bg-panel">
+      <header className="flex h-9 items-center border-b border-line px-4">
+        <h2 className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">Trade</h2>
+      </header>
+      <div className="space-y-3 p-3">
         <div>
-          <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
-            Condition (Event A)
-          </label>
-          <div className="grid grid-cols-2 gap-1.5">
-            <button
-              type="button"
-              onClick={() => onChangeCondition(true)}
-              className={`rounded-md border py-1.5 font-mono text-xs font-semibold ${
-                conditionYes
-                  ? "border-emerald-500 bg-emerald-500/20 text-emerald-300"
-                  : "border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-700"
-              }`}
-            >
-              A = YES
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeCondition(false)}
-              className={`rounded-md border py-1.5 font-mono text-xs font-semibold ${
-                !conditionYes
-                  ? "border-emerald-500 bg-emerald-500/20 text-emerald-300"
-                  : "border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-700"
-              }`}
-            >
-              A = NO
-            </button>
-          </div>
-        </div>
-        <div>
-          <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
-            Target (Event B)
-          </label>
-          <div className="grid grid-cols-2 gap-1.5">
-            <button
-              type="button"
-              onClick={() => onChangeTarget(true)}
-              className={`rounded-md border py-1.5 font-mono text-xs font-semibold ${
-                targetBYes
-                  ? "border-sky-500 bg-sky-500/20 text-sky-300"
-                  : "border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-700"
-              }`}
-            >
-              B = YES
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeTarget(false)}
-              className={`rounded-md border py-1.5 font-mono text-xs font-semibold ${
-                !targetBYes
-                  ? "border-sky-500 bg-sky-500/20 text-sky-300"
-                  : "border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-700"
-              }`}
-            >
-              B = NO
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Stake Input */}
-      <div>
-        <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1.5">
-          <span className="uppercase tracking-wider">Collateral Stake (USDC)</span>
-          <span>Available: ${traderUsdc.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
-        </div>
-        <div className="relative">
-          <input
-            type="number"
-            min={1}
-            max={5000}
-            value={stakeUsdc}
-            onChange={(e) => onChangeStake(Math.max(1, Number(e.target.value) || 0))}
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-base font-semibold text-white outline-none focus:border-emerald-500 tabular-nums"
+          <div className="kicker mb-1.5">Your world</div>
+          <Segmented
+            value={branch}
+            onChange={setBranch}
+            options={[
+              { value: "yes", label: <span className={branch === "yes" ? "" : "text-world-a"}>If A happens</span> },
+              { value: "no", label: <span className={branch === "no" ? "" : "text-world-n"}>If A doesn’t</span> },
+            ]}
           />
-          <span className="absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-xs text-slate-400">
-            USDC
-          </span>
         </div>
-        <div className="mt-2 grid grid-cols-4 gap-1.5">
-          {[25, 100, 250, 500].map((preset) => (
-            <button
-              key={preset}
-              type="button"
-              onClick={() => onChangeStake(preset)}
-              className={`rounded border py-1 font-mono text-xs transition-colors ${
-                stakeUsdc === preset
-                  ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-300"
-                  : "border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200"
-              }`}
-            >
-              ${preset}
-            </button>
-          ))}
+        <div>
+          <div className="kicker mb-1.5">Your view on B</div>
+          <Segmented
+            value={side}
+            onChange={setSide}
+            options={[
+              { value: "yes", label: <span className="tabular-nums">B Yes {pct(pYes)}</span>, tone: "yes" },
+              { value: "no", label: <span className="tabular-nums">B No {pct(1 - pYes)}</span>, tone: "no" },
+            ]}
+          />
         </div>
-      </div>
-
-      {/* Live Quote Summary */}
-      <div className="rounded-lg border border-slate-800/80 bg-slate-950/70 p-3 space-y-2 text-xs font-mono">
-        <div className="flex items-center justify-between">
-          <span className="text-slate-400">Conditional Shares Out</span>
-          <span className="font-semibold text-white tabular-nums">
-            {quote.sharesOut.toFixed(2)} ({targetBYes ? "B_YES" : "B_NO"}|{conditionYes ? "A" : "¬A"})
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-slate-400">Effective Entry / Multiplier</span>
-          <span className="font-semibold text-emerald-300 tabular-nums">
-            ${quote.effectiveEntryPrice.toFixed(3)} ({quote.impliedMultiplier.toFixed(2)}x)
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-slate-400">Auto-Refund Receipt Kept</span>
-          <span
-            className={`font-semibold tabular-nums ${
-              quote.refundTokensKept > 0 ? "text-sky-300" : "text-slate-500"
-            }`}
-          >
-            {quote.refundTokensKept > 0
-              ? `${quote.refundTokensKept.toFixed(2)} ${conditionYes ? "A_NO" : "A_YES"} (100%)`
-              : "0.00 (Parlay Mode)"}
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-slate-400">Post-Trade P(B | {conditionYes ? "A" : "¬A"})</span>
-          <span className="text-slate-200 tabular-nums">
-            {(quote.postTradeProbB * 100).toFixed(2)}%
-          </span>
-        </div>
-      </div>
-
-      {/* 4-Quadrant Outcome Matrix */}
-      <div>
-        <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
-          4-Universe Payoff Matrix
-        </div>
-        <div className="overflow-hidden rounded-lg border border-slate-800 text-xs font-mono">
-          <div className="grid grid-cols-12 bg-slate-900/90 px-2.5 py-1.5 text-[10px] uppercase text-slate-400">
-            <div className="col-span-5">World State</div>
-            <div className="col-span-3 text-right">Payout</div>
-            <div className="col-span-4 text-right">Net ROI</div>
+        <div>
+          <div className="mb-1 flex items-baseline justify-between text-[12px]">
+            <span className="kicker">Stake</span>
+            {usdc !== null && (
+              <button type="button" className="text-faint tabular-nums hover:text-fg" onClick={() => setAmountText((Number(usdc) / 1e6).toFixed(2))}>
+                Balance {usd(usdc)}
+              </button>
+            )}
           </div>
-          {quote.quadrants.map((q) => (
-            <div
-              key={q.label}
-              className="grid grid-cols-12 items-center border-t border-slate-800/80 px-2.5 py-1.5 tabular-nums"
-            >
-              <div className="col-span-5 text-slate-200">{q.label}</div>
-              <div className="col-span-3 text-right text-slate-200">
-                ${q.payoutUsdc.toFixed(2)}
-              </div>
-              <div
-                className={`col-span-4 text-right font-semibold ${
-                  q.status === "WIN"
-                    ? "text-emerald-400"
-                    : q.status === "REFUND"
-                    ? "text-sky-400"
-                    : "text-rose-400"
-                }`}
-              >
-                {q.status === "REFUND"
-                  ? "0% (Refund)"
-                  : `${q.roiPct >= 0 ? "+" : ""}${q.roiPct.toFixed(1)}%`}
-              </div>
-            </div>
-          ))}
+          <div className="relative">
+            <input
+              inputMode="decimal"
+              className={cx(inputClass, "h-10 pr-14 text-[15px]")}
+              value={amountText}
+              onChange={(e) => setAmountText(e.target.value.replace(/[^0-9.]/g, ""))}
+              placeholder="0.00"
+            />
+            <span className="pointer-events-none absolute right-3 top-2.5 text-[12px] text-faint">USDC</span>
+          </div>
         </div>
-      </div>
 
-      {error && (
-        <div className="flex items-center gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2.5 text-xs text-rose-300">
-          <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>{error}</span>
-        </div>
-      )}
-
-      {lastTx && (
-        <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-2.5 text-xs font-mono text-emerald-200 space-y-1">
-          <div className="flex items-center gap-1.5 font-semibold text-emerald-300">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
-            <span>
-              Confirmed on Solana {cluster} ({lastTx.computeUnits.toLocaleString()} CUs)
+        <div className=" border border-line bg-bg px-2.5 py-2 text-[12.5px]">
+          <Row label="Avg price / share" value={quote && quote.sharesOut > 0 ? price(quote.avgPrice) : "—"} />
+          <Row label="Shares" value={quote ? qty(quote.sharesOut) : "—"} />
+          <Row
+            label={`Pays if A ${branchWord}, B ${sideWord}`}
+            strong
+            value={quote ? <>{usd(quote.payoutIfRight)} <span className="text-yes">{usd(quote.payoutIfRight - amount, { sign: true })}</span></> : "—"}
+          />
+          <Row label={`If A ${branch === "yes" ? "doesn’t happen" : "happens"}`} value={quote ? `${usd(amount)} refunded` : "—"} />
+          <div className="my-1.5 border-t border-line" />
+          <Row label="PREDICT fee (2%)" value={quote ? usd(quote.fee) : "—"} tone="muted" />
+          <Row label="Price impact" value={quote ? `${pct(quote.priceBefore)} → ${pct(quote.priceAfter)}` : "—"} tone="muted" />
+          <div className="flex items-baseline justify-between gap-3 py-[3px]">
+            <span className="text-muted">Max slippage</span>
+            <span className="flex gap-1">
+              {SLIPPAGE.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setSlippageBps(s)}
+                  className={cx(" px-1.5 text-[11.5px] tabular-nums", s === slippageBps ? "bg-raised text-fg ring-1 ring-line-strong" : "text-faint hover:text-fg")}
+                >
+                  {(s / 100).toFixed(1)}%
+                </button>
+              ))}
             </span>
           </div>
-          <div className="truncate text-[11px] text-emerald-300/80">
-            Sig: {lastTx.signature}
-          </div>
         </div>
-      )}
 
-      <div className="text-center font-mono text-[10px] text-slate-500">
-        {useConnectedWallet
-          ? "Signed by your connected wallet"
-          : "No wallet connected: signed by the server demo wallet"}
+        <Button
+          variant={connected && open ? (side === "yes" ? "yes" : "no") : "primary"}
+          size="lg"
+          className="w-full"
+          disabled={busy || (connected && (!open || amount === 0 || insufficient || !quote?.sharesOut))}
+          onClick={submit}
+        >
+          {busy ? "Waiting for wallet…" : cta}
+        </Button>
+
+        <p className="text-[11.5px] leading-relaxed text-faint">
+          Your USDC is escrowed as cA_YES + cA_NO. The cA_{branch === "yes" ? "YES" : "NO"} side buys B on the PREDICT pm-AMM; the
+          cA_{branch === "yes" ? "NO" : "YES"} side is held for you and redeems 1:1 if A {branch === "yes" ? "doesn’t happen" : "happens"}.
+        </p>
       </div>
-
-      <button
-        type="button"
-        disabled={submitting || !online || stakeUsdc <= 0 || stakeUsdc > traderUsdc}
-        onClick={handleSubmit}
-        className={`flex w-full items-center justify-center gap-2 rounded-lg py-3 text-sm font-semibold transition-all disabled:opacity-50 ${
-          mode === "if_then"
-            ? "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
-            : "bg-amber-400 text-slate-950 hover:bg-amber-300"
-        }`}
-      >
-        <span>
-          {submitting
-            ? useConnectedWallet
-              ? "Approve in wallet..."
-              : "Executing Atomic CPI Tx..."
-            : stakeUsdc > traderUsdc
-            ? "Insufficient USDC (use +$5k faucet)"
-            : mode === "if_then"
-            ? `Execute Protected IF → THEN ($${stakeUsdc})`
-            : `Execute Correlated Parlay ($${stakeUsdc})`}
-        </span>
-        <ArrowRight className="h-4 w-4" />
-      </button>
-    </div>
+    </section>
   );
 }
