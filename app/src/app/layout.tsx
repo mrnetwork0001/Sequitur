@@ -1,36 +1,25 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
+import { THEME_SCRIPT } from "../lib/theme";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], style: ["italic"], weight: ["400"] });
 
 export const metadata: Metadata = {
-  title: "Sequitur — Conditional Prediction Markets & Causality Layer on Solana",
+  title: "Sequitur · Conditional markets on PREDICT",
   description:
-    "Trade IF A -> THEN B conditional markets with 100% on-chain auto-refund protection and correlated parlays on $PREDICT pm-AMM.",
+    "Trade B in the world where A happens. If A doesn't happen, your stake comes back in full. Conditional markets on the PREDICT pm-AMM, Solana.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
-    >
-      <body className="min-h-full bg-[#07090d] text-slate-100 font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
-        {children}
-      </body>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} h-full`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="min-h-full font-sans">{children}</body>
     </html>
   );
 }
