@@ -1,0 +1,164 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
+import { useWalletModal } from "@solana/wallet-adapter-react-ui";
+import { buildClaims, type ClaimAction } from "../lib/flows";
+import { usd } from "../lib/format";
+import { hasPosition, markToMarket, type Holdings, type PairView } from "../lib/pairs";
+import { useHoldings } from "../hooks/useHoldings";
+import { useWalletTx } from "../hooks/useWalletTx";
+import { StatusTag } from "./MarketsView";
+import { describeLegs } from "./PositionPanel";
+import { useMarketData } from "./Providers";
+import { Button, Empty, Panel, Stat, Tag } from "./ui";
+
+interface Row {
+  view: PairView;
+  holdings: Holdings;
+  value: number;
+}
+
+export function PortfolioView() {
+  const { publicKey } = useWallet();
+  const { setVisible } = useWalletModal();
+  const { connection } = useConnection();
+  const { views, usdc } = useMarketData();
+  const { holdings, loading } = useHoldings(views);
+  const { run, busy } = useWalletTx();
+  const [claims, setClaims] = useState<Map<number, ClaimAction[]>>(new Map());
+
+  const rows: Row[] = useMemo(() => {
+    if (!views || !holdings) return [];
+    return views
+      .map((view) => ({ view, holdings: holdings.get(view.pair.pairId)! }))
+      .filter((r) => r.holdings && hasPosition(r.holdings))
+      .map((r) => ({ ...r, value: markToMarket(r.view, r.holdings) }));
+  }, [views, holdings]);
+
+  useEffect(() => {
+    if (!publicKey || rows.length === 0) return;
+    let cancelled = false;
+    Promise.all(rows.map((r) => buildClaims(connection, r.view, publicKey, r.holdings).then((a) => [r.view.pair.pairId, a] as const)))
+      .then((entries) => !cancelled && setClaims(new Map(entries)))
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [connection, publicKey, rows]);
+
+  if (!publicKey) {
+    return (
+      <Panel>
+        <Empty title="Connect a wallet to see your positions">
+          <Button variant="primary" className="mt-3" onClick={() => setVisible(true)}>
+            Connect wallet
+          </Button>
+        </Empty>
+      </Panel>
+    );
+  }
+
+  // Settlements pay out what is owed; "merge" only converts value-neutral escrow pairs.
+  const allClaims = rows.flatMap((r) =>
+    (claims.get(r.view.pair.pairId) ?? []).filter((c) => c.key !== "merge").map((c) => ({ ...c, pairId: r.view.pair.pairId }))
+  );
+  const claimable = allClaims.reduce((s, c) => s + c.payout, 0);
+  const total = rows.reduce((s, r) => s + r.value, 0);
+
+  const claimAll = () =>
+    run(
+      allClaims.map((c) => ({ ...c.step, label: `${c.title} · #${c.pairId}` })),
+      { title: `Claim ${usd(claimable)}` }
+    );
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div className="kicker">Your positions</div>
+          <h1 className="display mt-3 text-[40px]">
+            Portfolio<span className="serif-i text-world-a">.</span>
+          </h1>
+          <p className="mt-3 text-[14px] text-muted">Positions across every pair, valued at current pool prices.</p>
+        </div>
+        {allClaims.length > 0 && (
+          <Button variant="primary" disabled={busy} onClick={claimAll}>
+            Claim all · {usd(claimable)}
+          </Button>
+        )}
+      </div>
+
+      <div className="grid grid-cols-2 gap-x-6 gap-y-3 border border-line bg-panel px-4 py-3 sm:grid-cols-4">
+        <Stat label="Position value" value={usd(total)} />
+        <Stat label="Claimable now" value={usd(claimable)} tone={claimable > 0 ? "yes" : undefined} />
+        <Stat label="Open pairs" value={rows.length} />
+        <Stat label="Wallet USDC" value={usdc === null ? "—" : usd(usdc)} />
+      </div>
+
+      <div className="overflow-x-auto border border-line bg-panel">
+        <table className="w-full min-w-[860px] border-collapse text-left">
+          <thead>
+            <tr className="border-b border-line font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+              <th className="px-3 py-2 font-medium">Pair</th>
+              <th className="px-3 py-2 font-medium">Holdings</th>
+              <th className="px-3 py-2 text-right font-medium">Value</th>
+              <th className="px-3 py-2 text-right font-medium">Claimable</th>
+              <th className="px-3 py-2 font-medium" />
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ view, holdings: h, value }) => {
+              const actions = claims.get(view.pair.pairId) ?? [];
+              const payout = actions.filter((a) => a.key !== "merge").reduce((s, a) => s + a.payout, 0);
+              return (
+                <tr key={view.pair.pairId} className="border-b border-line align-top last:border-0">
+                  <td className="max-w-[320px] px-3 py-2.5">
+                    <Link href={`/markets/${view.pair.pairId}`} className="block hover:text-accent-strong">
+                      <div className="truncate"><span className="text-faint">If </span>{view.pair.eventATitle}</div>
+                      <div className="truncate text-muted"><span className="text-faint">then </span>{view.pair.eventBTitle}</div>
+                    </Link>
+                    <div className="mt-1"><StatusTag status={view.status} /></div>
+                  </td>
+                  <td className="px-3 py-2.5">
+                    <div className="space-y-1">
+                      {describeLegs(view, h).map((l) => (
+                        <div key={l.label} className="flex items-center gap-2 text-[12.5px]">
+                          <span className="w-[130px] shrink-0">{l.label}</span>
+                          <span className="truncate text-muted tabular-nums">{(Number(l.amount) / 1e6).toFixed(2)}</span>
+                          {l.status === "won" && <Tag tone="yes">Redeemable</Tag>}
+                          {l.status === "lost" && <Tag tone="no">Expired</Tag>}
+                        </div>
+                      ))}
+                    </div>
+                  </td>
+                  <td className="px-3 py-2.5 text-right tabular-nums">{usd(value)}</td>
+                  <td className="px-3 py-2.5 text-right tabular-nums">{payout > 0 ? <span className="text-yes">{usd(payout)}</span> : <span className="text-faint">—</span>}</td>
+                  <td className="px-3 py-2.5 text-right">
+                    <div className="flex justify-end gap-1.5">
+                      {actions.map((a) => (
+                        <Button key={a.key} size="sm" variant={a.key === "merge" ? "secondary" : "primary"} disabled={busy} onClick={() => run([a.step], { title: `${a.title} · ${usd(a.payout)}` })}>
+                          {a.key === "merge" ? `Unlock ${usd(a.payout)}` : "Claim"}
+                        </Button>
+                      ))}
+                      <Link href={`/markets/${view.pair.pairId}`} className="inline-flex h-7 items-center px-2.5 text-[12px] text-muted hover:bg-raised hover:text-fg">
+                        Open
+                      </Link>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        {(views === null || loading) && rows.length === 0 && <div className="m-3 h-10 animate-pulse rounded bg-raised" />}
+        {views !== null && !loading && rows.length === 0 && (
+          <Empty title="No positions yet">
+            Pick a pair on the <Link href="/markets" className="text-accent-strong">Markets</Link> page to place a conditional trade.
+          </Empty>
+        )}
+      </div>
+    </div>
+  );
+}
