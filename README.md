@@ -1,114 +1,127 @@
-# Sequitur: Conditional Prediction Markets on Solana
+# Sequitur: conditional markets on PREDICT
 
-> **Trade what causes what.** `IF A → THEN B` markets (`P(B | A)`) on the `$PREDICT` pm-AMM,
-> with a full refund of your stake if the condition doesn't happen.
+Sequitur lists **IF A → THEN B** markets on Solana. Each pair prices event B twice: in the world where A happens and in the world where it doesn't. A trade on either world is protected: if the condition fails, the full stake comes back.
 
-Prediction markets price events in isolation (`P(A)`, `P(B)`). If you only believe
-"SOL > $400 *if* the Fed cuts", today you also carry the risk that the Fed holds.
-Sequitur links pm-AMM markets into conditional pairs so you take only the risk you mean to.
+All pricing and trading runs on the **official PREDICT pm-AMM** (`GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`). Sequitur adds one small escrow program.
 
-## What you can do
-
-| Feature | How it works |
-| --- | --- |
-| **Protected IF → THEN** | One atomic tx splits `1 USDC → 1 A_YES + 1 A_NO` on Market A, keeps `A_NO` in your wallet, and deploys `A_YES` into Market `B \| A=YES`. If A resolves NO, your `A_NO` redeems 1:1, so **100% of your stake comes back**. |
-| **Correlated parlay (A ∧ B)** | Swaps both A legs into your chosen branch and deploys all of it into `B \| A`, priced at `P(A)·P(B\|A)` instead of naive independent odds. |
-| **Implied causality** | Live pool reserves give `P(A)`, `P(B\|A)`, `P(B\|¬A)` → causal lift `Δ = P(B\|A) − P(B\|¬A)` and the Bayes-implied `P(B)`, compared against a standalone B market when one exists. |
-| **One-click claims** | After resolution, a refund (`A_NO` → USDC) or a conditional win (`B\|A` shares → `A_YES` → USDC) is a single signed transaction. |
-
-The refund is not pushed by an escrow: it is the `A_NO` token you already hold. The program never
-custodies funds, and you claim it whenever you like after A resolves NO.
-
-## Architecture
+## How it works
 
 ```
-programs/
-├── pm_amm/      $PREDICT Gaussian pm-AMM (Abramowitz–Stegun Φ, Newton–Raphson invariant)
-└── sequitur/    Conditional pair registry + atomic CPI router
-    ├── create_conditional_pair   links Market A, B|A (collateral A_YES), B|¬A (collateral A_NO), optional B
-    ├── trade_if_then             USDC → A_YES + A_NO (keep refund leg) → B|cond      (~263k CU)
-    ├── trade_parlay              USDC → chosen A leg → B|cond                       (~398k CU)
-    └── redeem_conditional_win    B|cond shares → A tokens → USDC in one tx
-app/            Next.js 16 terminal (wallet adapter: Phantom, Solflare)
-├── src/lib/sequitur-tx.ts        transaction builders shared by the browser wallet and the server
-├── src/lib/solana-server.ts      seeding, overview, faucet, sandbox (server authority)
-└── scripts/e2e-wallet.mts        end-to-end test of the wallet path
-scripts/
-├── localnet.sh                   local validator with both programs preloaded (upgradeable)
-└── deploy-devnet.sh              devnet deploy + server authority funding
+             split (Sequitur escrow, 1:1)
+  N USDC ───────────────────────────────▶ N cA_YES + N cA_NO
+                                              │         │
+                    PREDICT market "B | A" ◀──┘         └──▶ held for the trader
+                    (collateral = cA_YES)                     (refund leg)
 ```
 
-`min_b_out` (and `min_a_out` for parlays) is enforced on the **total** shares the trader receives,
-so the UI's quote with 3% tolerance is a real slippage guard.
+A trade of N USDC on "B = YES, if A happens" is **one transaction**:
 
-## Who signs what
+1. `sequitur::split(N)` locks N USDC in the pair's vault and mints N **cA_YES** and N **cA_NO**.
+2. `pm_amm::swap(UsdcToYes, N)` on the PREDICT market *B | A*, whose collateral is cA_YES, buys B-YES shares. PREDICT charges its 2% fee on this leg.
+3. The trader keeps the N cA_NO.
 
-- **Your wallet** signs every trade and every claim. Transactions are built in the browser
-  (`sequitur-tx.ts`) and sent through the wallet adapter.
-- **The server authority** creates markets, mints the test USDC used by the faucet, and resolves
-  **sandbox** pairs once their trading window closes (an oracle's job in production). It refuses to
-  resolve any pair that the sandbox didn't create.
-- With no wallet connected, a server-held **demo wallet** signs instead, so the app still works for
-  a quick look.
+Settlement follows Market A, which can be any USDC market on PREDICT:
 
-## Quick start (localnet)
+| A | B | Trader receives |
+|---|---|---|
+| happens | YES | B shares pay 1 cA_YES each, and cA_YES redeems 1:1 for USDC |
+| happens | NO | 0 |
+| doesn't happen | either | N cA_NO redeem 1:1, a **100% refund** |
 
-Requires Rust, Solana CLI 2.1, Anchor 0.31.1 and Node 20+.
+**Escrow invariant.** Before A resolves: vault = cA_YES supply = cA_NO supply. After A resolves: vault = supply of the winning token. Matched cA_YES + cA_NO can be merged back to USDC at any time.
+
+A pair has three or four PREDICT markets:
+
+- **A** (USDC)
+- **B | A** (cA_YES)
+- **B | ¬A** (cA_NO)
+- optionally a standalone **B** (USDC), so the implied blend `P(A)·P(B|A) + (1−P(A))·P(B|¬A)` can be compared with the direct price.
+
+## Program
+
+`programs/sequitur`: Anchor 0.31. It reads PREDICT `Market` accounts through `declare_program!(pm_amm)` and the official IDL in `idls/pm_amm.json`.
+
+| Instruction | Who | What |
+|---|---|---|
+| `initialize_registry` | anyone, once | creates the registry; the signer becomes admin |
+| `create_pair` | anyone | registers a pair on an unresolved USDC Market A; creates the cA_YES / cA_NO mints and vault |
+| `link_markets` | pair creator, once | records B\|A (cA_YES), B\|¬A (cA_NO) and the optional B (USDC); both branch markets must be resolved by the creator |
+| `split` / `merge` | anyone | 1:1 escrow in and out; split only while A is unresolved |
+| `redeem` | anyone | after A resolves, burns the winning cA token for USDC 1:1 |
+| `set_featured` | admin | curates the verified listing |
+
+## App
+
+`app/` is Next.js 16. It is non-custodial: every trade, claim, launch and resolution is built in the browser and signed by the connected wallet (Phantom, Solflare). On localnet and devnet a burner wallet is also offered.
+
+- **Markets**: every pair with P(A), P(B|A), P(B|¬A), lift, liquidity and time to close.
+- **Market page**: B in each world, the joint outcome matrix, the underlying PREDICT accounts and resolvers, a trade ticket with fee-aware quotes and slippage limits, your position with claims and close, and creator tools to resolve markets and withdraw liquidity.
+- **Portfolio**: positions across pairs at mark-to-market value, with one-click claims.
+- **Launch**: creates and seeds all markets from your wallet, in 5–7 approvals. Progress is saved, so an interrupted launch resumes. Market A can be an existing PREDICT market.
+
+Client code lives in `app/src/lib`:
+
+| File | Contents |
+|---|---|
+| `predict.ts` | PREDICT PDAs, decoding, quotes, instruction builders |
+| `pm-math.ts` | port of PREDICT's pm-AMM math |
+| `sequitur.ts` | escrow builders |
+| `flows.ts` | trade, close, claims, launch, resolve, liquidity |
+| `pairs.ts` | view models |
+| `tx.ts` | simulate-then-size compute budget, priority fee, decoded errors |
+
+## Run locally
+
+Localnet mirrors mainnet. It loads the real PREDICT and Metaplex binaries dumped from mainnet, and puts a local stand-in mint at the mainnet USDC address.
 
 ```bash
-npm install && npm --prefix app install
+npm install && (cd app && npm install)
 anchor build
-
-# terminal 1: validator with both programs loaded
-npm run localnet
-
-# terminal 2: web app on http://localhost:3000 (seeds 5 demo pairs on first load)
-npm run dev
+npm run fetch-programs              # once: dumps PREDICT + Metaplex from mainnet into tests/fixtures/
+npm run localnet                    # terminal 1
+npm run seed                        # terminal 2: registry + 4 demo pairs + sample trades
+cp app/.env.example app/.env.local  # defaults to localnet
+npm run dev                         # http://localhost:3000
 ```
 
-Set Phantom or Solflare to a custom RPC at `http://127.0.0.1:8899`, connect, and press **+$5k**
-to fund your wallet with test USDC and SOL.
-
-### Judge walkthrough (about 2 minutes)
-
-Open **Judge Sandbox** with a wallet connected:
-
-1. **Create pair + fund wallet.** The server spawns a sandbox pair with a 60s trading window.
-2. **Sign $100 IF → THEN.** Your wallet keeps 100 `A_NO` plus `B|A` shares.
-3. **A = NO** (refund) or **Both YES** (win). This resolves once the window closes.
-4. **Sign claim.** Refund returns exactly $100.00; a win pays out in USDC.
-
-With no wallet connected, the same page offers a one-click replay signed by the demo wallet.
-
-## Devnet
-
-```bash
-anchor build
-npm run deploy:devnet          # checks your devnet SOL first; deploys both programs; funds the authority
-cp app/.env.devnet.example app/.env.local
-npm run dev
-```
-
-The deploy needs about 7.3 devnet SOL in the default CLI keypair: about 3.2 for program rent, a
-temporary deploy buffer that is refunded, and 2 for the server authority (`AUTHORITY_SOL=1` lowers
-that). Top up at <https://faucet.solana.com>. Server keys live in `.devnet-keys/`, separate from
-`.localnet-keys/`; both folders are git-ignored.
+Connect the burner wallet and click **Get test USDC** in the header. On localnet that mints 5,000 USDC and airdrops 2 SOL. On devnet it requests 1,000 mock USDC from the PREDICT faucet (once per hour per wallet). To try settlement end to end, use **Launch → Fill quick test pair**. PREDICT markets run at least 5 minutes; after that the creator tools on the market page can resolve them.
 
 ## Tests
 
 ```bash
-npm run test:rust      # pm-AMM math + causal math unit tests (38)
-npm run test:anchor    # on-chain integration: refund 1:1, parlay, slippage guard, 1-click win
-npm run test:e2e       # wallet path against a running app + validator (API=…, RPC=… to override)
+npm run test:rust   # unit tests for the escrow state
+npm run test:e2e    # full lifecycle against the official PREDICT binary (~6 min)
 ```
 
-## Program IDs
+`test:e2e` uses the same library code as the browser. It covers:
 
-- `sequitur`: `7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp`
-- `pm_amm`: `JB4K7Uv6vJg3jtJ1Fmq6gdfJSRQQd7XZ7iWFGrReBAvM`. This is a local build of the `$PREDICT`
-  pm-AMM (mainnet `EvWE8LGzzyZRDASKLnLBy9qZRuL8iaJYiPf2mRZh75yV`) with the same instruction set.
+- launch, then initial prices;
+- protected trades, with the on-chain fill matching the quote to within 0.01%;
+- slippage rejection, merge, and close position;
+- resolution, guard rails (late split, losing redeem), a 1:1 refund, and LP recovery via `claim_lp_residuals`;
+- the escrow invariant at every step.
 
-## Reference
+## Deploy
 
-- Moallemi & Robinson, [*pm-AMM: A Uniform AMM for Prediction Markets*](https://www.paradigm.xyz/2024/11/pm-amm) (Paradigm, 2024)
-- `$PREDICT` pm-AMM: `EwanSpark/pmAMM`
+```bash
+npm run deploy:devnet
+npm run deploy:mainnet   # balance check, then asks you to type "deploy mainnet"
+```
+
+The script deploys only Sequitur, at its exact size, and initializes the registry with the deployer as admin. After a mainnet deploy, consider moving the upgrade authority to a multisig. Point the app at a cluster with `NEXT_PUBLIC_CLUSTER` and `NEXT_PUBLIC_SOLANA_RPC` (see `app/.env.example`). On mainnet use a dedicated RPC; the faucet and burner wallet are disabled there.
+
+## Addresses
+
+| | Address |
+|---|---|
+| Sequitur | `7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp` |
+| PREDICT pm-AMM (devnet + mainnet) | `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y` |
+| USDC (mainnet) | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` |
+| PREDICT mock USDC (devnet) | `3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ` |
+
+## Risks and trust
+
+- Each PREDICT market is resolved by its creator. The market page shows every resolver; featured pairs come from creators the registry admin has vetted.
+- Branch-market liquidity is denominated in cA tokens. The value of that liquidity depends on A's outcome as well as B's.
+- PREDICT blocks liquidity withdrawals once a market resolves. LPs recover through `claim_lp_residuals` and then `claim_winnings` (the app's **Withdraw liquidity**).
+- Sequitur has not been externally audited.
