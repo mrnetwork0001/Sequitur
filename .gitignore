@@ -1,6 +1,5 @@
 node_modules/
 target/
-!target/deploy/*-keypair.json
 .anchor/
 test-ledger/
 app/.next/
@@ -11,6 +10,8 @@ app/out/
 # Server keypairs (secret keys) per cluster
 .localnet-keys/
 .devnet-keys/
+.mainnet-keys/
 .custom-keys/
 .env*.local
 .localnet-alt-keys/
+tests/fixtures/*.so
