@@ -3,14 +3,15 @@
   "version": "0.1.0",
   "license": "MIT",
   "scripts": {
+    "fetch-programs": "./scripts/fetch-programs.sh",
     "localnet": "./scripts/localnet.sh",
+    "seed": "cd app && npx tsx scripts/seed-demo.mts",
     "dev": "npm --prefix app run dev",
     "build": "anchor build && npm --prefix app run build",
-    "deploy:devnet": "./scripts/deploy-devnet.sh",
-    "test:rust": "cargo test",
-    "test:anchor": "anchor test --skip-build",
-    "test:e2e": "tsx app/scripts/e2e-wallet.mts",
-    "lint:fix": "prettier \"tests/**/*.ts\" -w"
+    "test:rust": "cargo test -p sequitur",
+    "test:e2e": "cd app && npx tsx scripts/e2e-lifecycle.mts",
+    "deploy:devnet": "./scripts/deploy.sh devnet",
+    "deploy:mainnet": "./scripts/deploy.sh mainnet"
   },
   "dependencies": {
     "@coral-xyz/anchor": "^0.31.1",
@@ -20,12 +21,6 @@
   },
   "devDependencies": {
     "@types/bn.js": "^5.1.0",
-    "@types/chai": "^4.3.0",
-    "@types/mocha": "^10.0.10",
-    "chai": "^4.3.4",
-    "mocha": "^11.8.0",
-    "prettier": "^2.6.2",
-    "ts-mocha": "^10.0.0",
     "tsx": "^4.23.15",
     "typescript": "^5.7.3"
   }
