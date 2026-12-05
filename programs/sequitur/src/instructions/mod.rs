@@ -1,11 +1,9 @@
-pub mod create_conditional_pair;
+pub mod create_pair;
+pub mod escrow;
 pub mod initialize_registry;
-pub mod redeem_conditional_win;
-pub mod trade_if_then;
-pub mod trade_parlay;
+pub mod link_markets;
 
-pub use create_conditional_pair::*;
+pub use create_pair::*;
+pub use escrow::*;
 pub use initialize_registry::*;
-pub use redeem_conditional_win::*;
-pub use trade_if_then::*;
-pub use trade_parlay::*;
+pub use link_markets::*;

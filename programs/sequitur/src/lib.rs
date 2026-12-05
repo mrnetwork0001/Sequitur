@@ -1,10 +1,20 @@
+//! Sequitur: conditional "IF A -> THEN B" markets on the PREDICT pm-AMM.
+//!
+//! Sequitur is a minimal escrow. For each pair it locks collateral (USDC) and
+//! mints 1 cA_YES + 1 cA_NO per unit. PREDICT prices everything: Market A in
+//! USDC, Market B|A in cA_YES, Market B|not-A in cA_NO. When Market A resolves,
+//! the winning conditional token redeems 1:1 for collateral, so a trader who
+//! bets "IF A = YES THEN B" keeps cA_NO as an exact 100% refund if A = NO.
+//!
+//! Trades are composed client-side in one transaction:
+//! `sequitur::split` followed by `pm_amm::swap` on the branch market.
 use anchor_lang::prelude::*;
 
+declare_program!(pm_amm);
+
 pub mod constants;
-pub mod cpi_helpers;
 pub mod errors;
 pub mod instructions;
-pub mod math;
 pub mod state;
 
 use instructions::*;
@@ -15,58 +25,45 @@ declare_id!("7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp");
 pub mod sequitur {
     use super::*;
 
-    /// Initialize the global Sequitur pair registry.
+    /// Create the global pair registry. The signer becomes the curation admin.
     pub fn initialize_registry(ctx: Context<InitializeRegistry>) -> Result<()> {
-        instructions::initialize_registry::handler(ctx)
+        instructions::initialize_registry(ctx)
     }
 
-    /// Link Event A, B|A=YES, B|A=NO (and optional standalone B) pm-AMM markets into a Causal Pair.
-    pub fn create_conditional_pair(
-        ctx: Context<CreateConditionalPair>,
+    /// Admin-only: feature or unfeature a pair in the app. Never touches funds.
+    pub fn set_featured(ctx: Context<SetFeatured>, featured: bool) -> Result<()> {
+        instructions::set_featured(ctx, featured)
+    }
+
+    /// Open a conditional escrow (cA_YES / cA_NO mints + collateral vault) on an
+    /// open PREDICT Market A.
+    pub fn create_pair(
+        ctx: Context<CreatePair>,
         event_a_title: String,
         event_b_title: String,
         category: String,
     ) -> Result<()> {
-        instructions::create_conditional_pair::handler(ctx, event_a_title, event_b_title, category)
+        instructions::create_pair(ctx, event_a_title, event_b_title, category)
     }
 
-    /// Protected IF A -> THEN B bet: splits USDC into A_YES + A_NO, keeps the refund leg,
-    /// and deploys the active conditional leg into Market B|condition in one atomic tx.
-    pub fn trade_if_then(
-        ctx: Context<TradeIfThen>,
-        amount_usdc: u64,
-        condition_yes: bool,
-        target_b_yes: bool,
-        min_b_out: u64,
-    ) -> Result<()> {
-        instructions::trade_if_then::handler(ctx, amount_usdc, condition_yes, target_b_yes, min_b_out)
+    /// Record the PREDICT markets for B|A (cA_YES collateral), B|not-A (cA_NO)
+    /// and the optional standalone B (USDC).
+    pub fn link_markets(ctx: Context<LinkMarkets>) -> Result<()> {
+        instructions::link_markets(ctx)
     }
 
-    /// Correlated Parlay (A AND B) priced at P(A)*P(B|A): converts both A legs into the chosen A branch
-    /// and deploys 100% into Market B|condition in one atomic tx.
-    pub fn trade_parlay(
-        ctx: Context<TradeParlay>,
-        amount_usdc: u64,
-        condition_yes: bool,
-        target_b_yes: bool,
-        min_a_out: u64,
-        min_b_out: u64,
-    ) -> Result<()> {
-        instructions::trade_parlay::handler(
-            ctx,
-            amount_usdc,
-            condition_yes,
-            target_b_yes,
-            min_a_out,
-            min_b_out,
-        )
+    /// Lock collateral, mint the same amount of cA_YES and cA_NO.
+    pub fn split(ctx: Context<Escrow>, amount: u64) -> Result<()> {
+        instructions::split(ctx, amount)
     }
 
-    /// One-click redemption across both resolved Market B|condition and Market A directly into USDC.
-    pub fn redeem_conditional_win(
-        ctx: Context<RedeemConditionalWin>,
-        condition_yes: bool,
-    ) -> Result<()> {
-        instructions::redeem_conditional_win::handler(ctx, condition_yes)
+    /// Burn matched cA_YES + cA_NO, release the same amount of collateral.
+    pub fn merge(ctx: Context<Escrow>, amount: u64) -> Result<()> {
+        instructions::merge(ctx, amount)
+    }
+
+    /// After Market A resolves, redeem the winning conditional token 1:1.
+    pub fn redeem(ctx: Context<Redeem>, amount: u64) -> Result<()> {
+        instructions::redeem(ctx, amount)
     }
 }
