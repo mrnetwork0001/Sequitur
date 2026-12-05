@@ -1,61 +1,69 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
-import type { TransactionInstruction } from "@solana/web3.js";
-import { toTransaction } from "../lib/sequitur-tx";
+import { useActivity, useMarketData } from "../components/Providers";
+import { confirmOrThrow, prepareTransaction, TxError, type TxStep } from "../lib/tx";
 
-/** Turn wallet / RPC errors into one readable line, keeping program logs when present. */
 export function describeTxError(err: unknown): string {
-  if (!err || typeof err !== "object") return String(err);
-  const e = err as { message?: string; logs?: string[]; name?: string };
-  const logHint = Array.isArray(e.logs)
-    ? e.logs.find((l) => l.includes("Error Message:") || l.includes("failed:"))
-    : undefined;
-  if (e.name === "WalletSignTransactionError" || /rejected/i.test(e.message ?? "")) {
-    return "Transaction was rejected in the wallet.";
+  if (err instanceof TxError) return err.message;
+  const e = err as { name?: string; message?: string } | null;
+  if (!e) return "Transaction failed";
+  if (e.name === "WalletSignTransactionError" || e.name === "WalletSendTransactionError" || /reject/i.test(e.message ?? "")) {
+    return /reject/i.test(e.message ?? "") ? "Rejected in wallet" : e.message || "Wallet could not send the transaction";
   }
-  return logHint ? `${e.message ?? "Transaction failed"} (${logHint})` : e.message ?? "Transaction failed";
+  return e.message || "Transaction failed";
 }
 
-/** Sign + send instructions with the connected browser wallet and wait for confirmation. */
+/**
+ * Sign and send one or more steps with the connected wallet, in order.
+ * Each step is simulated first (decoded program errors, fitted compute budget).
+ */
 export function useWalletTx() {
   const { connection } = useConnection();
-  const { publicKey, sendTransaction, connected } = useWallet();
+  const { publicKey, sendTransaction } = useWallet();
+  const activity = useActivity();
+  const { bump } = useMarketData();
+  const [busy, setBusy] = useState(false);
 
-  const send = useCallback(
-    async (instructions: TransactionInstruction[]) => {
+  const run = useCallback(
+    async (
+      steps: TxStep[] | (() => Promise<TxStep[]>),
+      opts: { title: string; onStepDone?: (index: number, signature: string) => void }
+    ): Promise<string[] | null> => {
       if (!publicKey) throw new Error("Connect a wallet first");
-      const { tx, blockhash, lastValidBlockHeight } = await toTransaction(
-        connection,
-        publicKey,
-        instructions
-      );
-      // Simulate first so program errors surface with logs instead of a vague wallet error.
-      const sim = await connection.simulateTransaction(tx);
-      if (sim.value.err) {
-        const err = new Error(`Simulation failed: ${JSON.stringify(sim.value.err)}`) as Error & {
-          logs?: string[];
-        };
-        err.logs = sim.value.logs ?? undefined;
-        throw err;
+      setBusy(true);
+      const id = activity.push({ state: "pending", title: opts.title, detail: "Preparing…" });
+      const signatures: string[] = [];
+      try {
+        const list = typeof steps === "function" ? await steps() : steps;
+        for (let i = 0; i < list.length; i++) {
+          const step = list[i];
+          const counter = list.length > 1 ? ` (${i + 1}/${list.length})` : "";
+          activity.update(id, { detail: `${step.label}${counter}: approve in wallet` });
+          const prepared = await prepareTransaction(connection, publicKey, step.instructions);
+          const signature = await sendTransaction(prepared.tx, connection, { skipPreflight: true });
+          activity.update(id, { detail: `${step.label}${counter}: confirming`, signature });
+          await confirmOrThrow(connection, signature, prepared.blockhash, prepared.lastValidBlockHeight);
+          signatures.push(signature);
+          opts.onStepDone?.(i, signature);
+        }
+        activity.update(id, {
+          state: "success",
+          detail: list.length > 1 ? `${list.length} transactions confirmed` : "Confirmed",
+          signature: signatures.at(-1),
+        });
+        return signatures;
+      } catch (err) {
+        activity.update(id, { state: "error", detail: describeTxError(err) });
+        return null;
+      } finally {
+        setBusy(false);
+        bump();
       }
-      const signature = await sendTransaction(tx, connection, { skipPreflight: true });
-      const conf = await connection.confirmTransaction(
-        { signature, blockhash, lastValidBlockHeight },
-        "confirmed"
-      );
-      if (conf.value.err) {
-        throw new Error(`Transaction failed on-chain: ${JSON.stringify(conf.value.err)}`);
-      }
-      const info = await connection.getTransaction(signature, {
-        commitment: "confirmed",
-        maxSupportedTransactionVersion: 0,
-      });
-      return { signature, computeUnits: info?.meta?.computeUnitsConsumed ?? 0 };
     },
-    [connection, publicKey, sendTransaction]
+    [activity, bump, connection, publicKey, sendTransaction]
   );
 
-  return { connection, publicKey, connected, send };
+  return { publicKey, connection, run, busy };
 }
