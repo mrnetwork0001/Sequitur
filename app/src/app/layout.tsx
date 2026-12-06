@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import { artSrc } from "../lib/art";
 import { THEME_SCRIPT } from "../lib/theme";
+import { CLUSTER } from "../lib/config";
+import { MainnetBar, MainnetWarning } from "../components/NetworkSwitch";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -26,11 +28,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} h-full`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} h-full`}
+      style={CLUSTER === "mainnet" ? ({ "--net-bar": "28px" } as React.CSSProperties) : undefined}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="min-h-full font-sans">{children}</body>
+      <body className="min-h-full pt-[var(--net-bar,0px)] font-sans">
+        <MainnetBar />
+        {children}
+        <MainnetWarning />
+      </body>
     </html>
   );
 }

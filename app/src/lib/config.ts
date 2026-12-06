@@ -34,6 +34,15 @@ export const USDC_MINT = new PublicKey(
   process.env.NEXT_PUBLIC_USDC_MINT || DEFAULTS[CLUSTER].usdc
 );
 
+/**
+ * Addresses of the devnet and mainnet deployments of this app, for the header's network switch.
+ * A network without an address is listed as "Not live yet".
+ */
+export const NETWORK_URLS: { devnet?: string; mainnet?: string } = {
+  devnet: process.env.NEXT_PUBLIC_DEVNET_URL || undefined,
+  mainnet: process.env.NEXT_PUBLIC_MAINNET_URL || undefined,
+};
+
 /** Faucet, test wallet and settlement sandbox. Never on mainnet. */
 export const DEMO_FEATURES = CLUSTER !== "mainnet";
 
