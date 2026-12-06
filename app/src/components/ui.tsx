@@ -103,6 +103,7 @@ export function Segmented<T extends string>({
             key={o.value}
             type="button"
             onClick={() => onChange(o.value)}
+            aria-pressed={active}
             className={cx(
               "h-8 whitespace-nowrap px-3 text-[12.5px] font-medium transition-colors",
               !active && "bg-panel text-muted hover:text-fg",

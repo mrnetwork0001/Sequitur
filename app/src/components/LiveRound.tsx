@@ -17,7 +17,7 @@ export const tryHref = (pairId: number) => `/markets/${pairId}?try=1`;
 
 const fmtPrice = (v: number) => `$${v.toLocaleString("en-US", { minimumFractionDigits: v >= 1000 ? 0 : 2, maximumFractionDigits: v >= 1000 ? 0 : 3 })}`;
 
-const ago = (s: number) => (s < 90 ? `${Math.max(0, s)}s ago` : s < 5400 ? `${Math.round(s / 60)} min ago` : `${Math.round(s / 3600)} h ago`);
+const ago = (s: number) => (s < 90 ? `${Math.max(0, s)}s ago` : s < 5400 ? `${Math.round(s / 60)}m ago` : `${Math.round(s / 3600)}h ago`);
 
 function priceOf(prices: RoundsPayload["prices"], feed: FeedSymbol) {
   return prices[feed] ?? null;
@@ -78,7 +78,7 @@ export function LiveRoundCard({ data, now, className }: { data: RoundsPayload | 
           <div className="flex items-end justify-between gap-4 px-4 pt-4">
             <div>
               <div className="text-[48px] font-light leading-none tracking-[-0.04em] tabular-nums">{countdown(left)}</div>
-              <div className="mt-1.5 text-[11.5px] text-faint">left to trade A · closes {clockTime(r.endA)}</div>
+              <div className="mt-1.5 text-[11.5px] text-faint">left to trade · A closes {clockTime(r.endA)}</div>
             </div>
             <div className="pb-1 text-right">
               <div className="kicker">Result in</div>
@@ -125,7 +125,7 @@ export function LiveRoundCard({ data, now, className }: { data: RoundsPayload | 
       ) : (
         <div className="px-4 py-6">
           <div className="text-[15px] text-fg">The next round is opening.</div>
-          <p className="mt-1 text-[12.5px] text-muted">A new pair of Pyth price conditions launches every few minutes. This card updates by itself.</p>
+          <p className="mt-1 text-[12.5px] text-muted">A new round opens when the last one is about to close. This card updates by itself.</p>
         </div>
       )}
 

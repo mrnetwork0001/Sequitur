@@ -180,7 +180,7 @@ export function LaunchView() {
   if (form.aMode === "new" && seedA < 10_000_000) errors.push("Seed Market A with at least 10 USDC.");
   if (seedBranch < 10_000_000) errors.push("Seed the branch markets with at least 10 USDC.");
   if (form.withB && seedB < 10_000_000) errors.push("Seed Market B with at least 10 USDC.");
-  if (usdc !== null && BigInt(totalUsdc) > usdc) errors.push(`You need ${usd(totalUsdc)} USDC; the wallet holds ${usd(usdc)}.`);
+  if (usdc !== null && BigInt(totalUsdc) > usdc) errors.push(`You need ${usd(totalUsdc)}; the wallet holds ${usd(usdc)}.`);
 
   const params = (): LaunchParams => ({
     eventATitle: titleA.trim(),
@@ -260,7 +260,7 @@ export function LaunchView() {
       ...f,
       aMode: "new",
       titleA: f.titleA || "Test: BTC trades above $100k at expiry",
-      titleB: f.titleB || "Test: SOL outperforms ETH this week",
+      titleB: f.titleB || "Test: SOL outperforms ETH by expiry",
       endA: toLocalInput(t + 8 * 60),
       endB: toLocalInput(t + 9 * 60),
       seedA: "100",
@@ -360,7 +360,7 @@ export function LaunchView() {
             {form.aMode === "pyth" && (
               <>
                 <p className="text-[12.5px] leading-relaxed text-muted">
-                  The resolver bot creates Market A, seeds its liquidity and settles it automatically from Pyth&apos;s on-chain price at expiry. No human resolver.
+                  The resolver bot creates Market A, seeds its liquidity and settles it automatically from Pyth&apos;s on-chain price at expiry. No human resolver for A; you still resolve B.
                 </p>
                 <div className="grid gap-3 sm:grid-cols-3">
                   <Field label="Price feed">
@@ -456,7 +456,7 @@ export function LaunchView() {
         </Panel>
       </div>
 
-      <div className="space-y-4 lg:sticky lg:top-16 lg:self-start">
+      <div className="space-y-4 lg:sticky lg:top-[calc(4rem+var(--net-bar,0px))] lg:self-start">
         <Panel title="Summary">
           <div className="text-[12.5px]">
             {form.aMode === "new" && <Row label="Market A liquidity" value={usd(seedA)} />}
@@ -465,7 +465,7 @@ export function LaunchView() {
             {form.withB && <Row label="Market B liquidity" value={usd(seedB)} />}
             <div className="my-1.5 border-t border-line" />
             <Row label="Total USDC" value={usd(totalUsdc)} strong />
-            <Row label="Account rent" value="≈ 0.12 SOL" tone="muted" />
+            <Row label="Account rent" value="≈ 0.1 SOL, not returned" tone="muted" />
             <Row label="Wallet approvals" value={launchStepsCount(form)} tone="muted" />
           </div>
           {errors.length > 0 && (

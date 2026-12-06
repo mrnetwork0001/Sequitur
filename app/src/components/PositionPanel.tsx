@@ -53,7 +53,7 @@ export function describeLegs(v: PairView, h: Holdings): Leg[] {
 }
 
 const STATUS_TAG = {
-  live: <Tag>Open</Tag>,
+  live: <Tag>Live</Tag>,
   refund: <Tag>Escrow</Tag>,
   won: <Tag tone="yes">Redeemable</Tag>,
   lost: <Tag tone="no">Expired</Tag>,
@@ -148,7 +148,7 @@ export function PositionPanel({ view, holdings }: { view: PairView; holdings: Ho
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-3">
                 <div className="text-[12px] text-muted">
-                  Sell all shares back to the pools and return escrow to USDC (2% fee applies).
+                  Sell all shares back to the pools and return escrow to USDC (2% fee, 1% max slippage).
                   {closeQuote && (
                     <>
                       {" "}About <span className="text-fg">{usd(closeQuote.payout)}</span> back now
@@ -166,7 +166,7 @@ export function PositionPanel({ view, holdings }: { view: PairView; holdings: Ho
                     {closeQuote.level === "confirm" ? "Selling moves this market" : "Large sale for this pool"}
                   </div>
                   <p className="mt-1.5 text-muted">
-                    Selling pushes the price down by up to {closeQuote.impactPp.toFixed(1)} pts, so you get back less than the {usd(marked)} the position is marked at.
+                    Selling pushes the price down by up to {closeQuote.impactPp.toFixed(1)} pp, so you get back less than the {usd(marked)} the position is marked at.
                     Holding to settlement pays the full $1 per winning share.
                   </p>
                   {closeQuote.level === "confirm" && (

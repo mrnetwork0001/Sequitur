@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode } from "react";
-import { CLUSTER, explorerTx } from "../lib/config";
+import { explorerTx } from "../lib/config";
 import { useFaucet } from "../hooks/useFaucet";
 import { BottomNav } from "./mobile/MobileKit";
 import { TestDrive } from "./TestDrive";
+import { NetworkSwitch } from "./NetworkSwitch";
 import { SiteBackdrop } from "./SiteBackdrop";
 import { usd } from "../lib/format";
 import { useActivity, useMarketData } from "./Providers";
@@ -25,7 +26,6 @@ const NAV = [
   { href: "/docs", label: "Docs" },
 ];
 
-const CLUSTER_LABEL = { localnet: "Localnet", devnet: "Devnet", mainnet: "Mainnet" } as const;
 
 function Faucet() {
   const { available, busy, claim } = useFaucet();
@@ -63,7 +63,7 @@ function ActivityFeed() {
               )}
             </div>
             {a.state !== "pending" && (
-              <button onClick={() => dismiss(a.id)} className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint hover:text-fg" aria-label="Dismiss">
+              <button onClick={() => dismiss(a.id)} className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint hover:text-fg">
                 Close
               </button>
             )}
@@ -80,7 +80,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="app-sheet relative flex min-h-screen flex-col">
       <SiteBackdrop quiet />
-      <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
+      <header className="sticky top-[var(--net-bar,0px)] z-40 border-b border-line bg-bg/90 backdrop-blur-md">
         <div className="wrap-head grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-6 phone:flex phone:justify-between phone:gap-3">
           <div className="justify-self-start">
             <Logo />
@@ -105,16 +105,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             })}
           </nav>
           <div className="flex items-center justify-self-end gap-3">
-            <span
-              className={cx(
-                "flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em]",
-                CLUSTER === "mainnet" ? "text-muted" : "text-warn"
-              )}
-              title={CLUSTER === "mainnet" ? "Solana mainnet: real funds" : "Test cluster: tokens have no value"}
-            >
-              <span className={cx("h-1.5 w-1.5", CLUSTER === "mainnet" ? "bg-yes" : "bg-warn")} />
-              {CLUSTER_LABEL[CLUSTER]}
-            </span>
+            <NetworkSwitch />
             {usdc !== null && (
               <span className="text-[12px] text-muted tabular-nums phone:hidden">
                 {usd(usdc)} <span className="text-faint">USDC</span>

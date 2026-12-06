@@ -98,7 +98,7 @@ export function PortfolioView() {
           <h1 className="display mt-3 text-[40px]">
             Portfolio<span className="serif-i text-world-a">.</span>
           </h1>
-          <p className="mt-3 text-[14px] text-muted">Positions across every pair at current pool prices, with P&amp;L rebuilt from your wallet’s own transactions.</p>
+          <p className="mt-3 text-[14px] text-muted">Positions across every pair at current pool prices, with P&amp;L rebuilt from your wallet’s own transactions (the last 400).</p>
         </div>
         {allClaims.length > 0 && (
           <Button variant="primary" disabled={busy} onClick={claimAll}>
@@ -142,7 +142,7 @@ export function PortfolioView() {
               <th className="px-3 py-2 text-right font-medium">Value</th>
               <th className="px-3 py-2 text-right font-medium">P&amp;L</th>
               <th className="px-3 py-2 text-right font-medium">Claimable</th>
-              <th className="px-3 py-2 font-medium" />
+              <th className="px-3 py-2 font-medium"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody>
@@ -195,7 +195,7 @@ export function PortfolioView() {
                       ))}
                       {pnlByPair.has(view.pair.pairId) && (
                         <button type="button" onClick={() => openShareCard(view.pair.pairId)} className="inline-flex h-7 items-center px-2.5 text-[12px] text-muted hover:bg-raised hover:text-fg">
-                          Card
+                          Share card
                         </button>
                       )}
                       <Link href={`/markets/${view.pair.pairId}`} className="inline-flex h-7 items-center px-2.5 text-[12px] text-muted hover:bg-raised hover:text-fg">
@@ -236,7 +236,7 @@ export function PortfolioView() {
                 <span className="text-right text-[12.5px] tabular-nums text-muted">{usd(cost)} in · {usd(p.received)} out</span>
                 <span className={cx("w-[110px] text-right tabular-nums", p.pnl >= 0 ? "text-yes" : "text-no")}>{signedUsd(p.pnl)}</span>
                 <button type="button" onClick={() => openShareCard(view.pair.pairId)} className="inline-flex h-7 items-center px-2.5 text-[12px] text-muted hover:bg-raised hover:text-fg">
-                  Card
+                  Share card
                 </button>
               </div>
             );

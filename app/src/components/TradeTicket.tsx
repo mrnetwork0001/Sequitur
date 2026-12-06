@@ -5,7 +5,7 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { buildTrade, quoteTrade, branchMarket, impactLevel, maxCalmStake, priceImpactPp, roomUsed } from "../lib/flows";
 import { duration, pct, price, qty, usd, parseUsdc } from "../lib/format";
-import { poolValue, secondsToClose, type PairView } from "../lib/pairs";
+import { secondsToClose, type PairView } from "../lib/pairs";
 import type { Side } from "../lib/predict";
 import { useWalletTx } from "../hooks/useWalletTx";
 import { CLUSTER } from "../lib/config";
@@ -44,7 +44,6 @@ export function TradeTicket({ view }: { view: PairView }) {
   const impact = quote && quote.sharesOut > 0 ? priceImpactPp(quote) : 0;
   const level = quote && quote.sharesOut > 0 ? impactLevel(quote) : "ok";
   const room = quote && quote.sharesOut > 0 ? roomUsed(quote) : 0;
-  const depth = market ? poolValue(market) : 0;
   const upside = quote ? quote.payoutIfRight - amount : 0;
   const closesIn = secondsToClose(view);
   const suggested = useMemo(() => {
@@ -127,6 +126,7 @@ export function TradeTicket({ view }: { view: PairView }) {
           <div className="relative">
             <input
               inputMode="decimal"
+              aria-label="Stake in USDC"
               className={cx(inputClass, "h-10 pr-14 text-[15px]")}
               value={amountText}
               onChange={(e) => setAmountText(e.target.value.replace(/[^0-9.]/g, ""))}
@@ -154,7 +154,7 @@ export function TradeTicket({ view }: { view: PairView }) {
               {quote ? (
                 <>
                   {pct(quote.priceBefore)} → {pct(quote.priceAfter)}
-                  {quote.sharesOut > 0 && <span className="ml-1.5 text-[11px]">+{impact.toFixed(1)} pts</span>}
+                  {quote.sharesOut > 0 && <span className="ml-1.5 text-[11px]">+{impact.toFixed(1)} pp</span>}
                 </>
               ) : (
                 "—"
@@ -169,6 +169,7 @@ export function TradeTicket({ view }: { view: PairView }) {
                   key={s}
                   type="button"
                   onClick={() => setSlippageBps(s)}
+                  aria-pressed={s === slippageBps}
                   className={cx(" px-1.5 text-[11.5px] tabular-nums", s === slippageBps ? "bg-raised text-fg ring-1 ring-line-strong" : "text-faint hover:text-fg")}
                 >
                   {(s / 100).toFixed(1)}%
@@ -184,8 +185,8 @@ export function TradeTicket({ view }: { view: PairView }) {
               {level === "blocked" ? "Even a win loses money" : level === "confirm" ? "Your order moves this market" : "Large order for this pool"}
             </div>
             <p className="mt-1.5 text-muted">
-              It moves B {sideWord} from {pct(quote.priceBefore)} to {pct(quote.priceAfter)} (+{impact.toFixed(1)} pts
-              {room >= 0.2 && <>, {(room * 100).toFixed(0)}% of the way to 100%</>}). The pool holds about {usd(depth)}, so you pay{" "}
+              It moves B {sideWord} from {pct(quote.priceBefore)} to {pct(quote.priceAfter)} (+{impact.toFixed(1)} pp
+              {room >= 0.2 && <>, {(room * 100).toFixed(0)}% of the way to 100%</>}). This pool is small next to your order, so you pay{" "}
               {price(quote.avgPrice)} a share on average
               {level === "blocked" ? <>, and a share pays at most $1. If B is {sideWord} you get back {usd(quote.payoutIfRight)} for {usd(amount)}.</> : "."}
               {level === "confirm" && (
@@ -213,7 +214,7 @@ export function TradeTicket({ view }: { view: PairView }) {
                   {!needsAck && <span className="h-1.5 w-1.5 bg-panel" />}
                 </span>
                 <span>
-                  I understand this order moves the price {impact.toFixed(1)} pts and I lose {usd(amount)} if B is {otherWord}.
+                  I understand this order moves the price {impact.toFixed(1)} pp and I lose {usd(amount)} if B is {otherWord}.
                 </span>
               </button>
             )}

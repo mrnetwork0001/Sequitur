@@ -17,7 +17,7 @@ import { useMarketData } from "../Providers";
 import { cx } from "../ui";
 import { ActionCard, ListRow, RowGroup, usePhoneOnly } from "./MobileKit";
 import { useRounds } from "../../hooks/useRounds";
-import { DEMO_FEATURES } from "../../lib/config";
+import { CLUSTER, DEMO_FEATURES } from "../../lib/config";
 import { countdown, shortCondition } from "../../lib/rounds";
 import { LiveRoundBanner, tryHref } from "../LiveRound";
 
@@ -101,7 +101,7 @@ export function TodayView() {
     : toCollect > 0
       ? `${usd(toCollect)} ready to collect.`
       : positions.length > 0
-        ? `${positions.length} open position${positions.length === 1 ? "" : "s"}${pnl ? `, ${signed(pnl.total.pnl)} so far` : ""}.`
+        ? `${positions.length} position${positions.length === 1 ? "" : "s"}${pnl ? `, ${signed(pnl.total.pnl)} so far` : ""}.`
         : "No positions yet.";
 
   const ready = views !== null && (!publicKey || !loading);
@@ -115,7 +115,7 @@ export function TodayView() {
         primary={{ label: "Try with a test wallet", href: tryHref(live.pairId) }}
         secondary={{ label: "Use my wallet", onClick: () => setVisible(true) }}
       >
-        <span className="text-faint">If </span>{shortCondition(live.a)}<span className="text-faint">, then </span>{shortCondition(live.b)}. Settles from Pyth in minutes. Free test USDC, nothing real at stake.
+        <span className="text-faint">If </span>{shortCondition(live.a)}<span className="text-faint">, then </span>{shortCondition(live.b)}. Result in about {Math.max(1, Math.round((live.endB - rounds.now) / 60))} min, settled from Pyth. Free test USDC, nothing real at stake.
       </ActionCard>
     );
   else if (!publicKey)
@@ -132,8 +132,8 @@ export function TodayView() {
     );
   else if (faucet.available && usdc === 0n && positions.length === 0)
     card = (
-      <ActionCard kicker="Devnet" title={<>Get free test <span className="serif-i text-world-a">funds.</span></>} primary={{ label: faucet.busy ? "Requesting…" : "Get test USDC", onClick: faucet.claim, disabled: faucet.busy }}>
-        1,000 test USDC and a little SOL for fees. They have no value and exist only on devnet.
+      <ActionCard kicker={CLUSTER === "devnet" ? "Devnet" : "Test funds"} title={<>Get free test <span className="serif-i text-world-a">funds.</span></>} primary={{ label: faucet.busy ? "Requesting…" : "Get test USDC", onClick: faucet.claim, disabled: faucet.busy }}>
+        Test USDC and a little SOL for fees. They have no value and exist only on {CLUSTER}.
       </ActionCard>
     );
   else if (closingHeld)
@@ -154,7 +154,7 @@ export function TodayView() {
         primary={{ label: "Open the round", href: `/markets/${live.pairId}` }}
         secondary={{ label: "All markets", href: "/markets" }}
       >
-        <span className="text-faint">If </span>{shortCondition(live.a)}<span className="text-faint">, then </span>{shortCondition(live.b)}. You see the result in a few minutes.
+        <span className="text-faint">If </span>{shortCondition(live.a)}<span className="text-faint">, then </span>{shortCondition(live.b)}. Result in about {Math.max(1, Math.round((live.endB - rounds.now) / 60))} min.
       </ActionCard>
     );
   else if (positions.length === 0 && featured)

@@ -24,7 +24,7 @@ export default function Api() {
       accent="API."
       lead={
         <>
-          <strong>The app has five server routes, all under <C>/api</C>, and none of them needs authentication or touches user funds.</strong>{" "}
+          <strong>The app has six server routes, all under <C>/api</C>, and none of them needs authentication or touches user funds.</strong>{" "}
           Everything else the browser shows comes straight from the Solana RPC. Responses are JSON unless noted; the examples below are real responses from the devnet deployment.
         </>
       }
@@ -80,7 +80,7 @@ export default function Api() {
       <P>
         Reads the newest 24 pairs (one registry read and one batched fetch, not every pair), keeps the ones the resolver created with category <C>Live round</C>, and returns the open round with at least 45 seconds left as <C>live</C>, the other open rounds as <C>upcoming</C>, the last five closed ones as <C>recent</C>, and the Pyth prices they settle on. Cached for 4 seconds; <C>enabled</C> is false when the server knows no resolver address. The landing card, the Markets banner and Today read it every 5 seconds.
       </P>
-      <Pre label="response (trimmed)">{`{"now":1796517256,"enabled":true,
+      <Pre label="example response (localnet, trimmed)">{`{"now":1796517256,"enabled":true,
  "live":{"pairId":8,"a":{"feed":"SOL/USD","op":">","strike":57.32,"title":"SOL/USD above $57.32 at expiry"},
   "b":{"feed":"BTC/USD","op":">","strike":42938,"title":"BTC/USD above $42,938 at expiry"},
   "startTs":1796517234,"endA":1796517594,"endB":1796517654,"pA":0.5,"pBA":0.6,"pBNA":0.4,
@@ -111,7 +111,7 @@ export default function Api() {
           [<C key="f">feed</C>, FEEDS.join(", ")],
           [<C key="o">op</C>, <><C>&quot;&gt;&quot;</C> or <C>&quot;&lt;&quot;</C> (anything else means above)</>],
           [<C key="s">strike</C>, "Positive number, USD"],
-          [<C key="e">endTs</C>, "Unix seconds, at least 5 minutes and at most 90 days from now"],
+          [<C key="e">endTs</C>, "Unix seconds, at least 5 minutes and at most 30 days from now (PREDICT’s limit)"],
           [<C key="p">priceBps</C>, "Opening P(A), 100 to 9900"],
         ]}
       />

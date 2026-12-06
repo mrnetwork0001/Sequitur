@@ -69,17 +69,17 @@ export function AutopilotSection() {
           <div>
             <Kicker no="06">Autopilot</Kicker>
             <h2 className="display mt-6 text-[clamp(2.2rem,4.6vw,4rem)]">
-              <Words text="Two bots keep every pair" />{" "}
+              <Words text="Two bots keep pairs priced and" />{" "}
               <span className="rw">
                 <span className="serif-i text-world-a" style={{ "--w": 5 } as CSSProperties}>
-                  coherent.
+                  settled.
                 </span>
               </span>
             </h2>
           </div>
           <p className="rv text-[15px] leading-relaxed text-muted" style={{ "--d": 3 } as CSSProperties}>
-            A keeper trades the direct B market back to the blend the branch markets imply. A resolver settles price conditions from Pyth at expiry. Neither holds user funds, and each
-            one writes what it did, and why, into an on-chain memo you can check.
+            A keeper trades the direct B market back to the blend the branch markets imply. A resolver settles price conditions from Pyth at expiry. On test clusters the resolver also keeps a short live round open, so there is always a pair that settles within minutes. Neither bot holds
+            user funds, and each one writes what it did, and why, into an on-chain memo you can check.
           </p>
         </Reveal>
 

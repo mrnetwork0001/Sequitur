@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     if (!(feed in PYTH_FEEDS)) throw new Error("Unknown feed");
     if (!(strike > 0)) throw new Error("Strike must be positive");
     if (!(endTs >= nowTs() + 300)) throw new Error("Expiry must be at least 5 minutes away");
-    if (endTs > nowTs() + 90 * 86_400) throw new Error("Expiry must be within 90 days");
+    if (endTs > nowTs() + 30 * 86_400) throw new Error("Expiry must be within 30 days (PREDICT's limit)");
     if (!(priceBps >= 100 && priceBps <= 9900)) throw new Error("Opening P(A) must be 1–99%");
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message || "Invalid request" }, { status: 400 });

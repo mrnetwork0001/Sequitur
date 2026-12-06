@@ -242,7 +242,7 @@ export function LiftChart({ view }: { view: PairView }) {
   if (points.length < 2) {
     return (
       <p className="py-10 text-center text-[12.5px] text-muted">
-        History builds from the keeper’s on-chain snapshots. The first ones land within a couple of minutes of the autopilot starting.
+        History builds from the keeper’s on-chain snapshots of open pairs, posted about every two minutes while the autopilot runs.
       </p>
     );
   }

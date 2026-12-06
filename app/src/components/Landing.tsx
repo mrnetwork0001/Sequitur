@@ -123,6 +123,10 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             <span className="w-5 font-mono text-[10.5px] text-faint">{String(SECTIONS.length + 1).padStart(2, "0")}</span>
             Docs
           </Link>
+          <Link href="/markets" onClick={onClose} tabIndex={open ? 0 : -1} className="press flex min-h-[48px] items-center gap-4 px-3 text-[15px] text-fg">
+            <span className="w-5 font-mono text-[10.5px] text-faint">{String(SECTIONS.length + 2).padStart(2, "0")}</span>
+            Markets
+          </Link>
         </nav>
         <div className="flex items-center gap-2 border-t border-line p-4">
           <Link href="/app" onClick={onClose} tabIndex={open ? 0 : -1} className="press inline-flex h-12 flex-1 items-center justify-center bg-paper text-[14px] font-medium text-ink">
@@ -173,7 +177,7 @@ function Nav() {
   return (
     <header
       className={cx(
-        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
+        "fixed inset-x-0 top-[var(--net-bar,0px)] z-50 border-b transition-colors duration-300",
         scrolled ? "border-line bg-bg/85 backdrop-blur-md" : "border-transparent"
       )}
     >
@@ -326,7 +330,7 @@ function LedgerStrip({ live }: { live: ReturnType<typeof useLivePairs> }) {
   const keeperLive = lastObs !== null && log.updatedAt / 1000 - lastObs < 15 * 60;
   const cells: [string, string, string?][] = [
     ["Pairs open", live.views ? String(live.open.length) : "…", `of ${live.views?.length ?? "…"} on ${CLUSTER}`],
-    ["USDC escrowed", live.views ? usd(live.escrowed, { compact: true }) : "…", "split through Sequitur"],
+    ["USDC split to date", live.views ? usd(live.escrowed, { compact: true }) : "…", "cumulative, all pairs"],
     ["Branch liquidity", live.views ? usd(live.depth, { compact: true }) : "…", "both worlds, marked to market"],
     [
       "Strongest lift",
@@ -497,7 +501,7 @@ function WorldsSection({ worlds, setWorlds, presets }: { worlds: Worlds; setWorl
           {[
             ["Lift", "P(B|A) − P(B|¬A), in percentage points. Positive: A makes B more likely. Negative: less likely. Near zero: the worlds agree."],
             ["Implied P(B)", "The conditional prices blended by P(A). It is what B “should” cost given the other three markets."],
-            ["Arbitrage check", "A pair can link a standalone B market. When its price drifts from the implied P(B), the gap is shown, and traders can close it."],
+            ["Arbitrage check", "A pair can link a standalone B market. When its price drifts from the implied P(B), the gap is shown, and the keeper or any trader can close it."],
           ].map(([k, v], i) => (
             <div key={k} className="rv bg-bg p-6" style={{ "--d": i } as CSSProperties}>
               <div className="text-[15px] text-fg">{k}</div>
@@ -663,13 +667,15 @@ const INSTRUCTIONS: [string, string, string][] = [
   ["set_featured", "admin", "Curates the verified listing."],
 ];
 
-function EscrowFigure({ escrowed }: { escrowed: number | null }) {
-  const amount = escrowed !== null ? usd(escrowed, { compact: true }) : "N";
+// The figure states the invariant symbolically: the only on-chain total the app reads is
+// cumulative (it never falls on merge or redeem), so it is not shown as a balance.
+function EscrowFigure() {
+  const amount = "N";
   return (
     <Reveal className="plate border border-line-strong bg-sheet/80">
       <div className="flex items-center justify-between border-b border-line px-5 py-3">
         <span className="kicker">Fig. 3 · The vault</span>
-        <span className="kicker text-muted">{escrowed !== null ? `all pairs, ${CLUSTER}` : "per pair"}</span>
+        <span className="kicker text-muted">per pair</span>
       </div>
       <svg viewBox="0 0 520 250" className="h-auto w-full" aria-hidden>
         {/* vault */}
@@ -698,7 +704,7 @@ function EscrowFigure({ escrowed }: { escrowed: number | null }) {
   );
 }
 
-function Escrow({ live }: { live: ReturnType<typeof useLivePairs> }) {
+function Escrow() {
   return (
     <section id="escrow" className="scroll-mt-20 border-t border-line py-28">
       <div className={wrap}>
@@ -712,9 +718,9 @@ function Escrow({ live }: { live: ReturnType<typeof useLivePairs> }) {
         />
         <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="space-y-6">
-            <EscrowFigure escrowed={live.views ? live.escrowed : null} />
+            <EscrowFigure />
             <Reveal className="rv border border-line p-5 font-mono text-[12.5px] leading-[1.9]">
-              <div className="text-faint">{"// invariant, checked by the program"}</div>
+              <div className="text-faint">{"// invariant, kept by construction, asserted in the e2e test"}</div>
               <div>
                 <span className="text-muted">before A:</span> vault <span className="text-faint">==</span>{" "}
                 <span className="text-world-a">supply(cA_YES)</span> <span className="text-faint">==</span>{" "}
@@ -796,7 +802,7 @@ function Uses() {
       art: "use-traders" as ArtName,
       who: "Traders",
       line: "Take a view on a consequence without paying for the condition.",
-      body: "Think B follows from A but have no edge on A itself? Trade B in A’s world. If A fails, the stake returns and you’ve lost only time.",
+      body: "Think B follows from A but have no edge on A itself? Trade B in A’s world. If A fails, the stake returns and you’ve lost only time. Your portfolio rebuilds P&L from your wallet’s own transactions, and every result has a share card.",
       href: "/markets",
       cta: "Browse markets",
     },
@@ -854,10 +860,10 @@ function Uses() {
 
 function Honest() {
   const items = [
-    ["Resolvers are mostly people.", "Each PREDICT market is resolved by its creator. Pairs marked Pyth-resolved are settled by a bot from Pyth’s on-chain price, with the price account and transaction posted on the market page. Every market page lists its resolvers; check who resolves before you trade."],
+    ["Check who resolves.", "Each PREDICT market is resolved by its creator. Pairs marked Pyth-resolved are settled by a bot from Pyth’s on-chain price, with the price account and transaction posted on the market page. Every market page lists its resolvers; check who resolves before you trade."],
     ["Branch liquidity is in cA tokens.", "LPs in the branch markets hold cA_YES or cA_NO, so the value of that liquidity depends on A’s outcome as well as B’s."],
     ["Withdrawals change after resolution.", "PREDICT blocks normal liquidity withdrawals once a market resolves. LPs recover through claim_lp_residuals and claim_winnings, which the app runs for you."],
-    ["The bots are run by this deployment.", "The keeper trades its own USDC and the Pyth resolver is the authority on the markets it creates. Neither touches user funds, and every action is posted on-chain with its reason, but they run on the operator’s infrastructure."],
+    ["The bots are run by this deployment.", "The keeper trades its own USDC and the Pyth resolver is the authority on the markets it creates. The resolver also launches the short live rounds and seeds them with its own test USDC. Neither touches user funds, and every action is posted on-chain with its reason, but they run on the operator’s infrastructure."],
     ["Not audited.", "Sequitur’s escrow is small and covered by end-to-end tests against the real PREDICT binary, but it has not had an external audit."],
     [
       CLUSTER === "mainnet" ? "Real funds." : "Test funds.",
@@ -909,13 +915,17 @@ function SectionHeadStack() {
 const FAQ: [string, ReactNode][] = [
   ["Is the refund really 100%?", "Yes, of the stake. The refund leg is the half of your split that was never traded, so it pays no fee and has no price risk. If your world doesn’t happen, it redeems 1:1 for the USDC you put in. Network fees for the transactions are separate."],
   ["Who sets the prices?", "PREDICT’s official pm-AMM. Sequitur only escrows USDC and mints the conditional tokens that the branch markets use as collateral. It has no pricing logic of its own. The keeper bot trades on PREDICT like any user, only to pull a direct B market back to the blend its branch markets imply."],
-  ["Who decides the outcomes?", "Each PREDICT market’s creator resolves it. Market A decides which conditional token redeems; the branch markets decide B. Price conditions such as “SOL/USD above $X” can be Pyth-resolved: a resolver bot settles them from Pyth’s on-chain price at expiry and posts the evidence. The market page names every resolver."],
-  ["What does a trade cost?", "PREDICT’s 2% fee on the traded leg, price impact from the pool, and Solana network fees. The ticket shows each before you sign, and your slippage limit caps the price."],
+  ["Who decides the outcomes?", "Each PREDICT market’s creator resolves it. Market A decides which conditional token redeems; the branch markets decide B. Price conditions such as “SOL/USD above $X” can be Pyth-resolved: a resolver bot settles them from the first Pyth price it reads that was published after expiry (after 20 minutes without one it uses the latest price and flags it stale) and posts the evidence. The market page names every resolver."],
+  ["What does a trade cost?", "PREDICT’s 2% fee on the traded leg, price impact from the pool, and Solana network fees. The ticket shows the fee and the price impact before you sign, and your slippage limit caps the fill."],
   ["Can I exit before anything resolves?", "Yes. Close a position from the market page: it sells your B shares back to the pool and merges matched cA_YES + cA_NO into USDC."],
   ["What is lift, exactly?", "P(B|A) − P(B|¬A), from the two branch markets. It is the market’s price for how much A moves B. It is a price, not a proof of cause."],
   ["Can Market A be any PREDICT market?", "Any unresolved USDC market on PREDICT. A creator can build a pair on an existing market or create Market A as part of the launch."],
   ["What does the coherence keeper do?", "When a pair also lists B on its own, its price should match the implied blend P(A)·P(B|A) + P(¬A)·P(B|¬A). A keeper bot checks every open pair that has a direct B market about every 20 seconds and trades it back toward the blend when the gap passes 1.5 pp, within a per-fix cap, then posts the before and after gap on-chain. Each market page shows the latest fixes with links."],
-  ["Does the app hold my keys or funds?", "No. Every trade, claim and launch step is built in your browser and signed by your wallet. The one exception is a Pyth price condition for Market A, which the server creates with the resolver key so the bot can settle it. Funds sit in PREDICT markets, in the Sequitur vault, or in your wallet."],
+  ["Does the app hold my keys or funds?", "No. Every trade, claim and launch step is built in your browser and signed by your wallet. Two exceptions: a Pyth price condition for Market A is created on the server with the resolver key so the bot can settle it, and live rounds are launched by the resolver bot with its own funds. Off mainnet, the optional test wallet is a key this page creates and keeps in your browser’s storage. Funds sit in PREDICT markets, in the Sequitur vault, or in your wallet."],
+  ["What is a live round?", "A short pair the resolver bot launches and settles from Pyth, so you can see a whole trade, from stake to payout or refund, in minutes. PREDICT markets must run at least five minutes, so a round cannot be shorter. How often rounds open depends on the SOL the bot holds. Test clusters only."],
+  ["Do I need a wallet to try it?", "Not on devnet. The test wallet is a key saved in this browser and filled with test USDC from the faucet in one tap. It has no value and never exists on mainnet."],
+  ["What stops me overpaying in a thin pool?", <>The ticket measures how far your own order moves the price. It warns at 5 pp, asks for an explicit confirmation at 15 pp, refuses an order that cannot profit even if it wins, and offers the largest size the pool can take calmly. Closing a position gets the same check. <Link className="u-link text-fg" href="/docs/price-impact">How the guard works</Link>.</>],
+  ["Can I show a result?", "Every position has a share card: an image and a public link, drawn on the server from chain data only. The link carries just a wallet and a pair, so a card cannot claim a trade that did not happen."],
 ];
 
 function Faq() {
@@ -1001,6 +1011,9 @@ function Footer() {
           <div className="kicker mb-4">Read</div>
           <ul className="space-y-2 text-[13px] text-muted">
             <li><Link className="u-link hover:text-fg" href="/docs">Docs</Link></li>
+            <li><Link className="u-link hover:text-fg" href="/docs/how-it-works">How it works</Link></li>
+            <li><Link className="u-link hover:text-fg" href="/docs/price-impact">Price-impact guard</Link></li>
+            <li><Link className="u-link hover:text-fg" href="/docs/limits">Limits and FAQ</Link></li>
             <li><a className="u-link hover:text-fg" href="#mechanism">Mechanism</a></li>
             <li><a className="u-link hover:text-fg" href="#autopilot">Autopilot</a></li>
             <li><a className="u-link hover:text-fg" href="#escrow">Escrow invariant</a></li>
@@ -1060,7 +1073,7 @@ export function Landing() {
       <Payoffs worlds={worlds} />
       <LivePairs live={live} />
       <AutopilotSection />
-      <Escrow live={live} />
+      <Escrow />
       <Uses />
       <Honest />
       <Faq />

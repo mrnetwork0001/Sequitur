@@ -203,7 +203,7 @@ export async function renderCardElement(c: CardData, theme: CardTheme) {
               ["Out", money(c.received)],
               ["Value", money(c.value)],
               [`P(${side})`, `${pctOf(c.pEntry)} → ${pctOf(c.pNow)}`],
-              ["Time", duration(held).replace("Closed", "—")],
+              ["Held", duration(held).replace("Closed", "—")],
             ].map(([k, v]) => (
               <div key={k} style={{ display: "flex", marginRight: 30 }}>
                 <span style={{ color: P.faint, marginRight: 9 }}>{k}</span>

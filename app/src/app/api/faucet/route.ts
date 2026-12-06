@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
     const sol = await airdrop(connection, wallet, 2);
     const keyFile = path.join(keysDir(), "usdc-mint-authority.json");
     if (!fs.existsSync(keyFile)) {
-      return NextResponse.json({ error: `Missing ${keyFile}: start the validator with scripts/localnet.sh` }, { status: 500 });
+      return NextResponse.json({ error: "USDC mint authority key not found: start the validator with scripts/localnet.sh" }, { status: 500 });
     }
     const authority = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(keyFile, "utf8"))));
     await airdrop(connection, authority.publicKey, 1);
@@ -104,7 +104,7 @@ export async function POST(req: NextRequest) {
   if (!res || !res.ok) {
     const reason = (data as { error?: string }).error ?? "PREDICT faucet unavailable";
     return NextResponse.json(
-      { error: `${reason}. The PREDICT devnet faucet allows one request per wallet per hour.`, airdrop: sol },
+      { error: res?.status === 429 ? `${reason}. The PREDICT devnet faucet allows one request per wallet per hour.` : reason, airdrop: sol },
       { status: res?.status ?? 502 }
     );
   }

@@ -100,7 +100,7 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
         <h2 className="display text-[30px] leading-none">
           Choose a <span className="serif-i text-world-a">wallet.</span>
         </h2>
-        <p className="mt-3 text-[13px] leading-relaxed text-muted">Every transaction is built in this page and signed in your wallet. Sequitur never sees your keys.</p>
+        <p className="mt-3 text-[13px] leading-relaxed text-muted">Every transaction is built in this page and signed in your wallet. Sequitur never sees an extension wallet’s keys; the test wallet’s key is created and kept in this browser.</p>
       </div>
       <ul className="mt-4 border-t border-line">
         {list.map((w, i) => {
@@ -197,6 +197,8 @@ export function WalletButton() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
+        aria-haspopup="menu"
+        aria-expanded={open}
         className="inline-flex h-8 items-center gap-2 border border-line-strong px-3 font-mono text-[11.5px] text-fg transition-colors hover:border-muted"
       >
         <span className="h-1.5 w-1.5 bg-yes" />
@@ -267,11 +269,14 @@ export function TxModal() {
 }
 
 function TxPanel({ a, onClose, onShare }: { a: Activity; onClose?: () => void; onShare?: () => void }) {
+  const { wallet } = useWallet();
+  // The test wallet signs in the page: there is no wallet window to approve in.
+  const silent = !!wallet && isTestWallet(wallet.adapter.name);
   const steps = a.steps ?? [];
   const cur = a.step ?? 0;
   const phase = a.state === "pending" ? a.phase ?? "prepare" : a.state;
   const headline =
-    phase === "prepare" ? "Preparing" : phase === "approve" ? "Approve in your" : phase === "confirm" ? "Confirming on" : phase === "success" ? "Confirmed" : "Didn’t go";
+    phase === "prepare" ? "Preparing" : phase === "approve" ? (silent ? "Signing with the test" : "Approve in your") : phase === "confirm" ? "Confirming on" : phase === "success" ? "Confirmed" : "Didn’t go";
   const accent = phase === "approve" ? "wallet." : phase === "confirm" ? "Solana." : phase === "success" ? "on-chain." : phase === "error" ? "through." : "transaction.";
 
   return (
@@ -286,15 +291,17 @@ function TxPanel({ a, onClose, onShare }: { a: Activity; onClose?: () => void; o
         </h2>
         <p className={cx("mt-3 text-[13px] leading-relaxed", phase === "error" ? "text-no" : "text-muted")}>
           {phase === "approve"
-            ? "Check the details in the wallet window and approve. Each step is simulated first, so a failing transaction never reaches your wallet."
+            ? silent
+              ? "The test wallet signs in this page, so there is nothing to approve. Each step is simulated first, so a failing transaction is never sent."
+              : "Check the details in the wallet window and approve. Each step is simulated first, so a failing transaction never reaches your wallet."
             : phase === "confirm"
               ? "Sent. Waiting for the cluster to confirm the transaction."
               : phase === "prepare"
                 ? "Building and simulating the transaction in your browser."
                 : phase === "success"
                   ? steps.length > 1
-                    ? `All ${steps.length} transactions are final on Solana.`
-                    : "The transaction is final on Solana."
+                    ? `All ${steps.length} transactions are confirmed on Solana.`
+                    : "The transaction is confirmed on Solana."
                   : a.detail}
         </p>
       </div>
@@ -315,7 +322,7 @@ function TxPanel({ a, onClose, onShare }: { a: Activity; onClose?: () => void; o
       </ol>
       {(a.signature || phase === "approve") && (
         <div className="flex items-center justify-between border-t border-line px-6 py-3">
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">{phase === "approve" ? "The popup is drawn by your wallet" : "Latest transaction"}</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">{phase === "approve" ? (silent ? "Signed by the test wallet" : "The popup is drawn by your wallet") : "Latest transaction"}</span>
           {a.signature && (
             <a href={explorerTx(a.signature)} target="_blank" rel="noreferrer" className="u-link font-mono text-[11px] text-world-a">
               {a.signature.slice(0, 8)}…
@@ -325,7 +332,7 @@ function TxPanel({ a, onClose, onShare }: { a: Activity; onClose?: () => void; o
       )}
       {onShare && onClose && (
         <div className="flex items-center justify-between gap-3 border-t border-line px-6 py-4">
-          <span className="text-[12.5px] text-muted">Your trade card is ready to share.</span>
+          <span className="text-[12.5px] text-muted">Your card is ready to share.</span>
           <div className="flex gap-2">
             <Button size="md" variant="ghost" onClick={onClose}>Done</Button>
             <Button size="md" variant="primary" onClick={onShare}>View card</Button>

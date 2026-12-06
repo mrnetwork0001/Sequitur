@@ -73,12 +73,12 @@ export default function Launch() {
 
       <H2 id="pyth">Pyth conditions</H2>
       <P>
-        Choosing a Pyth condition adds one server call before the wallet steps. <C>POST /api/oracle/condition</C> has the resolver key create Market A with the generated title and seed it with {SCRIPT.oracleSeedDevnet} test USDC on devnet ({SCRIPT.oracleSeedLocal} on localnet). Expiry must be at least 5 minutes and at most 90 days away. The form then continues as if you had picked that market as an existing A, so your wallet signs the rest. See the <A href="/docs/api#oracle">API page</A> for the contract and the <A href="/docs/autopilot#resolver">Autopilot page</A> for how it settles.
+        Choosing a Pyth condition adds one server call before the wallet steps. <C>POST /api/oracle/condition</C> has the resolver key create Market A with the generated title and seed it with {SCRIPT.oracleSeedDevnet} test USDC on devnet ({SCRIPT.oracleSeedLocal} on localnet). Expiry must be at least 5 minutes and at most 30 days away. The form then continues as if you had picked that market as an existing A, so your wallet signs the rest. See the <A href="/docs/api#oracle">API page</A> for the contract and the <A href="/docs/autopilot#resolver">Autopilot page</A> for how it settles.
       </P>
 
       <H2 id="after">After launch: creator tools</H2>
       <P>
-        On the market page, <B>Creator tools</B> lists the markets your wallet may resolve now (you are the authority and trading has ended): resolve A, and resolve the B markets together. <B>Withdraw liquidity</B> recovers your liquidity from every market in the pair: <C>withdraw_liquidity</C> before resolution, and <C>claim_lp_residuals</C> then <C>claim_winnings</C> after, because PREDICT blocks normal withdrawals once a market resolves. Liquidity paid out in cA tokens is redeemed afterwards through the normal claims.
+        On the market page, <B>Creator tools</B> lists the markets your wallet may resolve now (you are the authority and trading has ended): resolve A, and resolve the B markets together. <B>Withdraw liquidity</B> recovers your liquidity from every market in the pair. The app offers it once every market in the pair has resolved, through <C>claim_lp_residuals</C> then <C>claim_winnings</C>, because PREDICT blocks normal withdrawals once a market resolves. Liquidity paid out in cA tokens is redeemed afterwards through the normal claims.
       </P>
 
       <Callout label="What you are taking on" tone="warn">

@@ -245,7 +245,7 @@ export function HeroPlate({ view, loading }: { view: PairView | null; loading: b
               <div className="mt-1.5 text-[20px] font-light tabular-nums">{pct(implied)}</div>
             </div>
             <div className="px-5 py-3.5">
-              <div className="kicker">In escrow</div>
+              <div className="kicker">Split to date</div>
               <div className="mt-1.5 text-[20px] font-light tabular-nums">{d.escrowed !== null ? usd(d.escrowed, { compact: true }) : "—"}</div>
             </div>
           </div>

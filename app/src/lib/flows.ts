@@ -354,7 +354,7 @@ export async function buildClaims(
     } else if (shareYes + shareNo > 0n) {
       detail = "Your B position stays open until B resolves";
     } else {
-      detail = aYes ? "A resolved YES" : "A resolved NO: stakes on the other branch are returned 1:1";
+      detail = `A resolved ${aYes ? "YES" : "NO"}: the stake held for this world is returned 1:1`;
     }
     if (total > 0n) {
       ixs.push(await ixRedeem(connection, { pair, user, winningMint: winMint, amount: total }));

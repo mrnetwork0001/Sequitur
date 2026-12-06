@@ -132,7 +132,7 @@ export default function HowItWorks() {
         head={["Area", "What it holds"]}
         rows={[
           [<A key="m" href="/markets">/markets</A>, "Every pair with P(A), B|A, B|¬A, lift, liquidity, time to close and status, filtered as Open, Resolving, Settled or All. Pairs from creators outside NEXT_PUBLIC_TRUSTED_CREATORS sit behind a Show unverified toggle when that variable is set."],
-          [<C key="d">/markets/&lt;id&gt;</C>, "B in each world, the joint outcome matrix, lift over time from the keeper’s snapshots, the coherence keeper band and feed, the Pyth oracle panel for resolver-owned markets, the trade ticket, your position with claims and close, creator tools, and the four underlying PREDICT accounts with their resolvers."],
+          [<C key="d">/markets/&lt;id&gt;</C>, "B in each world, the joint outcome matrix, lift over time from the keeper’s snapshots, the coherence keeper band and feed, the Pyth oracle panel for resolver-owned markets, the trade ticket, your position with claims and close, creator tools, and the three or four underlying PREDICT accounts with their resolvers."],
           [<A key="p" href="/portfolio">/portfolio</A>, "Positions across all pairs at pool prices, P&L per position and over time, claimable payouts with Claim all, closed positions, and a Card button per pair."],
           [<A key="l" href="/launch">/launch</A>, "The launch form for a new pair, with a resumable step list once it starts."],
           [<C key="c">/card/&lt;wallet&gt;/&lt;pair&gt;</C>, "A public page for one wallet’s result on one pair; its preview image is the card itself."],

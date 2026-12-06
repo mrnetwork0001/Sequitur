@@ -137,8 +137,8 @@ export function MechanismFigure() {
             slippage limit reverts the whole transaction, and your USDC never leaves the wallet.
           </p>
           <p>
-            <span className="text-fg">Unwind any time.</span> Before A resolves, matching cA_YES + cA_NO merge back into USDC, and
-            closing a position sells your shares and merges what’s left back into USDC.
+            <span className="text-fg">Unwind while trading is open.</span> Matching cA_YES + cA_NO merge back into USDC at any time before A
+            resolves; closing a position sells your shares and merges what’s left back into USDC.
           </p>
         </div>
       </div>

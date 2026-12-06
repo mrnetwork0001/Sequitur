@@ -65,14 +65,14 @@ export function MoreView() {
       </RowGroup>
 
       <RowGroup title="Do">
-        <ListRow href="/launch" icon={<NavGlyph name="launch" />} title="Launch a market" line="Pair two events, or condition on a Pyth price" />
+        <ListRow href="/launch" icon={<NavGlyph name="launch" />} title="Launch a pair" line="Pair two events, or condition on a Pyth price" />
         {faucet.available && (
           <ListRow
             onClick={faucet.claim}
             disabled={faucet.busy}
             icon={faucet.busy ? <StatusMark state="pending" /> : <Mark>$</Mark>}
             title={faucet.busy ? "Requesting test funds…" : "Get test USDC"}
-            line="1,000 test USDC and SOL for fees, once an hour"
+            line={CLUSTER === "devnet" ? "Test USDC and SOL for fees, up to once an hour" : "Test USDC and SOL for fees"}
           />
         )}
         <ListRow
@@ -93,15 +93,13 @@ export function MoreView() {
       {publicKey && (
         <RowGroup title="Wallet">
           <ListRow onClick={() => setVisible(true)} icon={<NavGlyph name="more" />} title="Change wallet" line="Pick another wallet" />
-          <ListRow onClick={() => void disconnect()} icon={<Mark>×</Mark>} title="Disconnect" line="Forget this wallet in this browser" />
+          <ListRow onClick={() => void disconnect()} icon={<Mark>×</Mark>} title="Disconnect" line="Disconnect this wallet from the app" />
         </RowGroup>
       )}
 
       <footer className="space-y-2 pb-2 pt-2 text-center text-[12px] text-faint">
-        <div className={cx("inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em]", CLUSTER === "mainnet" ? "text-muted" : "text-warn")}>
-          <span className={cx("h-1.5 w-1.5", CLUSTER === "mainnet" ? "bg-yes" : "bg-warn")} />
-          {CLUSTER_LABEL[CLUSTER]}
-          {CLUSTER !== "mainnet" && " · test funds, no value"}
+        <div className={cx("font-mono text-[10.5px] uppercase tracking-[0.12em]", CLUSTER === "mainnet" ? "text-no" : "text-warn")}>
+          {CLUSTER_LABEL[CLUSTER]} · {CLUSTER === "mainnet" ? "real funds" : "test funds, no value"}
         </div>
         <div>
           <a href={explorerAddress(program)} target="_blank" rel="noreferrer" className="u-link font-mono">
@@ -109,7 +107,7 @@ export function MoreView() {
           </a>
           <span className="mx-2">·</span>
           <Link href="/" className="u-link">
-            sequitur home
+            Sequitur home
           </Link>
         </div>
       </footer>

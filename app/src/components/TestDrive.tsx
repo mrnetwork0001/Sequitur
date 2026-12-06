@@ -6,6 +6,7 @@
 // sessionStorage.
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { DEMO_FEATURES } from "../lib/config";
 import { TestWalletName } from "../lib/test-wallet";
@@ -19,6 +20,8 @@ export function TestDrive() {
   const { wallet, select, publicKey } = useWallet();
   const { usdc } = useMarketData();
   const faucet = useFaucet();
+  // In-app links (Today, the Markets banner) arrive without a page load, so check on every route change.
+  const pathname = usePathname();
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -29,8 +32,8 @@ export function TestDrive() {
     sessionStorage.setItem(FLAG, "1");
     // A wallet the visitor chose before (Phantom, ...) is restored by autoConnect; keep it.
     if (!wallet) select(TestWalletName);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- on arrival at each route
+  }, [pathname]);
 
   const { claim, busy } = faucet;
   useEffect(() => {

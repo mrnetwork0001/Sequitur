@@ -89,11 +89,14 @@ export function signedMoney(v: number) {
 export function cardText(c: CardData) {
   const cond = c.world === "n" ? `if not ${c.eventA}, then ${c.eventB}` : c.world === "a" ? `if ${c.eventA}, then ${c.eventB}` : c.eventA;
   const { side } = legLabel(c.leg);
-  const pct = c.cost > 0 ? ` (${c.pnl >= 0 ? "+" : "-"}${Math.abs((c.pnl / c.cost) * 100).toFixed(1)}%)` : "";
-  const amount = `${c.pnl >= 0 ? "+" : "-"}${money(c.pnl)}${pct}`;
+  const share = c.cost > 0 ? `${Math.abs((c.pnl / c.cost) * 100).toFixed(1)}%` : "";
+  const sign = c.pnl >= 0 ? "+" : "−";
+  // "Up" and "Down" already carry the direction; the settled forms keep the sign.
+  const plain = `${money(c.pnl)}${share ? ` (${share})` : ""}`;
+  const amount = `${sign}${money(c.pnl)}${share ? ` (${sign}${share})` : ""}`;
   const lead = {
-    open: c.pnl >= 0 ? `Up ${amount}` : `Down ${amount}`,
-    awaiting: `${c.pnl >= 0 ? "Up" : "Down"} ${amount}, awaiting settlement,`,
+    open: c.pnl >= 0 ? `Up ${plain}` : `Down ${plain}`,
+    awaiting: `${c.pnl >= 0 ? "Up" : "Down"} ${plain}, awaiting settlement,`,
     closed: `Closed ${amount}`,
     won: `Settled ${amount}`,
     lost: `Settled ${amount}`,

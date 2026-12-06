@@ -70,7 +70,7 @@ export default async function CardPage({ params }: { params: Params }) {
               {c.kind === "awaiting" && " Trading has ended and the market is waiting to settle, so the figure is marked at the last pool price until the result is in."}
             </p>
             <p>
-              Sequitur markets are conditional: you trade B in the world where A happens. If A doesn’t happen, the escrow returns the stake in full.
+              Sequitur markets are conditional: you trade B in one world of A. If the other world happens, the escrow returns the stake in full.
             </p>
             {c.cluster !== "mainnet" && <p className="text-warn">This card is from {c.cluster}. The funds are test tokens with no value.</p>}
           </div>

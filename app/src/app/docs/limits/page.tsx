@@ -36,7 +36,7 @@ const FAQ: [string, React.ReactNode][] = [
   ],
   [
     "Does the app hold my keys or funds?",
-    <>No. Every transaction is built in your browser and signed by your wallet. Funds sit in PREDICT pools, in the pair’s vault or in your wallet. The server holds only the bot and faucet keys.</>,
+    <>No. Every trade, claim and launch step is built in your browser and signed by your wallet. Two exceptions: a Pyth condition for Market A is created by the server with the resolver key, and the optional test wallet is a key this page creates and keeps in this browser. Funds sit in PREDICT pools, in the pair’s vault or in your wallet. The server holds only the bot and faucet keys.</>,
   ],
   [
     "Is lift proof that A causes B?",
@@ -66,6 +66,7 @@ export default function Limits() {
           ["USDC", <Tag key="2" tone="test">Test token</Tag>, <>PREDICT’s devnet mock mint <Addr value={DEVNET.usdc} short />. No value.</>],
           ["Faucet", <Tag key="3" tone="test">Test funds</Tag>, "Real devnet transfers of test tokens. USDC comes from PREDICT’s faucet, 1,000 per wallet per hour; SOL from a devnet airdrop or this deployment’s faucet wallet."],
           ["Test wallet", <Tag key="4" tone="test">Test only</Tag>, <>A keypair saved in this browser’s localStorage (<C>app/src/lib/test-wallet.ts</C>), offered only off mainnet. It survives refreshes and disconnects; clearing site data loses it, and any script on this origin could read it, which is why it never exists on mainnet.</>],
+          ["Live rounds", <Tag key="9" tone="test">Run by this deployment</Tag>, "Short Pyth-settled pairs the resolver bot launches and seeds with its own test USDC. How often they open depends on the resolver’s SOL; with too little, they pause."],
           ["Pool depth", <Tag key="5" tone="real">Real, thin</Tag>, "Real PREDICT pools seeded with small amounts of test USDC, so orders move prices a lot."],
           ["Portfolio value", <Tag key="6" tone="preview">Estimate</Tag>, "Marked at spot pool prices, not at what a sale would fetch."],
           ["P&L history", <Tag key="7" tone="preview">Derived</Tag>, `Rebuilt from the wallet’s last ${SCRIPT.walletHistory} transactions and priced at keeper snapshots taken about every two minutes.`],
@@ -81,7 +82,7 @@ export default function Limits() {
 
       <H2 id="data">Keys and your data</H2>
       <UL>
-        <li>There is no database and no account. The browser’s local storage holds only the theme, an unfinished launch (<C>sequitur:launch:&lt;cluster&gt;:&lt;wallet&gt;</C>) and the wallet adapter’s note of which wallet you last picked.</li>
+        <li>There is no database and no account. The browser’s local storage holds the theme, an unfinished launch (<C>sequitur:launch:&lt;cluster&gt;:&lt;wallet&gt;</C>), the wallet adapter’s note of which wallet you last picked and, if you used it, the test wallet’s secret key (<C>sequitur:test-wallet:&lt;cluster&gt;</C>). Session storage briefly holds <C>sequitur:try</C> while a one-tap try connects.</li>
         <li>The server holds the bot and faucet keypairs, in the keys folder or <C>SEQUITUR_KEY_&lt;NAME&gt;</C> env vars. No route returns them.</li>
         <li>Everything you do is public on the chain, like any Solana transaction. A share card can be built for any wallet and pair by anyone who knows both.</li>
       </UL>

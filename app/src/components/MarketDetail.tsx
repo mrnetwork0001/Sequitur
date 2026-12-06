@@ -144,7 +144,7 @@ export function MarketDetail({ pairId }: { pairId: number }) {
   if (!view) {
     return (
       <Panel>
-        <Empty title={`Pair #${pairId} not found`}>
+        <Empty title={Number.isInteger(pairId) && pairId > 0 ? `Pair #${pairId} not found` : "That isn’t a pair"}>
           <Link className="text-accent-strong" href="/markets">Back to markets</Link>
         </Empty>
       </Panel>
@@ -185,7 +185,7 @@ export function MarketDetail({ pairId }: { pairId: number }) {
               </>
             ) : (
               <span>
-                Trading ended <span className="text-fg">{dateTime(v.a.endTs)}</span>
+                {v.status === "setup" ? "Not open yet · ends" : "Trading ended"} <span className="text-fg">{dateTime(v.a.endTs)}</span>
               </span>
             )}
           </div>
@@ -237,7 +237,7 @@ export function MarketDetail({ pairId }: { pairId: number }) {
             </div>
           </Panel>
         </div>
-        <div className="lg:sticky lg:top-16 lg:self-start">
+        <div className="lg:sticky lg:top-[calc(4rem+var(--net-bar,0px))] lg:self-start">
           <TradeTicket view={v} />
         </div>
       </div>

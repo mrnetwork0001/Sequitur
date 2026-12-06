@@ -91,7 +91,7 @@ export function MarketsView() {
       .sort((a, b) => Number(b.pair.featured) - Number(a.pair.featured) || b.depth - a.depth);
   }, [listed, filter, query, showUnverified]);
 
-  const hidden = (views ?? []).filter((v) => !v.trusted).length;
+  const hidden = listed.filter((v) => !v.trusted).length;
 
   return (
     <div className="space-y-4">
@@ -102,7 +102,7 @@ export function MarketsView() {
             Markets, <span className="serif-i text-world-a">in two worlds.</span>
           </h1>
           <p className="mt-3 text-[14px] text-muted">
-            Each row prices B twice: in the world where A happens, and in the world where it doesn’t. A keeper holds the direct B market to the implied blend; pairs tagged Pyth settle from an oracle.
+            Each row prices B twice: in the world where A happens, and in the world where it doesn’t. Where a pair also lists B on its own, a keeper holds it to the implied blend; pairs tagged Pyth settle from an oracle.
           </p>
         </div>
         <ButtonLink href="/launch">Launch a pair</ButtonLink>
@@ -123,7 +123,7 @@ export function MarketsView() {
           ]}
         />
         <div className="relative w-64 max-w-full">
-          <input className={inputClass} placeholder="Search events or category" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input className={inputClass} aria-label="Search pairs" placeholder="Search events or category" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
         {TRUSTED_CREATORS.length > 0 && hidden > 0 && (
           <label className="flex items-center gap-2 text-[12px] text-muted">

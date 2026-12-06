@@ -132,7 +132,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
     <div className="app-sheet relative min-h-screen bg-bg text-fg">
       {/* Reading pages: threads stay in the empty right column on wide screens, none on phones. */}
       <SiteBackdrop quiet minX={0.78} narrowThreads={0} />
-      <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
+      <header className="sticky top-[var(--net-bar,0px)] z-40 border-b border-line bg-bg/85 backdrop-blur-md">
         <div className="wrap-head flex h-16 items-center gap-7">
           <Logo />
           <nav aria-label="Site" className="ml-auto hidden items-center gap-8 text-[13px] text-muted min-[901px]:flex">
@@ -159,7 +159,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
 
       <div className="wrap relative z-[1] grid gap-12 min-[901px]:grid-cols-[230px_minmax(0,1fr)] lg:gap-16">
         <aside className="hidden min-[901px]:block">
-          <div className="sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto py-10 pr-2">
+          <div className="sticky top-[calc(4rem+var(--net-bar,0px))] max-h-[calc(100vh-4rem)] overflow-y-auto py-10 pr-2">
             <DocsNav pathname={pathname} />
           </div>
         </aside>

@@ -44,7 +44,7 @@ export function PnlChart({ series, events }: { series: PnlPoint[]; events: Walle
           <div className={cx("mt-2 text-[34px] font-light tabular-nums tracking-[-0.02em]", (sel?.pnl ?? 0) >= 0 ? "text-yes" : "text-no")}>{sel ? signed(sel.pnl) : "—"}</div>
           <div className="mt-1 font-mono text-[11px] tabular-nums text-faint">
             Positions {sel ? usd(sel.value * 1e6) : "—"}
-            {start && range !== "All" && sel && <span className="ml-3">{signed(sel.pnl - start.pnl)} this {range === "1D" ? "day" : "week"}</span>}
+            {start && range !== "All" && sel && <span className="ml-3">{signed(sel.pnl - start.pnl)} in the last {range === "1D" ? "24 h" : "7 days"}</span>}
           </div>
         </div>
         <Segmented value={range} onChange={setRange} options={(Object.keys(RANGES) as Range[]).map((r) => ({ value: r, label: r }))} />

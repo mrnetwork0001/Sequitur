@@ -26,7 +26,7 @@ npm run localnet                    # terminal 1: validator with PREDICT, Metapl
 npm run seed                        # terminal 2: registry, demo pairs and sample trades
 cp app/.env.example app/.env.local  # defaults to localnet
 npm run dev                         # http://localhost:3000
-npm run bots                        # terminal 3: keeper and resolver
+npm run bots                        # terminal 3: keeper, resolver and live rounds (ROUNDS=off to skip)
 npm run seed:oracle                 # optional: two Pyth-condition pairs`}</Pre>
       <P>
         <C>scripts/localnet.sh</C> loads PREDICT at its mainnet address, puts a local stand-in mint at the mainnet USDC address with a mint authority in <C>.localnet-keys/</C>, and deploys Sequitur upgradeable by your CLI keypair, so the app’s config is the same as mainnet’s. On localnet, Pyth prices are read from mainnet.
@@ -54,7 +54,7 @@ npm run test:e2e    # full lifecycle against the official PREDICT binary`}</Pre>
           [<C key="10">SEQUITUR_KEY_&lt;NAME&gt;</C>, "unset", <>Server only. A keypair as a JSON byte array, for hosts without a keys folder. <C>RESOLVER</C> enables Launch with a Pyth condition and <C>/api/bots</C>; <C>FAUCET</C> enables the devnet SOL fallback; <C>KEEPER</C> lets <C>/api/bots</C> and cards find the keeper.</>],
           [<C key="11">SEQUITUR_KEYS_DIR</C>, <><C>../.&lt;cluster&gt;-keys</C> from the app folder</>, "Server only. Folder of keypair files (keeper, resolver, faucet, usdc-mint-authority, authority). Env keys win over files."],
           [<C key="12">SOLANA_RPC_URL</C>, "NEXT_PUBLIC_SOLANA_RPC", "Server only. RPC for the faucet and the condition route."],
-          [<C key="13">PYTH_RPC_SERVER</C>, "NEXT_PUBLIC_PYTH_RPC", "Server only. RPC for /api/pyth."],
+          [<C key="13">PYTH_RPC_SERVER</C>, "NEXT_PUBLIC_PYTH_RPC", "Server only. RPC for /api/pyth and /api/rounds."],
           [<C key="14">NEXT_DIST_DIR</C>, ".next", "Build output folder, so a second build can run next to a live server."],
         ]}
       />
@@ -68,6 +68,13 @@ npm run test:e2e    # full lifecycle against the official PREDICT binary`}</Pre>
           [<C key="3">RESOLVER_SECONDS</C>, `${SCRIPT.resolverSeconds}`, "Seconds between resolver checks."],
           [<C key="4">KEEPER_MAX_USDC</C>, `${SCRIPT.maxFixLocal} on localnet, ${SCRIPT.maxFixElse} elsewhere`, "Largest buy per fix, in USDC."],
           [<C key="5">PYTH_GRACE_SECONDS</C>, `${SCRIPT.pythGraceSeconds}`, "How long after expiry to wait for a fresh Pyth price before using the latest one."],
+          [<C key="r1">ROUNDS</C>, "on (off on mainnet)", "Set to off to stop launching live rounds."],
+          [<C key="r2">ROUND_MINUTES, ROUND_SLOW_MINUTES</C>, "6, 30", "Market A’s life when the resolver holds at least ROUND_FAST_SOL, and when it holds less."],
+          [<C key="r3">ROUND_FAST_SOL, ROUND_MIN_SOL</C>, "5, 0.3", "SOL the resolver needs for fast rounds, and below which rounds pause."],
+          [<C key="r4">ROUND_LEAD_SECONDS</C>, "75", "The next round launches when the newest open one has this long left."],
+          [<C key="r5">ROUND_SEED_A, ROUND_SEED_BRANCH</C>, "2000 and 1500 on localnet, 300 and 250 elsewhere", "Seed liquidity per round, in USDC. Recovered after settlement."],
+          [<C key="r6">ROUND_FRESH_SECONDS</C>, "300", "A Pyth feed must have published this recently to be used in a round."],
+          [<C key="r7">ROUNDS_SECONDS</C>, "10", "Seconds between checks of the rounds loop."],
           [<C key="6">BOTS_MAINNET</C>, "unset", "Must be yes for the bots to start on mainnet."],
           [<C key="7">ORACLE_MINUTES</C>, "12", "Expiry of the short pair seed:oracle creates."],
           [<C key="8">RPC_URL, DEPLOY_KEYPAIR, PRIORITY_MICROLAMPORTS, CONFIRM</C>, "public RPC, ~/.config/solana/id.json, 0 devnet / 200,000 mainnet, unset", "scripts/deploy.sh. CONFIRM=\"deploy mainnet\" skips the typed prompt."],

@@ -44,7 +44,7 @@ export default function DocsHome() {
           <B>The Sequitur escrow</B> - locks USDC 1:1 into cA_YES and cA_NO, and redeems the winning one 1:1 after A resolves.
         </li>
         <li>
-          <B>Autopilot</B> - two bots run by this deployment: a keeper that holds each standalone B market at the blend the branches imply, and a resolver that settles price conditions from Pyth.
+          <B>Autopilot</B> - two bots run by this deployment: a keeper that holds each standalone B market at the blend the branches imply, and a resolver that settles price conditions from Pyth and, on test clusters, keeps a short live round open.
         </li>
       </UL>
 
@@ -62,6 +62,9 @@ export default function DocsHome() {
           ["Test-funds faucet", <><C>POST /api/faucet</C> (also the header’s Get test USDC button)</>],
           ["Pyth prices", <A key="py" href="/api/pyth">GET /api/pyth</A>],
           ["Bot addresses", <A key="b" href="/api/bots">GET /api/bots</A>],
+          ["Live rounds", <A key="r" href="/api/rounds">GET /api/rounds</A>],
+          ["Phone home and menu", <><C>/today</C> and <C>/more</C> (phones only; wider windows go to <C>/markets</C>)</>],
+          ["These docs", <A key="d" href="/docs">/docs</A>],
           ["Pyth condition status", <A key="o" href="/api/oracle/condition">GET /api/oracle/condition</A>],
           ["Open the app", <><C>/app</C> sends phones (900px wide or less) to <C>/today</C> and wider windows to <C>/markets</C></>],
           ["Sequitur escrow program", <Addr key="s" value={SEQUITUR_PROGRAM_ID.toBase58()} />],
@@ -79,7 +82,7 @@ export default function DocsHome() {
 
       <H2 id="stack">The stack, in one paragraph</H2>
       <P>
-        The escrow is an Anchor 0.31.1 program (<C>programs/sequitur</C>) that reads PREDICT’s <C>Market</C> accounts through <C>declare_program!(pm_amm)</C> and the official IDL. The app is Next.js {version("next")} on the App Router with Turbopack, React {version("react")} and Tailwind CSS {version("tailwindcss")}; wallets connect through <C>@solana/wallet-adapter</C> (Phantom and Solflare, plus a browser-saved test wallet off mainnet), transactions are built with <C>@solana/web3.js</C> {version("@solana/web3.js")} and <C>@coral-xyz/anchor</C> {version("@coral-xyz/anchor")} against the bundled IDLs in <C>app/src/idl</C>, and charts use <C>lightweight-charts</C> {version("lightweight-charts")}. Every pair, price, position and bot record the browser shows is read straight from the Solana RPC. Besides serving pages, the server adds five API routes: the faucet, Pyth price reads, bot addresses, creating Pyth conditions with the resolver key, and drawing share cards. Server keys live in a keys folder outside the app (<C>.devnet-keys/</C> at the repo root on devnet, or <C>SEQUITUR_KEYS_DIR</C>), or as <C>SEQUITUR_KEY_&lt;NAME&gt;</C> env vars on hosts without a disk. The keeper and resolver are a separate long-running Node process, <C>npm run bots</C>.
+        The escrow is an Anchor 0.31.1 program (<C>programs/sequitur</C>) that reads PREDICT’s <C>Market</C> accounts through <C>declare_program!(pm_amm)</C> and the official IDL. The app is Next.js {version("next")} on the App Router with Turbopack, React {version("react")} and Tailwind CSS {version("tailwindcss")}; wallets connect through <C>@solana/wallet-adapter</C> (Phantom and Solflare, plus a browser-saved test wallet off mainnet), transactions are built with <C>@solana/web3.js</C> {version("@solana/web3.js")} and <C>@coral-xyz/anchor</C> {version("@coral-xyz/anchor")} against the bundled IDLs in <C>app/src/idl</C>, and charts use <C>lightweight-charts</C> {version("lightweight-charts")}. Every pair, price, position and bot record the browser shows is read straight from the Solana RPC. Besides serving pages, the server adds six API routes: the faucet, Pyth price reads, bot addresses, live rounds, creating Pyth conditions with the resolver key, and drawing share cards. Server keys live in a keys folder outside the app (<C>.devnet-keys/</C> at the repo root on devnet, or <C>SEQUITUR_KEYS_DIR</C>), or as <C>SEQUITUR_KEY_&lt;NAME&gt;</C> env vars on hosts without a disk. The keeper and resolver are a separate long-running Node process, <C>npm run bots</C>, which also launches the live rounds.
       </P>
 
       <H2 id="reading-order">Reading order</H2>

@@ -34,7 +34,7 @@ export default function Autopilot() {
       accent="autopilot."
       lead={
         <>
-          <strong>Two bots run alongside the app: a coherence keeper that trades each standalone B market back to the price the branch markets imply, and a resolver that settles price conditions from Pyth.</strong>{" "}
+          <strong>Two bots run alongside the app: a coherence keeper that trades each standalone B market back to the price the branch markets imply, and a resolver that settles price conditions from Pyth. On test clusters the same process also keeps a short live round open.</strong>{" "}
           Neither touches user funds. Each writes what it did, and why, into an SPL Memo inside the same transaction, and the app reads that log back from the chain.
         </>
       }
@@ -107,6 +107,7 @@ export default function Autopilot() {
         <li>Market page: <B>Lift over time</B> from the snapshots, <B>Coherence keeper</B> with the live gap against the ±{band} pp band and the last five keeper and resolver entries for the pair, and <B>Pyth oracle</B> for resolver-owned markets with the live price and what each would resolve to.</li>
         <li>Landing page: the autopilot section, and a ledger strip that reads KEEPER LIVE when the last snapshot is under 15 minutes old.</li>
         <li>Portfolio and share cards: P&amp;L history priced at the snapshots.</li>
+        <li>Live rounds: the landing hero card and ticker, the banner on Markets and the Today card on phones.</li>
       </UL>
 
       <H2 id="running">Running the bots</H2>

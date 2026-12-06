@@ -13,7 +13,7 @@
 //
 //   rounds    Keeps a short "live round" open at all times: a fresh pair of Pyth price
 //             conditions (A closes ~6 min after launch, B a minute later) launched
-//             by the resolver, which then settles it. Each launch locks ~0.14 SOL of
+//             by the resolver, which then settles it. Each launch locks ~0.09 SOL on devnet (~0.14 against the local fixture) of
 //             rent that PREDICT never returns, so the pace follows the resolver's
 //             SOL: back to back above ROUND_FAST_SOL, ROUND_SLOW_MINUTES apart below
 //             it, paused under ROUND_MIN_SOL. Seed liquidity is withdrawn and
@@ -364,7 +364,9 @@ async function roundsTick() {
 if (CLUSTER === "mainnet" && process.env.BOTS_MAINNET !== "yes") {
   throw new Error("Refusing to run on mainnet without BOTS_MAINNET=yes (the keeper trades real USDC).");
 }
-console.log(`Sequitur autopilot · ${CLUSTER} · ${RPC_URL}\nPyth prices from ${PYTH_RPC}`);
+// RPC addresses often carry an API key: keep it out of the logs.
+const hideKey = (url: string) => url.replace(/(api[-_]?key=)[^&]+/gi, "$1<hidden>");
+console.log(`Sequitur autopilot · ${CLUSTER} · ${hideKey(RPC_URL)}\nPyth prices from ${hideKey(PYTH_RPC)}`);
 await fund(keeper.publicKey, "keeper", 2_000);
 await fund(resolver.publicKey, "resolver", 1_000);
 console.log("Set these in the app's env to show the feeds without the keys folder:");
