@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { ChevronLeft } from "lucide-react";
+import { BackMark } from "./glyphs";
 import { explorerAddress } from "../lib/config";
 import { dateTime, duration, pct, pp, shortAddr, usd } from "../lib/format";
 import { poolValue, secondsToClose, type PairView } from "../lib/pairs";
@@ -15,6 +15,9 @@ import { useMarketData } from "./Providers";
 import { TradeTicket } from "./TradeTicket";
 import { Empty, ExternalLink, Panel, Stat, Tag, cx } from "./ui";
 import { WorldMosaic } from "./WorldMosaic";
+import { AutopilotFeed, KeeperStatus, LiftChart, OraclePanel, PythTag } from "./Autopilot";
+import { oracleCondition } from "../lib/bots";
+import { useBotLog } from "../hooks/useBotLog";
 
 function OutcomeMatrix({ v }: { v: PairView }) {
   const { pA } = v.prices;
@@ -125,11 +128,17 @@ function MarketsTable({ v }: { v: PairView }) {
   );
 }
 
+function useIsOracleSafe(view: PairView | null) {
+  const { addresses } = useBotLog();
+  return !!view && !!oracleCondition(view.a, addresses.resolver);
+}
+
 export function MarketDetail({ pairId }: { pairId: number }) {
   const { views } = useMarketData();
   const view = views?.find((v) => v.pair.pairId === pairId) ?? null;
   const list = useMemo(() => (view ? [view] : null), [view]);
   const { holdings } = useHoldings(list);
+  const oracle = useIsOracleSafe(view);
 
   if (views === null) return <div className="h-40 animate-pulse border border-line bg-panel" />;
   if (!view) {
@@ -144,11 +153,12 @@ export function MarketDetail({ pairId }: { pairId: number }) {
 
   const v = view;
   const close = secondsToClose(v);
+  const marketKeys = [v.a, v.bGivenA, v.bGivenNotA, v.b].filter((m) => m !== null).map((m) => m.address.toBase58());
   return (
     <div className="space-y-4">
       <div>
         <Link href="/markets" className="inline-flex items-center gap-1 text-[12px] text-muted hover:text-fg">
-          <ChevronLeft className="h-3.5 w-3.5" /> Markets
+          <BackMark /> Markets
         </Link>
         <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 max-w-3xl">
@@ -157,6 +167,7 @@ export function MarketDetail({ pairId }: { pairId: number }) {
               {v.pair.category && <Tag>{v.pair.category}</Tag>}
               <StatusTag status={v.status} />
               {!v.trusted && <Tag tone="warn">Unverified creator</Tag>}
+              {oracle && <PythTag />}
             </div>
             <h1 className="mt-4 flex gap-3 text-[28px] font-light leading-tight tracking-[-0.025em]">
               <span className="w-11 shrink-0 pt-3 font-mono text-[10.5px] tracking-[0.14em] text-world-a">IF</span>
@@ -191,15 +202,27 @@ export function MarketDetail({ pairId }: { pairId: number }) {
         <Stat label="Liquidity" value={usd(v.depth, { compact: true })} sub="Branch pools" />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-4">
-          <div className="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <Panel title="B in each world">
               <WorldBars v={v} />
             </Panel>
             <Panel title="Outcome matrix">
               <OutcomeMatrix v={v} />
             </Panel>
+          </div>
+          <Panel title="Lift over time" actions={<span className="font-mono text-[10px] text-faint">from on-chain keeper snapshots</span>}>
+            <LiftChart view={v} />
+          </Panel>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-2">
+            <Panel title="Coherence keeper" bodyClassName="">
+              <div className="border-b border-line p-4">
+                <KeeperStatus view={v} />
+              </div>
+              <AutopilotFeed pairId={v.pair.pairId} marketKeys={marketKeys} limit={5} emptyText="No interventions on this pair yet." />
+            </Panel>
+            <OraclePanel view={v} />
           </div>
           <PositionPanel view={v} holdings={holdings?.get(v.pair.pairId) ?? null} />
           <CreatorPanel view={v} />

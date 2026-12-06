@@ -3,11 +3,17 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
 import { CLUSTER, TRUSTED_CREATORS } from "../lib/config";
+import { Art } from "./Art";
 import { duration, pct, pp, usd } from "../lib/format";
 import { secondsToClose, type PairStatus, type PairView } from "../lib/pairs";
 import { useMarketData } from "./Providers";
+import { oracleCondition } from "../lib/bots";
+import { useBotLog } from "../hooks/useBotLog";
+import { useRounds } from "../hooks/useRounds";
+import { ROUND_CATEGORY } from "../lib/rounds";
+import { LiveRoundBanner } from "./LiveRound";
+import { useWallet } from "@solana/wallet-adapter-react";
 import { ButtonLink, Empty, Segmented, Tag, cx, inputClass } from "./ui";
 
 export const STATUS_LABEL: Record<PairStatus, string> = {
@@ -39,25 +45,40 @@ export function LiftCell({ lift }: { lift: number | null | undefined }) {
 
 export function MarketsView() {
   const { views } = useMarketData();
+  const { addresses } = useBotLog();
   const router = useRouter();
   const [filter, setFilter] = useState<Filter>("open");
   const [query, setQuery] = useState("");
   const [showUnverified, setShowUnverified] = useState(false);
+  const rounds = useRounds();
+  const { connected } = useWallet();
+
+  // Live rounds launch every few minutes: list the open ones and the last three closed, not the whole history.
+  const listed = useMemo(() => {
+    const all = views ?? [];
+    const closedRounds = all
+      .filter((v) => v.pair.category === ROUND_CATEGORY && !matches(v, "open"))
+      .sort((a, b) => b.pair.pairId - a.pair.pairId)
+      .slice(3)
+      .map((v) => v.pair.pairId);
+    const drop = new Set(closedRounds);
+    return all.filter((v) => !drop.has(v.pair.pairId));
+  }, [views]);
 
   const counts = useMemo(() => {
     const c = { open: 0, resolving: 0, settled: 0, all: 0 };
-    for (const v of views ?? []) {
+    for (const v of listed) {
       c.all++;
       if (matches(v, "open")) c.open++;
       else if (matches(v, "resolving")) c.resolving++;
       else c.settled++;
     }
     return c;
-  }, [views]);
+  }, [listed]);
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return (views ?? [])
+    return listed
       .filter((v) => matches(v, filter))
       .filter((v) => showUnverified || v.trusted)
       .filter(
@@ -68,7 +89,7 @@ export function MarketsView() {
           v.pair.category.toLowerCase().includes(q)
       )
       .sort((a, b) => Number(b.pair.featured) - Number(a.pair.featured) || b.depth - a.depth);
-  }, [views, filter, query, showUnverified]);
+  }, [listed, filter, query, showUnverified]);
 
   const hidden = (views ?? []).filter((v) => !v.trusted).length;
 
@@ -81,11 +102,13 @@ export function MarketsView() {
             Markets, <span className="serif-i text-world-a">in two worlds.</span>
           </h1>
           <p className="mt-3 text-[14px] text-muted">
-            Each row prices B twice: in the world where A happens, and in the world where it doesn’t.
+            Each row prices B twice: in the world where A happens, and in the world where it doesn’t. A keeper holds the direct B market to the implied blend; pairs tagged Pyth settle from an oracle.
           </p>
         </div>
         <ButtonLink href="/launch">Launch a pair</ButtonLink>
       </div>
+
+      <LiveRoundBanner data={rounds.data} now={rounds.now} connected={connected} />
 
       <div className="flex flex-wrap items-center gap-3">
         <Segmented
@@ -100,8 +123,7 @@ export function MarketsView() {
           ]}
         />
         <div className="relative w-64 max-w-full">
-          <Search className="pointer-events-none absolute left-2.5 top-2 h-4 w-4 text-faint" />
-          <input className={cx(inputClass, "pl-8")} placeholder="Search events or category" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input className={inputClass} placeholder="Search events or category" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
         {TRUSTED_CREATORS.length > 0 && hidden > 0 && (
           <label className="flex items-center gap-2 text-[12px] text-muted">
@@ -111,7 +133,60 @@ export function MarketsView() {
         )}
       </div>
 
-      <div className="overflow-x-auto border border-line bg-panel">
+      {/* Phones: one card per pair with the numbers under the titles, no sideways scrolling. */}
+      <div className="divide-y divide-line border border-line bg-panel desk:hidden">
+        {views === null && Array.from({ length: 3 }).map((_, i) => <div key={i} className="m-3 h-24 animate-pulse bg-raised" />)}
+        {rows.map((v) => (
+          <Link key={v.pair.pairId} href={`/markets/${v.pair.pairId}`} className="press block px-3.5 py-3.5">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-[14.5px] leading-snug text-fg">
+                  <span className="mr-1.5 font-mono text-[10px] tracking-[0.12em] text-world-a">IF</span>
+                  {v.pair.eventATitle}
+                </div>
+                <div className="mt-0.5 text-[13px] leading-snug text-muted">
+                  <span className="mr-1.5 font-mono text-[10px] tracking-[0.12em] text-faint">THEN</span>
+                  {v.pair.eventBTitle}
+                </div>
+              </div>
+              <span className="shrink-0 font-mono text-[11px] text-faint">#{v.pair.pairId}</span>
+            </div>
+            <div className="mt-3 grid grid-cols-4 gap-2 text-[12.5px] tabular-nums">
+              {[
+                ["P(A)", pct(v.prices.pA), ""],
+                ["B | A", pct(v.prices.pBGivenA), "text-world-a"],
+                ["B | ¬A", pct(v.prices.pBGivenNotA), "text-world-n"],
+              ].map(([k, val, tone]) => (
+                <div key={k}>
+                  <div className={cx("font-mono text-[9.5px] uppercase tracking-[0.12em]", tone || "text-faint")}>{k}</div>
+                  <div className="mt-0.5 text-fg">{val}</div>
+                </div>
+              ))}
+              <div>
+                <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-faint">Lift</div>
+                <div className="serif-i mt-0.5 text-[15px] leading-none"><LiftCell lift={v.causality?.lift} /></div>
+              </div>
+            </div>
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+              <StatusTag status={v.status} />
+              {v.pair.category && <Tag>{v.pair.category}</Tag>}
+              {oracleCondition(v.a, addresses.resolver) && <Tag tone="accent">Pyth</Tag>}
+              {!v.trusted && <Tag tone="warn">Unverified creator</Tag>}
+              <span className="ml-auto text-[12px] text-muted tabular-nums">
+                {usd(v.depth, { compact: true })}
+                {v.status === "open" && <> · {duration(secondsToClose(v))}</>}
+              </span>
+            </div>
+          </Link>
+        ))}
+        {views !== null && rows.length === 0 && (
+          <p className="px-4 py-10 text-center text-[13px] text-muted">
+            {views.length === 0 ? `No pairs on ${CLUSTER} yet. Launch the first one.` : "Nothing matches this filter."}
+          </p>
+        )}
+      </div>
+
+      <div className="overflow-x-auto border border-line bg-panel phone:hidden">
         <table className="w-full min-w-[980px] border-collapse text-left">
           <thead>
             <tr className="border-b border-line font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
@@ -157,6 +232,7 @@ export function MarketsView() {
                     {v.pair.category && <Tag>{v.pair.category}</Tag>}
                     {v.pair.featured && <Tag tone="accent">Featured</Tag>}
                     {!v.trusted && <Tag tone="warn">Unverified creator</Tag>}
+                    {oracleCondition(v.a, addresses.resolver) && <Tag tone="accent">Pyth</Tag>}
                   </div>
                 </td>
                 <td className="px-3 py-2.5 text-right tabular-nums">{pct(v.prices.pA)}</td>
@@ -177,7 +253,7 @@ export function MarketsView() {
           </tbody>
         </table>
         {views !== null && rows.length === 0 && (
-          <Empty title={views.length === 0 ? `No pairs on ${CLUSTER} yet` : "Nothing matches this filter"}>
+          <Empty title={views.length === 0 ? `No pairs on ${CLUSTER} yet` : "Nothing matches this filter"} art={views.length === 0 ? <Art name="empty-markets" className="seq-art-soft mx-auto mb-4 h-40 w-40 object-contain" /> : undefined}>
             {views.length === 0 ? "Launch the first conditional pair: it takes about seven wallet approvals." : "Try another filter or clear the search."}
           </Empty>
         )}

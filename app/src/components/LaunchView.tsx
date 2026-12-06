@@ -5,13 +5,16 @@ import { useEffect, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { PublicKey } from "@solana/web3.js";
-import { Check, Circle, Loader2 } from "lucide-react";
+import { StatusMark } from "./glyphs";
+import { Art } from "./Art";
 import { CLUSTER, DEMO_FEATURES, USDC_MINT } from "../lib/config";
 import { launchSteps, newLaunchState, type LaunchParams, type LaunchState } from "../lib/flows";
 import { pct, usd, parseUsdc } from "../lib/format";
 import { fetchMarkets, nowTs, randomMarketId, yesPrice } from "../lib/predict";
 import { ixInitializeRegistry } from "../lib/sequitur";
 import { useWalletTx } from "../hooks/useWalletTx";
+import { PYTH_FEEDS, conditionTitle, formatStrike, type FeedSymbol } from "../lib/bots";
+import { usePythPrices } from "./Autopilot";
 import { useActivity, useMarketData } from "./Providers";
 import { Button, Field, Panel, Row, Segmented, cx, inputClass } from "./ui";
 
@@ -28,8 +31,11 @@ const byteLen = (s: string) => new TextEncoder().encode(s).length;
 
 interface Form {
   category: string;
-  aMode: "new" | "existing";
+  aMode: "new" | "existing" | "pyth";
   existingA: string;
+  feed: FeedSymbol;
+  op: ">" | "<";
+  strike: string;
   titleA: string;
   endA: string;
   pA: string;
@@ -50,6 +56,9 @@ function defaultForm(): Form {
     category: "Macro",
     aMode: "new",
     existingA: "",
+    feed: "SOL/USD",
+    op: ">",
+    strike: "",
     titleA: "",
     endA: toLocalInput(now + 14 * 86_400),
     pA: "50",
@@ -97,6 +106,22 @@ export function LaunchView() {
     setLaunch(saved);
   }
 
+  const [pythOk, setPythOk] = useState<boolean | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/oracle/condition")
+      .then((r) => r.json())
+      .then((j) => !cancelled && setPythOk(Boolean(j.available && j.resolver)))
+      .catch(() => !cancelled && setPythOk(false));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const prices = usePythPrices(form.aMode === "pyth" ? [form.feed] : []);
+  const livePrice = prices[form.feed]?.price ?? null;
+  const strike = Number(form.strike.replace(/,/g, ""));
+  const pythTitle = form.aMode === "pyth" && strike > 0 ? conditionTitle({ feed: form.feed, op: form.op, strike }) : "";
+
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setForm((f) => ({ ...f, [k]: v }));
 
   // Look up an existing PREDICT market to use as A.
@@ -133,15 +158,18 @@ export function LaunchView() {
   const now = nowTs();
   const endA = fromLocalInput(form.endA);
   const endB = fromLocalInput(form.endB);
+  const titleA = form.aMode === "pyth" ? pythTitle : form.titleA;
   const seedA = form.aMode === "new" ? parseUsdc(form.seedA) : 0;
   const seedBranch = parseUsdc(form.seedBranch);
   const seedB = form.withB ? parseUsdc(form.seedB) : 0;
   const totalUsdc = seedA + seedBranch + seedB;
   const prob = (s: string) => Math.round(Number(s) * 100);
   const errors: string[] = [];
-  if (!form.titleA.trim() || byteLen(form.titleA) > 96) errors.push("Event A needs a title (max 96 bytes).");
+  if (form.aMode === "pyth") {
+    if (!(strike > 0)) errors.push("Set a strike price for the Pyth condition.");
+  } else if (!titleA.trim() || byteLen(titleA) > 96) errors.push("Event A needs a title (max 96 bytes).");
   if (!form.titleB.trim() || byteLen(form.titleB) > 96) errors.push("Event B needs a title (max 96 bytes).");
-  if (form.aMode === "new" && !(endA >= now + MIN_DURATION + 30)) errors.push("Market A must run at least 5 minutes.");
+  if (form.aMode !== "existing" && !(endA >= now + MIN_DURATION + 30)) errors.push("Market A must run at least 5 minutes.");
   if (form.aMode === "existing" && !existingInfo?.ok) errors.push("Choose a live, USDC-collateralized PREDICT market for A.");
   if (!(endB >= now + MIN_DURATION + 30)) errors.push("The B markets must run at least 5 minutes.");
   if (endB < endA) errors.push("B should resolve no earlier than A.");
@@ -155,7 +183,7 @@ export function LaunchView() {
   if (usdc !== null && BigInt(totalUsdc) > usdc) errors.push(`You need ${usd(totalUsdc)} USDC; the wallet holds ${usd(usdc)}.`);
 
   const params = (): LaunchParams => ({
-    eventATitle: form.titleA.trim(),
+    eventATitle: titleA.trim(),
     eventBTitle: form.titleB.trim(),
     category: form.category,
     existingMarketA: form.aMode === "existing" ? form.existingA.trim() : undefined,
@@ -190,11 +218,34 @@ export function LaunchView() {
     }
   };
 
-  const start = () => {
+  const [creatingA, setCreatingA] = useState(false);
+  const start = async () => {
     if (!publicKey) return setVisible(true);
+    let p = params();
+    if (form.aMode === "pyth") {
+      // The resolver bot creates and seeds Market A, then settles it from Pyth at expiry.
+      setCreatingA(true);
+      try {
+        const res = await fetch("/api/oracle/condition", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ feed: form.feed, op: form.op, strike, endTs: endA, priceBps: prob(form.pA) }),
+        });
+        const j = await res.json();
+        if (!res.ok) throw new Error(j.error || `HTTP ${res.status}`);
+        activity.push({ state: "success", title: "Pyth condition created", detail: j.name, signature: j.signature });
+        p = { ...p, existingMarketA: j.market, eventATitle: j.name, endA: j.endTs };
+        setForm((f) => ({ ...f, aMode: "existing", existingA: j.market, titleA: j.name }));
+      } catch (e) {
+        activity.push({ state: "error", title: "Pyth condition", detail: e instanceof Error ? e.message : String(e) });
+        return;
+      } finally {
+        setCreatingA(false);
+      }
+    }
     let state: LaunchState;
     try {
-      state = newLaunchState(params(), publicKey, USDC_MINT, randomMarketId);
+      state = newLaunchState(p, publicKey, USDC_MINT, randomMarketId);
     } catch (e) {
       activity.push({ state: "error", title: "Launch", detail: e instanceof Error ? e.message : String(e) });
       return;
@@ -252,7 +303,7 @@ export function LaunchView() {
               return (
                 <li key={s.key} className="flex items-center gap-3">
                   <span className="w-4">
-                    {done ? <Check className="h-4 w-4 text-yes" /> : active ? <Loader2 className="h-4 w-4 animate-spin text-accent" /> : <Circle className="h-3.5 w-3.5 text-faint" />}
+                    <StatusMark state={done ? "done" : active ? "pending" : "idle"} />
                   </span>
                   <span className="w-5 text-faint tabular-nums">{i + 1}</span>
                   <span className={cx(done ? "text-muted" : "text-fg")}>{s.label}</span>
@@ -277,7 +328,7 @@ export function LaunchView() {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -285,7 +336,7 @@ export function LaunchView() {
             <h1 className="display mt-3 text-[40px]">
               Launch a <span className="serif-i text-world-a">conditional pair.</span>
             </h1>
-            <p className="mt-3 max-w-2xl text-[14px] text-muted">Creates the PREDICT markets, registers the escrow and seeds liquidity from your wallet. You resolve the markets you create.</p>
+            <p className="mt-3 max-w-2xl text-[14px] text-muted">Creates the PREDICT markets, registers the escrow and seeds liquidity from your wallet. You resolve the markets you create, or make A a Pyth price condition that the resolver bot settles at expiry.</p>
           </div>
           {DEMO_FEATURES && (
             <Button size="sm" onClick={quickTest}>
@@ -297,22 +348,54 @@ export function LaunchView() {
         <Panel title="Condition · A">
           <div className="space-y-3">
             <Segmented
-              className="max-w-sm"
+              className="w-fit max-w-full phone:w-full phone:!grid-cols-1"
               value={form.aMode}
               onChange={(v) => set("aMode", v)}
               options={[
                 { value: "new", label: "Create new market" },
                 { value: "existing", label: "Use existing PREDICT market" },
+                ...(pythOk ? [{ value: "pyth" as const, label: "Pyth price condition" }] : []),
               ]}
             />
+            {form.aMode === "pyth" && (
+              <>
+                <p className="text-[12.5px] leading-relaxed text-muted">
+                  The resolver bot creates Market A, seeds its liquidity and settles it automatically from Pyth&apos;s on-chain price at expiry. No human resolver.
+                </p>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <Field label="Price feed">
+                    <Segmented value={form.feed} onChange={(v) => set("feed", v)} options={(Object.keys(PYTH_FEEDS) as FeedSymbol[]).map((f) => ({ value: f, label: f.replace("/USD", "") }))} />
+                  </Field>
+                  <Field label="Condition">
+                    <Segmented value={form.op} onChange={(v) => set("op", v)} options={[{ value: ">", label: "Above" }, { value: "<", label: "Below" }]} />
+                  </Field>
+                  <Field label="Strike (USD)" hint={livePrice ? <button type="button" className="u-link" onClick={() => set("strike", formatStrike(livePrice).replace(/,/g, ""))}>Pyth now ${formatStrike(livePrice)}</button> : "Reading Pyth…"}>
+                    <input className={inputClass} inputMode="decimal" value={form.strike} onChange={(e) => set("strike", e.target.value)} placeholder={livePrice ? formatStrike(livePrice).replace(/,/g, "") : ""} />
+                  </Field>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <Field label="Expiry">
+                    <input type="datetime-local" className={inputClass} value={form.endA} onChange={(e) => set("endA", e.target.value)} />
+                  </Field>
+                  <Field label="Opening P(A) %">
+                    <input className={inputClass} inputMode="decimal" value={form.pA} onChange={(e) => set("pA", e.target.value)} />
+                  </Field>
+                  <Field label="Event A">
+                    <div className="flex h-9 items-center truncate text-[12.5px] text-fg">{pythTitle || <span className="text-faint">Set a strike</span>}</div>
+                  </Field>
+                </div>
+              </>
+            )}
             {form.aMode === "existing" && (
               <Field label="PREDICT market address" hint={existingInfo && existingInfo.key === form.existingA ? <span className={existingInfo.ok ? "text-yes" : "text-no"}>{existingInfo.text}</span> : "Refunds settle from this market’s result"}>
                 <input className={cx(inputClass, "font-mono text-[12px]")} value={form.existingA} onChange={(e) => set("existingA", e.target.value)} placeholder="Market account" />
               </Field>
             )}
-            <Field label="Event A" hint={`${byteLen(form.titleA)}/96`}>
-              <input className={inputClass} value={form.titleA} onChange={(e) => set("titleA", e.target.value)} placeholder="The Fed cuts rates at the March meeting" />
-            </Field>
+            {form.aMode !== "pyth" && (
+              <Field label="Event A" hint={`${byteLen(form.titleA)}/96`}>
+                <input className={inputClass} value={form.titleA} onChange={(e) => set("titleA", e.target.value)} placeholder="The Fed cuts rates at the March meeting" />
+              </Field>
+            )}
             {form.aMode === "new" && (
               <div className="grid gap-3 sm:grid-cols-3">
                 <Field label="Trading ends">
@@ -369,7 +452,7 @@ export function LaunchView() {
         </Panel>
 
         <Panel title="Category">
-          <Segmented className="max-w-2xl" value={form.category} onChange={(v) => set("category", v)} options={CATEGORIES.map((c) => ({ value: c, label: c }))} />
+          <Segmented className="max-w-2xl phone:!grid-cols-3" value={form.category} onChange={(v) => set("category", v)} options={CATEGORIES.map((c) => ({ value: c, label: c }))} />
         </Panel>
       </div>
 
@@ -377,6 +460,7 @@ export function LaunchView() {
         <Panel title="Summary">
           <div className="text-[12.5px]">
             {form.aMode === "new" && <Row label="Market A liquidity" value={usd(seedA)} />}
+            {form.aMode === "pyth" && <Row label="Market A liquidity" value="Seeded by the resolver" tone="muted" />}
             <Row label="Branch escrow" value={usd(seedBranch)} />
             {form.withB && <Row label="Market B liquidity" value={usd(seedB)} />}
             <div className="my-1.5 border-t border-line" />
@@ -391,13 +475,14 @@ export function LaunchView() {
               ))}
             </ul>
           )}
-          <Button variant="primary" size="lg" className="mt-3 w-full" disabled={!!publicKey && (errors.length > 0 || running)} onClick={start}>
-            {publicKey ? "Launch pair" : "Connect wallet"}
+          <Button variant="primary" size="lg" className="mt-3 w-full" disabled={!!publicKey && (errors.length > 0 || running || creatingA)} onClick={() => void start()}>
+            {!publicKey ? "Connect wallet" : creatingA ? "Creating Pyth condition…" : "Launch pair"}
           </Button>
           <p className="mt-2 text-[11.5px] leading-relaxed text-faint">
             Liquidity you seed is market-making capital and can lose value as prices move. Withdraw it from the market page after resolution.
           </p>
         </Panel>
+        <Art name="launch-plate" className="seq-art-soft mx-auto hidden w-full max-w-[300px] object-contain lg:block" />
       </div>
     </div>
   );

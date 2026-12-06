@@ -69,3 +69,16 @@ export function parseUsdc(input: string) {
   const v = Number(input.replace(/,/g, ""));
   return Number.isFinite(v) && v > 0 ? Math.floor(v * DECIMALS) : 0;
 }
+
+/** "12s ago", "4m ago", "3h ago", "2d ago". */
+export function timeAgo(ts: number, now = Math.floor(Date.now() / 1000)) {
+  const s = Math.max(0, now - ts);
+  if (s < 60) return `${s}s ago`;
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+  if (s < 86_400) return `${Math.floor(s / 3600)}h ago`;
+  return `${Math.floor(s / 86_400)}d ago`;
+}
+
+export function clock(ts: number) {
+  return new Date(ts * 1000).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}

@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useConnection } from "@solana/wallet-adapter-react";
-import { buildClaims, buildClosePosition, type ClaimAction } from "../lib/flows";
+import { buildClaims, buildClosePosition, quoteClose, type ClaimAction } from "../lib/flows";
 import { qty, usd } from "../lib/format";
 import { hasPosition, markToMarket, type Holdings, type PairView } from "../lib/pairs";
 import { useWalletTx } from "../hooks/useWalletTx";
-import { Button, Panel, Row, Tag } from "./ui";
+import { Button, Panel, Row, Tag, cx } from "./ui";
 
 export interface Leg {
   label: string;
@@ -63,6 +63,8 @@ export function PositionPanel({ view, holdings }: { view: PairView; holdings: Ho
   const { connection } = useConnection();
   const { run, busy, publicKey } = useWalletTx();
   const [claims, setClaims] = useState<{ key: string; actions: ClaimAction[] } | null>(null);
+  /** Holdings snapshot the user confirmed a large-impact close for. */
+  const [closeAck, setCloseAck] = useState<string | null>(null);
   const holdingsKey = holdings ? Object.values(holdings).join(",") : "";
   const claimsKey = `${view.pair.pairId}:${view.status}:${holdingsKey}`;
 
@@ -102,6 +104,9 @@ export function PositionPanel({ view, holdings }: { view: PairView; holdings: Ho
   const legs = describeLegs(view, holdings);
   const actions = claims?.key === claimsKey ? claims.actions : [];
   const canClose = view.status === "open" && (holdings.bAYes + holdings.bANo + holdings.bNAYes + holdings.bNANo > 0n);
+  const closeQuote = canClose ? quoteClose(view, holdings) : null;
+  const marked = markToMarket(view, holdings);
+  const needsCloseAck = closeQuote?.level === "confirm" && closeAck !== holdingsKey;
 
   const close = () =>
     run(
@@ -110,7 +115,7 @@ export function PositionPanel({ view, holdings }: { view: PairView; holdings: Ho
         if (!plan) throw new Error("Nothing to close");
         return [plan.step];
       },
-      { title: "Close position" }
+      { title: "Close position", card: view.pair.pairId }
     );
 
   return (
@@ -134,17 +139,52 @@ export function PositionPanel({ view, holdings }: { view: PairView; holdings: Ho
                 <Row label={a.title} value={usd(a.payout)} strong />
                 <div className="text-[12px] text-faint">{a.detail}</div>
               </div>
-              <Button variant={a.key === "merge" ? "secondary" : "primary"} size="sm" disabled={busy} onClick={() => run([a.step], { title: `${a.title} · ${usd(a.payout)}` })}>
+              <Button variant={a.key === "merge" ? "secondary" : "primary"} size="sm" disabled={busy} onClick={() => run([a.step], { title: `${a.title} · ${usd(a.payout)}`, card: view.pair.pairId })}>
                 {a.key === "merge" ? "Unlock" : "Claim"}
               </Button>
             </div>
           ))}
           {canClose && (
-            <div className="flex items-center justify-between gap-3">
-              <div className="text-[12px] text-muted">Sell all shares back to the pools and return escrow to USDC (2% fee applies).</div>
-              <Button size="sm" disabled={busy} onClick={close}>
-                Close position
-              </Button>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-3">
+                <div className="text-[12px] text-muted">
+                  Sell all shares back to the pools and return escrow to USDC (2% fee applies).
+                  {closeQuote && (
+                    <>
+                      {" "}About <span className="text-fg">{usd(closeQuote.payout)}</span> back now
+                      {closeQuote.leftoverValue > 0.5e6 && <> plus {usd(closeQuote.leftoverValue)} of escrow tokens</>}, against {usd(marked)} marked.
+                    </>
+                  )}
+                </div>
+                <Button size="sm" disabled={busy || needsCloseAck} onClick={close}>
+                  {closeQuote?.level === "confirm" && !needsCloseAck ? "Close anyway" : "Close position"}
+                </Button>
+              </div>
+              {closeQuote && closeQuote.level !== "ok" && (
+                <div className={cx("border px-3 py-2.5 text-[12px] leading-relaxed", closeQuote.level === "confirm" ? "border-no/45 bg-no/[0.06]" : "border-warn/45 bg-warn/[0.06]")}>
+                  <div className={cx("font-mono text-[10px] uppercase tracking-[0.14em]", closeQuote.level === "confirm" ? "text-no" : "text-warn")}>
+                    {closeQuote.level === "confirm" ? "Selling moves this market" : "Large sale for this pool"}
+                  </div>
+                  <p className="mt-1.5 text-muted">
+                    Selling pushes the price down by up to {closeQuote.impactPp.toFixed(1)} pts, so you get back less than the {usd(marked)} the position is marked at.
+                    Holding to settlement pays the full $1 per winning share.
+                  </p>
+                  {closeQuote.level === "confirm" && (
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={!needsCloseAck}
+                      onClick={() => setCloseAck(needsCloseAck ? holdingsKey : null)}
+                      className="mt-2.5 flex w-full items-start gap-2.5 border-t border-line pt-2.5 text-left text-fg"
+                    >
+                      <span className={cx("mt-[2px] grid h-3.5 w-3.5 shrink-0 place-items-center border", needsCloseAck ? "border-line-strong" : "border-no bg-no")}>
+                        {!needsCloseAck && <span className="h-1.5 w-1.5 bg-panel" />}
+                      </span>
+                      <span>I understand I get back about {usd(closeQuote.payout)} now.</span>
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </div>

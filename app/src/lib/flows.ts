@@ -118,6 +118,62 @@ export function quoteTrade(view: PairView, input: TradeInput): TradeQuote | null
   };
 }
 
+// ---------------------------------------------------------------- price impact
+//
+// Slippage tolerance only guards against the price moving between quote and
+// execution. It does nothing about an order that moves the price itself, which
+// in a thin pool can turn a fair bet into one that risks everything to win a few
+// percent. The ticket warns past CAUTION and asks for an explicit confirm past CONFIRM.
+
+export const IMPACT_CAUTION_PP = 5;
+export const IMPACT_CONFIRM_PP = 15;
+/** Share of the distance to 100% the order uses up. Points alone miss a 91% → 100% move. */
+const ROOM_CAUTION = 0.2;
+const ROOM_CONFIRM = 0.5;
+/** "blocked": even if right, the order pays back no more than it costs. */
+export type ImpactLevel = "ok" | "caution" | "confirm" | "blocked";
+
+/** How far the order moves the price of the side bought, in percentage points. */
+export function priceImpactPp(q: Pick<BuyQuote, "priceBefore" | "priceAfter">) {
+  return Math.abs(q.priceAfter - q.priceBefore) * 100;
+}
+
+/** Fraction of the remaining room to 100% that the order consumes (0–1). */
+export function roomUsed(q: Pick<BuyQuote, "priceBefore" | "priceAfter">) {
+  const room = 1 - q.priceBefore;
+  return room <= 0 ? 1 : Math.min(1, Math.max(0, (q.priceAfter - q.priceBefore) / room));
+}
+
+export function impactLevel(q: Pick<BuyQuote, "priceBefore" | "priceAfter" | "sharesOut" | "amountIn">): ImpactLevel {
+  if (q.sharesOut <= q.amountIn) return "blocked";
+  const pp = priceImpactPp(q);
+  const room = roomUsed(q);
+  if (pp >= IMPACT_CONFIRM_PP || room >= ROOM_CONFIRM) return "confirm";
+  if (pp >= IMPACT_CAUTION_PP || room >= ROOM_CAUTION) return "caution";
+  return "ok";
+}
+
+/**
+ * Largest stake (raw units, whole cents) up to `cap` that needs no warning.
+ * Impact grows with size, so a binary search over the quote is enough.
+ */
+export function maxCalmStake(view: PairView, input: Omit<TradeInput, "amount">, cap: number): number {
+  const ok = (amount: number) => {
+    const q = quoteTrade(view, { ...input, amount });
+    return !!q && q.sharesOut > 0 && impactLevel(q) === "ok";
+  };
+  const CENT = 10_000;
+  let lo = 0;
+  let hi = Math.floor(cap / CENT);
+  if (hi > 0 && ok(hi * CENT)) return hi * CENT;
+  while (hi - lo > 1) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (ok(mid * CENT)) lo = mid;
+    else hi = mid;
+  }
+  return lo * CENT;
+}
+
 export async function buildTrade(
   connection: Connection,
   view: PairView,
@@ -164,6 +220,57 @@ export interface ClaimAction {
  * Sell every open branch share back to its pool, then merge the cA_YES /
  * cA_NO pairs into USDC. Only before A resolves.
  */
+/** How a sale moves the price down: "confirm" / "caution" use the same thresholds as buying. */
+function sellLevel(before: number, after: number): Exclude<ImpactLevel, "blocked"> {
+  const pp = Math.max(0, before - after) * 100;
+  const room = before > 0 ? Math.max(0, before - after) / before : 1;
+  if (pp >= IMPACT_CONFIRM_PP || room >= ROOM_CONFIRM) return "confirm";
+  if (pp >= IMPACT_CAUTION_PP || room >= ROOM_CAUTION) return "caution";
+  return "ok";
+}
+
+export interface CloseQuote {
+  /** USDC paid out now by the merge (raw units). */
+  payout: number;
+  /** Value of the escrow tokens left over after the merge, at P(A) (raw units). */
+  leftoverValue: number;
+  /** Largest price move of any sale in the close, in percentage points. */
+  impactPp: number;
+  level: Exclude<ImpactLevel, "blocked">;
+}
+
+/** What closing returns at current pool prices, before slippage: mirrors buildClosePosition. */
+export function quoteClose(view: PairView, h: Holdings): CloseQuote | null {
+  if (view.a.resolved) return null;
+  let cYes = Number(h.cYes);
+  let cNo = Number(h.cNo);
+  let impactPp = 0;
+  let level: CloseQuote["level"] = "ok";
+  const rank = { ok: 0, caution: 1, confirm: 2 } as const;
+  const branches: [MarketState | null, bigint, bigint, "yes" | "no"][] = [
+    [view.bGivenA, h.bAYes, h.bANo, "yes"],
+    [view.bGivenNotA, h.bNAYes, h.bNANo, "no"],
+  ];
+  for (const [market, yes, no, branch] of branches) {
+    if (!market || (yes === 0n && no === 0n)) continue;
+    const both = Number(yes < no ? yes : no);
+    let proceeds = both;
+    for (const [side, amount] of [["yes", Number(yes) - both], ["no", Number(no) - both]] as const) {
+      if (amount <= 0) continue;
+      const q = quoteSell(market, amount, side);
+      proceeds += q.amountOut;
+      impactPp = Math.max(impactPp, Math.max(0, q.priceBefore - q.priceAfter) * 100);
+      const l = sellLevel(q.priceBefore, q.priceAfter);
+      if (rank[l] > rank[level]) level = l;
+    }
+    if (branch === "yes") cYes += proceeds;
+    else cNo += proceeds;
+  }
+  const merge = Math.min(cYes, cNo);
+  const pA = view.prices.pA;
+  return { payout: merge, leftoverValue: (cYes - merge) * pA + (cNo - merge) * (1 - pA), impactPp, level };
+}
+
 export async function buildClosePosition(
   connection: Connection,
   view: PairView,

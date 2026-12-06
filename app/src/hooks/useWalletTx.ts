@@ -29,21 +29,23 @@ export function useWalletTx() {
   const run = useCallback(
     async (
       steps: TxStep[] | (() => Promise<TxStep[]>),
-      opts: { title: string; onStepDone?: (index: number, signature: string) => void }
+      opts: { title: string; onStepDone?: (index: number, signature: string) => void; card?: number }
     ): Promise<string[] | null> => {
       if (!publicKey) throw new Error("Connect a wallet first");
       setBusy(true);
-      const id = activity.push({ state: "pending", title: opts.title, detail: "Preparing…" });
+      const id = activity.push({ state: "pending", title: opts.title, detail: "Preparing…", phase: "prepare", step: 0, steps: [opts.title] });
       const signatures: string[] = [];
       try {
         const list = typeof steps === "function" ? await steps() : steps;
+        activity.update(id, { steps: list.map((s) => s.label) });
         for (let i = 0; i < list.length; i++) {
           const step = list[i];
           const counter = list.length > 1 ? ` (${i + 1}/${list.length})` : "";
-          activity.update(id, { detail: `${step.label}${counter}: approve in wallet` });
+          activity.update(id, { detail: `${step.label}${counter}: preparing`, step: i, phase: "prepare" });
           const prepared = await prepareTransaction(connection, publicKey, step.instructions);
+          activity.update(id, { detail: `${step.label}${counter}: approve in wallet`, phase: "approve" });
           const signature = await sendTransaction(prepared.tx, connection, { skipPreflight: true });
-          activity.update(id, { detail: `${step.label}${counter}: confirming`, signature });
+          activity.update(id, { detail: `${step.label}${counter}: confirming`, signature, phase: "confirm" });
           await confirmOrThrow(connection, signature, prepared.blockhash, prepared.lastValidBlockHeight);
           signatures.push(signature);
           opts.onStepDone?.(i, signature);
@@ -52,6 +54,8 @@ export function useWalletTx() {
           state: "success",
           detail: list.length > 1 ? `${list.length} transactions confirmed` : "Confirmed",
           signature: signatures.at(-1),
+          step: list.length,
+          card: opts.card,
         });
         return signatures;
       } catch (err) {
