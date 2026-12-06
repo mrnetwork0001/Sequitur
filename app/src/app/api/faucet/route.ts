@@ -17,7 +17,9 @@ import {
   Transaction,
   sendAndConfirmTransaction,
 } from "@solana/web3.js";
+import { SystemProgram } from "@solana/web3.js";
 import { CLUSTER, RPC_URL, USDC_MINT } from "../../../lib/config";
+import { loadServerKey } from "../../../lib/server-keys";
 
 export const dynamic = "force-dynamic";
 
@@ -26,8 +28,8 @@ const PREDICT_FAUCET = "https://pm-amm-devnet.vercel.app/api/faucet";
 
 function keysDir() {
   return process.env.SEQUITUR_KEYS_DIR
-    ? path.resolve(process.env.SEQUITUR_KEYS_DIR)
-    : path.resolve(process.cwd(), "..", ".localnet-keys");
+    ? path.resolve(/*turbopackIgnore: true*/ process.env.SEQUITUR_KEYS_DIR)
+    : path.resolve(/*turbopackIgnore: true*/ process.cwd(), "..", ".localnet-keys");
 }
 
 async function airdrop(connection: Connection, to: PublicKey, sol: number) {
@@ -37,6 +39,21 @@ async function airdrop(connection: Connection, to: PublicKey, sol: number) {
     const bh = await connection.getLatestBlockhash();
     await connection.confirmTransaction({ signature: sig, ...bh }, "confirmed");
     return `${sol} SOL`;
+  } catch {
+    return null;
+  }
+}
+
+/** Devnet airdrops are unreliable; top up from the deployment's own faucet wallet instead. */
+const GAS_SOL = 0.05;
+async function gas(connection: Connection, to: PublicKey) {
+  const faucet = loadServerKey("faucet");
+  if (!faucet) return null;
+  try {
+    if ((await connection.getBalance(to)) >= 0.01 * LAMPORTS_PER_SOL) return "already funded";
+    const tx = new Transaction().add(SystemProgram.transfer({ fromPubkey: faucet.publicKey, toPubkey: to, lamports: GAS_SOL * LAMPORTS_PER_SOL }));
+    await sendAndConfirmTransaction(connection, tx, [faucet], { commitment: "confirmed" });
+    return `${GAS_SOL} SOL`;
   } catch {
     return null;
   }
@@ -77,7 +94,7 @@ export async function POST(req: NextRequest) {
   }
 
   // devnet
-  const sol = await airdrop(connection, wallet, 1);
+  const sol = (await airdrop(connection, wallet, 1)) ?? (await gas(connection, wallet));
   const res = await fetch(PREDICT_FAUCET, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

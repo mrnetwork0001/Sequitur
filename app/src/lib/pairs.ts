@@ -5,7 +5,7 @@ import { Connection, PublicKey } from "@solana/web3.js";
 import { TRUSTED_CREATORS } from "./config";
 import { causality } from "./pm-math";
 import { fetchMarkets, isTradable, lEffAt, nowTs, yesPrice, type MarketState } from "./predict";
-import { fetchAllPairs, fetchPair, type PairState } from "./sequitur";
+import { fetchAllPairs, fetchPair, fetchRecentPairs, type PairState } from "./sequitur";
 
 export type PairStatus = "setup" | "open" | "awaiting_a" | "a_yes" | "a_no";
 
@@ -89,6 +89,11 @@ async function joinMarkets(connection: Connection, pairs: PairState[]) {
 
 export async function loadPairViews(connection: Connection): Promise<PairView[]> {
   return joinMarkets(connection, await fetchAllPairs(connection));
+}
+
+/** Views for the newest `count` pairs only: cheap enough to poll. */
+export async function loadRecentPairViews(connection: Connection, count: number): Promise<PairView[]> {
+  return joinMarkets(connection, await fetchRecentPairs(connection, count));
 }
 
 export async function loadPairView(connection: Connection, pairId: number): Promise<PairView | null> {

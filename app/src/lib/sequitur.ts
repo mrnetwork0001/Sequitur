@@ -91,6 +91,17 @@ export async function fetchAllPairs(connection: Connection): Promise<PairState[]
   return rows.map((r) => toPairState(r.publicKey, r.account)).sort((a, b) => b.pairId - a.pairId);
 }
 
+/** The newest `count` pairs by id (one registry read plus one batched fetch), newest first. */
+export async function fetchRecentPairs(connection: Connection, count: number): Promise<PairState[]> {
+  const registry = await fetchRegistry(connection);
+  if (!registry || registry.pairCount === 0) return [];
+  const ids: number[] = [];
+  for (let id = registry.pairCount; id >= 1 && ids.length < count; id--) ids.push(id);
+  const addresses = ids.map(pairPda);
+  const raws = await sequiturProgram(connection).account.conditionalPair.fetchMultiple(addresses);
+  return raws.flatMap((raw, i) => (raw ? [toPairState(addresses[i], raw)] : []));
+}
+
 export async function fetchPair(connection: Connection, pairId: number): Promise<PairState | null> {
   const address = pairPda(pairId);
   const raw = await sequiturProgram(connection).account.conditionalPair.fetchNullable(address);

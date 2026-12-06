@@ -34,7 +34,7 @@ export const USDC_MINT = new PublicKey(
   process.env.NEXT_PUBLIC_USDC_MINT || DEFAULTS[CLUSTER].usdc
 );
 
-/** Faucet, burner wallet and settlement sandbox. Never on mainnet. */
+/** Faucet, test wallet and settlement sandbox. Never on mainnet. */
 export const DEMO_FEATURES = CLUSTER !== "mainnet";
 
 /** Official PREDICT pm-AMM (same ID on devnet and mainnet). */

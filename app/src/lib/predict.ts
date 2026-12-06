@@ -146,6 +146,14 @@ export async function fetchMarkets(
 // ---------------------------------------------------------------- pricing
 
 /** Effective liquidity at `ts` (L0 * sqrt(T - t)); 0 once expired. */
+/** Every market a wallet is the authority (resolver) of. */
+export async function fetchMarketsByAuthority(connection: Connection, authority: PublicKey): Promise<MarketState[]> {
+  const program = predictProgram(connection);
+  // Anchor adds the discriminator filter; account size varies with the name, so no dataSize filter.
+  const rows = await program.account.market.all([{ memcmp: { offset: 8, bytes: authority.toBase58() } }]);
+  return rows.map((r) => toMarketState(r.publicKey, r.account));
+}
+
 export function lEffAt(m: MarketState, ts: number) {
   const remaining = m.endTs - ts;
   return remaining > 0 ? m.lZero * Math.sqrt(remaining) : 0;
