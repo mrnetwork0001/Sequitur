@@ -14,13 +14,13 @@ Built for the Solana Perps & Prediction Markets Hackathon (December 2026), PREDI
 | | |
 | --- | --- |
 | **Status** | Devnet only. Test tokens with no value. Not audited. |
-| **App** | `<APP_URL>` |
+| **App** | [onsequitur.vercel.app](https://onsequitur.vercel.app) |
 | **Demo video** | `<VIDEO_URL>` |
 | **Escrow program (devnet)** | [`7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp`](https://explorer.solana.com/address/7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp?cluster=devnet) |
 | **Code** | Private GitHub repo `mrnetwork0001/Sequitur`, access on request |
-| **Docs** | `<APP_URL>/docs` (11 pages, also in this repo under `app/src/app/docs`) |
+| **Docs** | [onsequitur.vercel.app/docs](https://onsequitur.vercel.app/docs) (11 pages, also in this repo under `app/src/app/docs`) |
 
-**Judges, start here.** Open `<APP_URL>/markets/5`: a pair that ran end to end on devnet with no manual step. The resolver bot's key created it, the keeper bot kept it coherent, and every market settled from Pyth prices ([transactions below](#a-real-run-pair-5-end-to-end)). No wallet is needed to read it. Then open the landing page: when the bots are funded, a **live round** card shows a pair that settles within minutes, and its **Try a live round, free** link (`/markets/<id>?try=1`) connects a browser test wallet and funds it from the faucet in one tap.
+**Judges, start here.** Open [onsequitur.vercel.app/markets/5](https://onsequitur.vercel.app/markets/5): a pair that ran end to end on devnet with no manual step. The resolver bot's key created it, the keeper bot kept it coherent, and every market settled from Pyth prices ([transactions below](#a-real-run-pair-5-end-to-end)). No wallet is needed to read it. Then open the landing page: when the bots are funded, a **live round** card shows a pair that settles within minutes, and its **Try a live round, free** link (`/markets/<id>?try=1`) connects a browser test wallet and funds it from the faucet in one tap.
 
 ---
 
@@ -833,7 +833,7 @@ The production shape is: the program on a cluster, the app on Vercel, and the bo
    The deployed program: [`7ZXC…zFKp`](https://explorer.solana.com/address/7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp?cluster=devnet), upgradeable by the deployer [`EaVM…gNXd`](https://explorer.solana.com/address/EaVMsvjjKQs7qT1uqv4K2vimnpA625XGRxtZg33BgNXd?cluster=devnet), 480,000 bytes, last deployed in slot 529,910,113 (`solana -u devnet program show`, 2026-12-06).
 2. **Registry.** `deploy.sh` runs `app/scripts/init-registry.mts` after deploying; the signer becomes admin. On devnet the registry is [`sU1u…h9zz`](https://explorer.solana.com/address/sU1uGFpwDe8Fo442q4cEwHpXpRamU6xiQgDwd1zh9zz?cluster=devnet), admin = the deployer, holding 11 pairs on 2026-12-06.
 3. **Pairs.** `npm run seed` with `NEXT_PUBLIC_CLUSTER=devnet` created pairs #1 to #4 from the deployer key; `npm run seed:oracle` created the Pyth pairs #5 and #6 from the resolver key; the rounds loop created #7 to #11.
-4. **App on Vercel.** Set Root Directory to `app`. Environment: `NEXT_PUBLIC_CLUSTER=devnet`, `NEXT_PUBLIC_SOLANA_RPC`, `NEXT_PUBLIC_KEEPER_ADDRESS`, `NEXT_PUBLIC_RESOLVER_ADDRESS`, `NEXT_PUBLIC_SITE_URL=<APP_URL>`, and optionally `SEQUITUR_KEY_RESOLVER` and `SEQUITUR_KEY_FAUCET` as secret JSON byte arrays. `next.config.ts` ships the card fonts and backdrop with `/api/card/**`. The app can also run on the bots' VPS with `npm --prefix app run build && npm --prefix app run start`.
+4. **App on Vercel.** Set Root Directory to `app`. Environment: `NEXT_PUBLIC_CLUSTER=devnet`, `NEXT_PUBLIC_SOLANA_RPC`, `NEXT_PUBLIC_KEEPER_ADDRESS`, `NEXT_PUBLIC_RESOLVER_ADDRESS`, `NEXT_PUBLIC_SITE_URL=https://onsequitur.vercel.app`, and optionally `SEQUITUR_KEY_RESOLVER` and `SEQUITUR_KEY_FAUCET` as secret JSON byte arrays. `next.config.ts` ships the card fonts and backdrop with `/api/card/**`. The app can also run on the bots' VPS with `npm --prefix app run build && npm --prefix app run start`.
 5. **Bots on a VPS.** Clone the repo, `npm install && (cd app && npm install)`, put the keeper and resolver keys in `.devnet-keys/` (or set `SEQUITUR_KEY_KEEPER` / `SEQUITUR_KEY_RESOLVER`), set `NEXT_PUBLIC_CLUSTER=devnet` and an RPC, and run `npm run bots` under a process supervisor so it restarts on failure. An example systemd unit (adjust paths and user):
 
    ```ini
