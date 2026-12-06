@@ -11,7 +11,10 @@
     "test:rust": "cargo test -p sequitur",
     "test:e2e": "cd app && npx tsx scripts/e2e-lifecycle.mts",
     "deploy:devnet": "./scripts/deploy.sh devnet",
-    "deploy:mainnet": "./scripts/deploy.sh mainnet"
+    "deploy:mainnet": "./scripts/deploy.sh mainnet",
+    "bots": "cd app && npx tsx scripts/bots.mts",
+    "seed:oracle": "cd app && npx tsx scripts/seed-oracle.mts",
+    "art:import": "node app/scripts/import-art.mjs"
   },
   "dependencies": {
     "@coral-xyz/anchor": "^0.31.1",

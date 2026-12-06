@@ -30,6 +30,7 @@ exec solana-test-validator \
   --ledger "${LEDGER:-.anchor/live-ledger}" \
   --reset \
   --quiet \
+  --limit-ledger-size 50000000 \
   --bpf-program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y tests/fixtures/predict_pm_amm.so \
   --bpf-program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s tests/fixtures/mpl_token_metadata.so \
   --upgradeable-program 7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp target/deploy/sequitur.so "$AUTH" \

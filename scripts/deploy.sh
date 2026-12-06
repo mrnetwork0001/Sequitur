@@ -56,6 +56,7 @@ fi
 
 ARGS=(program deploy "$SO" --program-id "$KP" --keypair "$WALLET" -u "$URL" --max-sign-attempts 60)
 [[ "$EXISTS" == no ]] && ARGS+=(--max-len "$SIZE")
+[[ "$CLUSTER" == devnet ]] && ARGS+=(--use-rpc)   # public devnet drops TPU sends; RPC sends are slower but land
 (( PRIORITY > 0 )) && ARGS+=(--with-compute-unit-price "$PRIORITY")
 echo "→ solana ${ARGS[*]}"
 solana "${ARGS[@]}"
