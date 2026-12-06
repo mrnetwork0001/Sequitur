@@ -2,9 +2,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ConnectionProvider, WalletProvider, useConnection, useWallet } from "@solana/wallet-adapter-react";
-import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
+import { SequiturWalletModalProvider } from "./WalletKit";
 import { PhantomWalletAdapter, SolflareWalletAdapter } from "@solana/wallet-adapter-wallets";
-import { UnsafeBurnerWalletAdapter } from "@solana/wallet-adapter-unsafe-burner";
+import { TestWalletAdapter } from "../lib/test-wallet";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import type { PublicKey } from "@solana/web3.js";
 import "@solana/wallet-adapter-react-ui/styles.css";
@@ -110,6 +110,12 @@ export interface Activity {
   title: string;
   detail?: string;
   signature?: string;
+  /** Wallet flows: step labels, the current step and what it is waiting on. Drives the transaction modal. */
+  steps?: string[];
+  step?: number;
+  phase?: "prepare" | "approve" | "confirm";
+  /** Pair id: offer the share card once this succeeds. */
+  card?: number;
 }
 
 interface ActivityApi {
@@ -155,18 +161,18 @@ export function Providers({ children }: { children: ReactNode }) {
     () => [
       new PhantomWalletAdapter(),
       new SolflareWalletAdapter(),
-      ...(DEMO_FEATURES ? [new UnsafeBurnerWalletAdapter()] : []),
+      ...(DEMO_FEATURES ? [new TestWalletAdapter()] : []),
     ],
     []
   );
   return (
     <ConnectionProvider endpoint={RPC_URL} config={{ commitment: "confirmed" }}>
       <WalletProvider wallets={wallets} autoConnect>
-        <WalletModalProvider>
+        <SequiturWalletModalProvider>
           <ActivityProvider>
             <MarketDataProvider>{children}</MarketDataProvider>
           </ActivityProvider>
-        </WalletModalProvider>
+        </SequiturWalletModalProvider>
       </WalletProvider>
     </ConnectionProvider>
   );
