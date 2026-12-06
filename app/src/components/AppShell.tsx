@@ -1,80 +1,55 @@
 "use client";
 
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
-import { useWallet } from "@solana/wallet-adapter-react";
-import { Check, Loader2, X } from "lucide-react";
-import { CLUSTER, DEMO_FEATURES, explorerTx } from "../lib/config";
+import { type ReactNode } from "react";
+import { CLUSTER, explorerTx } from "../lib/config";
+import { useFaucet } from "../hooks/useFaucet";
+import { BottomNav } from "./mobile/MobileKit";
+import { TestDrive } from "./TestDrive";
+import { SiteBackdrop } from "./SiteBackdrop";
 import { usd } from "../lib/format";
 import { useActivity, useMarketData } from "./Providers";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
+import { StatusMark } from "./glyphs";
+import { TxModal, WalletButton } from "./WalletKit";
+import { ShareCardHost } from "./ShareCard";
 import { Button, cx } from "./ui";
 
-const WalletMultiButton = dynamic(
-  () => import("@solana/wallet-adapter-react-ui").then((m) => m.WalletMultiButton),
-  { ssr: false, loading: () => <div className="h-[30px] w-[120px] bg-raised" /> }
-);
 
 const NAV = [
   { href: "/markets", label: "Markets" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/launch", label: "Launch" },
+  { href: "/docs", label: "Docs" },
 ];
 
 const CLUSTER_LABEL = { localnet: "Localnet", devnet: "Devnet", mainnet: "Mainnet" } as const;
 
 function Faucet() {
-  const { publicKey } = useWallet();
-  const { bump } = useMarketData();
-  const activity = useActivity();
-  const [busy, setBusy] = useState(false);
-  if (!DEMO_FEATURES || !publicKey) return null;
-  const claim = async () => {
-    setBusy(true);
-    const id = activity.push({ state: "pending", title: "Test funds", detail: "Requesting USDC and SOL…" });
-    try {
-      const res = await fetch("/api/faucet", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ wallet: publicKey.toBase58() }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Faucet failed");
-      activity.update(id, {
-        state: "success",
-        detail: `${data.usdc.toLocaleString()} test USDC${data.airdrop ? ` · ${data.airdrop}` : ""}`,
-        signature: data.signature,
-      });
-    } catch (e) {
-      activity.update(id, { state: "error", detail: (e as Error).message });
-    } finally {
-      setBusy(false);
-      bump();
-    }
-  };
+  const { available, busy, claim } = useFaucet();
+  if (!available) return null;
   return (
     <Button size="sm" variant="ghost" onClick={claim} disabled={busy}>
-      {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+      {busy ? <StatusMark state="pending" /> : null}
       Get test USDC
     </Button>
   );
 }
 
 function ActivityFeed() {
-  const { items, dismiss } = useActivity();
+  const { items: all, dismiss } = useActivity();
+  // Wallet flows show in the transaction modal while they run.
+  const items = all.filter((a) => !(a.steps && a.state === "pending"));
   if (items.length === 0) return null;
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex w-[340px] flex-col gap-2">
+    <div className="fixed bottom-4 right-4 z-50 flex w-[340px] flex-col gap-2 phone:inset-x-3 phone:bottom-[calc(76px+env(safe-area-inset-bottom))] phone:w-auto">
       {items.map((a) => (
         <div key={a.id} className="border border-line-strong bg-panel px-3 py-2.5 shadow-[0_8px_30px_rgb(0_0_0/0.18)]">
           <div className="flex items-start gap-2.5">
-            <span className="mt-0.5">
-              {a.state === "pending" && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted" />}
-              {a.state === "success" && <Check className="h-3.5 w-3.5 text-yes" />}
-              {a.state === "error" && <X className="h-3.5 w-3.5 text-no" />}
+            <span className="mt-[5px]">
+              <StatusMark state={a.state === "success" ? "done" : a.state} />
             </span>
             <div className="min-w-0 flex-1">
               <div className="text-[12.5px] font-medium">{a.title}</div>
@@ -88,8 +63,8 @@ function ActivityFeed() {
               )}
             </div>
             {a.state !== "pending" && (
-              <button onClick={() => dismiss(a.id)} className="text-faint hover:text-fg" aria-label="Dismiss">
-                <X className="h-3.5 w-3.5" />
+              <button onClick={() => dismiss(a.id)} className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint hover:text-fg" aria-label="Dismiss">
+                Close
               </button>
             )}
           </div>
@@ -104,12 +79,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { usdc, sol, error } = useMarketData();
   return (
     <div className="app-sheet relative flex min-h-screen flex-col">
+      <SiteBackdrop quiet />
       <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
-        <div className="wrap-head grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-6">
+        <div className="wrap-head grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-6 phone:flex phone:justify-between phone:gap-3">
           <div className="justify-self-start">
             <Logo />
           </div>
-          <nav className="flex items-center gap-1">
+          <nav className="flex items-center gap-1 phone:hidden">
             {NAV.map((n) => {
               const active = pathname === n.href || pathname.startsWith(`${n.href}/`);
               return (
@@ -140,14 +116,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               {CLUSTER_LABEL[CLUSTER]}
             </span>
             {usdc !== null && (
-              <span className="hidden text-[12px] text-muted tabular-nums sm:inline">
+              <span className="text-[12px] text-muted tabular-nums phone:hidden">
                 {usd(usdc)} <span className="text-faint">USDC</span>
                 {sol !== null && <span className="ml-2 text-faint">{sol.toFixed(3)} SOL</span>}
               </span>
             )}
-            <Faucet />
-            <ThemeToggle />
-            <WalletMultiButton />
+            <span className="contents phone:hidden">
+              <Faucet />
+              <ThemeToggle />
+            </span>
+            <WalletButton />
           </div>
         </div>
         {error && (
@@ -156,8 +134,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         )}
       </header>
-      <main className="wrap relative z-[1] flex-1 py-7">{children}</main>
+      <main className="wrap relative z-[1] flex-1 py-7 phone:pb-28 phone:pt-5">{children}</main>
+      <BottomNav />
+      <TestDrive />
       <ActivityFeed />
+      <TxModal />
+      <ShareCardHost />
     </div>
   );
 }
