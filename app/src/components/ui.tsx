@@ -95,7 +95,7 @@ export function Segmented<T extends string>({
   className?: string;
 }) {
   return (
-    <div className={cx("grid gap-px border border-line-strong bg-line-strong", className)} style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+    <div className={cx("grid gap-px border border-line-strong bg-line-strong", className)} style={{ gridTemplateColumns: `repeat(${options.length}, minmax(max-content, 1fr))` }}>
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -104,7 +104,7 @@ export function Segmented<T extends string>({
             type="button"
             onClick={() => onChange(o.value)}
             className={cx(
-              "h-8 px-2 text-[12.5px] font-medium transition-colors",
+              "h-8 whitespace-nowrap px-3 text-[12.5px] font-medium transition-colors",
               !active && "bg-panel text-muted hover:text-fg",
               active && !o.tone && "bg-paper text-ink",
               active && o.tone === "yes" && "bg-panel text-yes shadow-[inset_0_-2px_0_var(--color-yes)]",
@@ -200,9 +200,10 @@ export function Field({ label, hint, children }: { label: ReactNode; hint?: Reac
 export const inputClass =
   "h-8 w-full rounded-[2px] border border-line-strong bg-bg px-2.5 text-[13px] text-fg tabular-nums placeholder:text-faint focus:border-accent focus:outline-none";
 
-export function Empty({ title, children }: { title: ReactNode; children?: ReactNode }) {
+export function Empty({ title, children, art }: { title: ReactNode; children?: ReactNode; art?: ReactNode }) {
   return (
     <div className="px-4 py-10 text-center">
+      {art}
       <div className="text-[16px] font-light text-fg">{title}</div>
       {children && <div className="mx-auto mt-1.5 max-w-md text-muted">{children}</div>}
     </div>

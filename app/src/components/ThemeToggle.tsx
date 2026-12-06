@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Moon, Sun } from "lucide-react";
+import { ThemeGlyph } from "./glyphs";
 import { THEME_KEY } from "../lib/theme";
 import { cx } from "./ui";
 
@@ -45,7 +45,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         className
       )}
     >
-      {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+      <ThemeGlyph theme={theme} />
     </button>
   );
 }

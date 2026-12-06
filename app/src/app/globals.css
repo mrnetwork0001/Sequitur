@@ -216,19 +216,7 @@ html.theme-fade * {
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
 }
 
-/* App body: the same grid, quieter and fixed. */
-.app-sheet::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(to right, rgb(var(--grid-rgb) / calc(var(--grid-a) * 0.65)) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(var(--grid-rgb) / calc(var(--grid-a) * 0.65)) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
-}
+/* App body: the drafting field is drawn by <SiteBackdrop /> (a fixed canvas). */
 
 /* Crop marks at the four corners of a plate. */
 .plate {
@@ -355,6 +343,55 @@ html.theme-fade * {
   animation: drift 11s ease-in-out infinite;
 }
 
+/* Hero plate: perspective stage, pointer tilt, and a float that never stops. */
+.hero-stage {
+  perspective: 1400px;
+}
+.hero-tilt {
+  --tx: 0deg;
+  --ty: 0deg;
+  position: relative;
+  transform: rotateX(var(--ty)) rotateY(var(--tx));
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hero-float {
+  animation: hero-float 14s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.hero-shadow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -34px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.45), transparent);
+  animation: hero-shadow 14s ease-in-out infinite;
+  pointer-events: none;
+}
+[data-theme="light"] .hero-shadow {
+  background: radial-gradient(closest-side, rgb(23 23 26 / 0.18), transparent);
+}
+.hero-scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  left: -5%;
+  background: linear-gradient(to bottom, transparent, var(--color-world-a), transparent);
+  opacity: 0.35;
+  box-shadow: 0 0 18px 2px color-mix(in srgb, var(--color-world-a) 35%, transparent);
+  animation: hero-scan 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.spin-node {
+  animation: spin-node 3.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+.tick-in {
+  animation: tick-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
 .blink {
   animation: blink 1.1s steps(2, start) infinite;
 }
@@ -396,6 +433,59 @@ html.theme-fade * {
   }
   50% {
     transform: translate3d(0, -6px, 0) rotate(0.3deg);
+  }
+}
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateX(1.5deg) rotateY(-3deg) rotateZ(-0.3deg);
+  }
+  25% {
+    transform: translate3d(6px, -10px, 0) rotateX(-1deg) rotateY(-1deg) rotateZ(0.2deg);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) rotateX(-2deg) rotateY(2.5deg) rotateZ(0.4deg);
+  }
+  75% {
+    transform: translate3d(-6px, -7px, 0) rotateX(0.6deg) rotateY(1deg) rotateZ(-0.1deg);
+  }
+}
+@keyframes hero-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(0.84);
+    opacity: 0.5;
+  }
+}
+@keyframes hero-scan {
+  0% {
+    left: -5%;
+  }
+  100% {
+    left: 105%;
+  }
+}
+@keyframes spin-node {
+  0%,
+  70% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+@keyframes tick-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 @keyframes blink {
@@ -559,4 +649,61 @@ input[type="range"].world-range::-moz-range-thumb {
 }
 .wallet-adapter-dropdown-list-item:not([disabled]):hover {
   background: var(--color-raised) !important;
+}
+
+/* ---------------------------------------------------------------- modals + status marks */
+@keyframes modal-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes modal-rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.modal-in { animation: modal-in 160ms ease-out both }
+.modal-panel { animation: modal-rise 260ms cubic-bezier(.2,.7,.2,1) both }
+@keyframes status-sweep { 0% { transform: scaleX(0); transform-origin: left } 50% { transform: scaleX(1); transform-origin: left } 50.01% { transform-origin: right } 100% { transform: scaleX(0); transform-origin: right } }
+.status-pending::after { content: ""; position: absolute; inset: 1px; background: var(--c-world-a); animation: status-sweep 1.1s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) {
+  .modal-in, .modal-panel { animation: none }
+  .status-pending::after { animation: none; opacity: .6 }
+}
+
+/* ---------------------------------------------------------------- illustrations */
+.seq-art { mix-blend-mode: screen }
+[data-theme="light"] .seq-art { filter: invert(1) hue-rotate(180deg) saturate(1.15); mix-blend-mode: multiply }
+.seq-art-soft { -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%) }
+
+/* Share-card page: show the image that matches the theme. */
+html[data-theme="light"] .only-dark { display: none; }
+html:not([data-theme="light"]) .only-light { display: none; }
+
+/* ------------------------------------------------------------------ phone layout
+ * One switch at 900px: `phone:` is ≤ 900px, `desk:` is 901px and up. Desktop is unchanged.
+ */
+@custom-variant phone (@media (max-width: 900px));
+@custom-variant desk (@media (min-width: 901px));
+
+/* `clip`, not `hidden`: hidden makes a scroll container and breaks the sticky header. */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 900px) {
+  /* 16px stops iOS Safari zooming into a focused field. Unlayered, so it beats utility classes. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .wrap {
+    padding-inline: 14px;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Press feedback for list rows and bar items: there is no hover on a phone. */
+.press {
+  transition: background-color 0.14s, transform 0.12s;
+}
+.press:active {
+  background-color: var(--c-raised);
 }

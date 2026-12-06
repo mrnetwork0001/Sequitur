@@ -1,20 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { CLUSTER, PREDICT_PROGRAM_ID, SEQUITUR_PROGRAM_ID, USDC_MINT, explorerAddress } from "../lib/config";
-import { duration, pct, pp, shortAddr, usd } from "../lib/format";
+import { duration, pct, pp, shortAddr, timeAgo, usd } from "../lib/format";
 import { secondsToClose, type PairView } from "../lib/pairs";
-import { ForkField, type ForkMark } from "./ForkField";
+import { type ForkMark } from "./ForkField";
+import { SiteBackdrop } from "./SiteBackdrop";
 import { ForkGlyph, Logo } from "./Logo";
 import { Kicker, Reveal, Words } from "./Reveal";
 import { WorldMosaic } from "./WorldMosaic";
+import { BUILT_ON } from "./landing/BrandMarks";
+import { BOT_ENV } from "../lib/bots";
+import { useBotLog } from "../hooks/useBotLog";
 import { HeroPlate } from "./landing/HeroPlate";
 import { EXAMPLE_WORLDS, PayoffLab, WorldsLab, worldsOf, type Worlds } from "./landing/Labs";
 import { MechanismFigure } from "./landing/MechanismFigure";
 import { useLivePairs } from "./landing/useLivePairs";
+import { useRounds } from "../hooks/useRounds";
+import { LiveRoundCard, LiveTicker, tryHref } from "./LiveRound";
+import { AutopilotSection } from "./landing/AutopilotSection";
+import { Art } from "./Art";
+import type { ArtName } from "../lib/art";
 import { ThemeToggle } from "./ThemeToggle";
 import { cx } from "./ui";
+import { HEADER_SECTIONS } from "./site-nav";
 
 const CLUSTER_NAME = { localnet: "Localnet", devnet: "Devnet", mainnet: "Mainnet" }[CLUSTER];
 
@@ -48,8 +59,111 @@ function LineLink({ href, children, className }: { href: string; children: React
   );
 }
 
+const SECTIONS = [
+  ["#mechanism", "Mechanism"],
+  ["#worlds", "Two worlds"],
+  ["#payoffs", "Payoffs"],
+  ["#markets", "Live pairs"],
+  ["#autopilot", "Autopilot"],
+  ["#escrow", "Escrow"],
+  ["#faq", "FAQ"],
+] as const;
+
+const noopSub = () => () => {};
+
+/** Phone menu: a left drawer with the section links and the app CTA pinned at the bottom. */
+function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const mounted = useSyncExternalStore(noopSub, () => true, () => false);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open, onClose]);
+  if (!mounted) return null;
+  // Portalled: the header's backdrop blur would otherwise trap a fixed drawer inside it.
+  return createPortal(
+    <div className="lg:hidden">
+      <button
+        type="button"
+        aria-label="Close menu"
+        tabIndex={open ? 0 : -1}
+        onClick={onClose}
+        className={cx("fixed inset-0 z-[60] bg-bg/70 backdrop-blur-[3px] transition-opacity duration-200", open ? "opacity-100" : "pointer-events-none opacity-0")}
+      />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        aria-hidden={!open}
+        className={cx(
+          "safe-bottom fixed inset-y-0 left-0 z-[61] flex h-[100dvh] w-[min(88vw,320px)] flex-col border-r border-line-strong bg-panel transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.2,1)]",
+          open ? "translate-x-0 shadow-[20px_0_60px_rgb(0_0_0/0.45)]" : "-translate-x-full"
+        )}
+      >
+        <div className="flex h-16 items-center justify-between border-b border-line px-4">
+          <Logo />
+          <button type="button" onClick={onClose} className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint hover:text-fg">
+            Close
+          </button>
+        </div>
+        <nav className="flex-1 overflow-y-auto px-2 py-3">
+          {SECTIONS.map(([h, l], i) => (
+            <a key={h} href={h} onClick={onClose} tabIndex={open ? 0 : -1} className="press flex min-h-[48px] items-center gap-4 px-3 text-[15px] text-fg">
+              <span className="w-5 font-mono text-[10.5px] text-faint">{String(i + 1).padStart(2, "0")}</span>
+              {l}
+            </a>
+          ))}
+          <Link href="/docs" onClick={onClose} tabIndex={open ? 0 : -1} className="press flex min-h-[48px] items-center gap-4 px-3 text-[15px] text-fg">
+            <span className="w-5 font-mono text-[10.5px] text-faint">{String(SECTIONS.length + 1).padStart(2, "0")}</span>
+            Docs
+          </Link>
+        </nav>
+        <div className="flex items-center gap-2 border-t border-line p-4">
+          <Link href="/app" onClick={onClose} tabIndex={open ? 0 : -1} className="press inline-flex h-12 flex-1 items-center justify-center bg-paper text-[14px] font-medium text-ink">
+            Open the app
+          </Link>
+          <ThemeToggle className="h-12 w-12" />
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+function Burger({ open, onClick }: { open: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-expanded={open}
+      aria-label={open ? "Close menu" : "Open menu"}
+      className="ml-auto inline-flex h-9 w-9 flex-col items-center justify-center gap-[4.5px] border border-line-strong text-fg lg:hidden"
+    >
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className={cx(
+            "h-px w-4 bg-current transition-[transform,opacity] duration-200",
+            open && i === 0 && "translate-y-[5.5px] rotate-45",
+            open && i === 1 && "opacity-0",
+            open && i === 2 && "-translate-y-[5.5px] -rotate-45"
+          )}
+        />
+      ))}
+    </button>
+  );
+}
+
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const closeMenu = useCallback(() => setMenu(false), []);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on();
@@ -65,25 +179,23 @@ function Nav() {
     >
       <div className="wrap-head flex h-16 items-center gap-7">
         <Logo />
-        <nav className="ml-auto hidden items-center gap-7 text-[13px] text-muted lg:flex">
-          {[
-            ["#mechanism", "Mechanism"],
-            ["#worlds", "Two worlds"],
-            ["#payoffs", "Payoffs"],
-            ["#markets", "Live pairs"],
-            ["#escrow", "Escrow"],
-            ["#faq", "FAQ"],
-          ].map(([h, l]) => (
+        <nav className="ml-auto hidden items-center gap-8 text-[13px] text-muted lg:flex">
+          {HEADER_SECTIONS.map(([h, l]) => (
             <a key={h} href={h} className="u-link hover:text-fg">
               {l}
             </a>
           ))}
+          <Link href="/docs" className="u-link hover:text-fg">
+            Docs
+          </Link>
           <Link href="/markets" className="u-link text-fg">
             Markets
           </Link>
         </nav>
-        <ThemeToggle className="max-lg:ml-auto" />
+        <ThemeToggle className="max-lg:ml-auto max-lg:hidden" />
+        <Burger open={menu} onClick={() => setMenu((m) => !m)} />
       </div>
+      <MobileMenu open={menu} onClose={closeMenu} />
     </header>
   );
 }
@@ -128,25 +240,17 @@ function SectionHead({ id, no, kicker, title, accent, lead, children }: {
 
 /* ------------------------------------------------------------------ hero */
 
-function Hero({ live }: { live: ReturnType<typeof useLivePairs> }) {
-  const marks: ForkMark[] = useMemo(
-    () =>
-      live.open.slice(0, 6).flatMap((v) => [
-        { a: `B|A ${v.prices.pBGivenA!.toFixed(2)}`, n: `B|¬A ${v.prices.pBGivenNotA!.toFixed(2)}`, stake: `pair #${v.pair.pairId}` },
-        { a: `lift ${pp(v.causality!.lift, 0).replace(" ", "")}`, n: "refund 1:1", stake: "100 USDC" },
-      ]),
-    [live.open]
-  );
+function Hero({ live, rounds }: { live: ReturnType<typeof useLivePairs>; rounds: ReturnType<typeof useRounds> }) {
+  const round = rounds.data?.live ?? null;
+
   return (
     <section className="relative isolate overflow-hidden pt-16">
-      <ForkField
-        marks={marks}
-        minX={0.52}
-        className="pointer-events-none absolute inset-0 -z-10 h-full w-full [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"
-      />
       <div className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-[62%] bg-gradient-to-r from-bg via-bg/80 to-transparent max-lg:w-full max-lg:via-bg/70" />
-      <div className={cx(wrap, "grid gap-14 pb-20 pt-16 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:pb-28 lg:pt-24")}>
+      <div className={cx(wrap, "grid grid-cols-[minmax(0,1fr)] gap-14 pb-20 pt-2 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:pb-28 lg:pt-4")}>
         <Reveal className="in">
+          <div className="mb-8 max-w-[34rem] empty:hidden">
+            <LiveTicker data={rounds.data} now={rounds.now} />
+          </div>
           <div className="rv-kicker kicker in">
             <span>Conditional markets · Solana · on the PREDICT pm-AMM</span>
             <i aria-hidden />
@@ -168,17 +272,28 @@ function Hero({ live }: { live: ReturnType<typeof useLivePairs> }) {
           </h1>
           <p className="rv mt-8 max-w-[34rem] text-[17px] leading-relaxed text-muted" style={{ "--d": 4 } as CSSProperties}>
             Sequitur prices one event in two worlds: the one where A happens and the one where it doesn’t. Pick a world and a side.
-            If your world never arrives, your stake comes back in full, from an on-chain escrow.
+            If your world never arrives, your stake comes back in full, from an on-chain escrow. A keeper bot nudges pairs back
+            toward consistent prices, and a resolver bot settles price conditions from Pyth.
           </p>
           <div className="rv mt-10 flex flex-wrap gap-3" style={{ "--d": 6 } as CSSProperties}>
-            <PaperLink href="/markets">Browse markets</PaperLink>
-            <LineLink href="#mechanism">How a trade splits</LineLink>
+            {round ? (
+              <>
+                <PaperLink href={tryHref(round.pairId)}>Try a live round, free</PaperLink>
+                <LineLink href="/markets">Browse markets</LineLink>
+              </>
+            ) : (
+              <>
+                <PaperLink href="/markets">Browse markets</PaperLink>
+                <LineLink href="#mechanism">How a trade splits</LineLink>
+              </>
+            )}
           </div>
-          <div className="rv mt-14 grid max-w-[36rem] grid-cols-3 border-t border-line pt-6" style={{ "--d": 8 } as CSSProperties}>
+          <div className="rv mt-14 grid max-w-[40rem] grid-cols-2 gap-y-6 border-t border-line pt-6 sm:grid-cols-4" style={{ "--d": 8 } as CSSProperties}>
             {[
               ["100%", "refund if your condition fails"],
               ["1 tx", "split + swap, signed once"],
-              ["2%", "PREDICT fee, traded leg only"],
+              ["1.5 pp", "gap at which the keeper steps in"],
+              ["Pyth", "settles price conditions at expiry"],
             ].map(([n, l]) => (
               <div key={n}>
                 <div className="text-[28px] font-light tracking-[-0.03em]">{n}</div>
@@ -188,7 +303,17 @@ function Hero({ live }: { live: ReturnType<typeof useLivePairs> }) {
           </div>
         </Reveal>
         <div className="relative">
-          <HeroPlate view={live.hero} loading={live.views === null && !live.error} />
+          {round ? (
+            // A round is live: its card in front, the hero figure behind it as a dimmed backdrop (desktop only).
+            <div className="relative lg:pl-12 lg:pt-14">
+              <div aria-hidden className="pointer-events-none absolute -right-4 -top-4 hidden w-[84%] origin-top-right scale-[0.86] opacity-55 [mask-image:linear-gradient(to_bottom,#000_35%,transparent_80%)] lg:block">
+                <HeroPlate view={live.hero} loading={false} />
+              </div>
+              <LiveRoundCard data={rounds.data} now={rounds.now} className="z-10 lg:max-w-[430px]" />
+            </div>
+          ) : (
+            <HeroPlate view={live.hero} loading={live.views === null && !live.error} />
+          )}
         </div>
       </div>
     </section>
@@ -196,6 +321,9 @@ function Hero({ live }: { live: ReturnType<typeof useLivePairs> }) {
 }
 
 function LedgerStrip({ live }: { live: ReturnType<typeof useLivePairs> }) {
+  const log = useBotLog();
+  const lastObs = log.events.find((e) => e.record.k === "obs")?.time ?? null;
+  const keeperLive = lastObs !== null && log.updatedAt / 1000 - lastObs < 15 * 60;
   const cells: [string, string, string?][] = [
     ["Pairs open", live.views ? String(live.open.length) : "…", `of ${live.views?.length ?? "…"} on ${CLUSTER}`],
     ["USDC escrowed", live.views ? usd(live.escrowed, { compact: true }) : "…", "split through Sequitur"],
@@ -220,8 +348,16 @@ function LedgerStrip({ live }: { live: ReturnType<typeof useLivePairs> }) {
           {live.error ? (
             <span className="text-no">RPC UNREACHABLE</span>
           ) : (
-            <span className="flex items-center gap-2">
-              <span className="blink h-1.5 w-1.5 bg-world-a" /> READ FROM CHAIN · 30S
+            <span className="flex flex-col gap-1.5">
+              <span className="flex items-center gap-2">
+                <span className="blink h-1.5 w-1.5 bg-world-a" /> READ FROM CHAIN · 30S
+              </span>
+              {log.ready && (log.addresses.keeper || log.addresses.resolver) && (
+                <a href="#autopilot" className="flex items-center gap-2 hover:text-fg">
+                  <span className={cx("h-1.5 w-1.5", keeperLive ? "bg-yes" : "bg-line-strong")} />
+                  {keeperLive ? `KEEPER LIVE · ${timeAgo(lastObs!).toUpperCase()}` : "KEEPER IDLE"}
+                </a>
+              )}
             </span>
           )}
         </div>
@@ -231,14 +367,20 @@ function LedgerStrip({ live }: { live: ReturnType<typeof useLivePairs> }) {
 }
 
 function BuiltOn() {
-  const items = ["Solana", "PREDICT pm-AMM", "USDC", "Anchor 0.31", "Phantom", "Solflare"];
   return (
-    <div className={cx(wrap, "flex flex-wrap items-center gap-x-8 gap-y-3 py-7")}>
+    <div className={cx(wrap, "flex flex-wrap items-center gap-x-9 gap-y-4 py-7")}>
       <span className="kicker">Built on</span>
-      {items.map((i) => (
-        <span key={i} className="text-[14px] text-muted">
-          {i}
-        </span>
+      {BUILT_ON.map((b) => (
+        <a
+          key={b.name}
+          href={b.href}
+          target="_blank"
+          rel="noreferrer"
+          className="group flex items-center gap-2.5 text-[14px] text-muted transition-colors hover:text-fg"
+        >
+          {b.mark("h-[22px] w-[22px] shrink-0 opacity-90 transition-opacity group-hover:opacity-100")}
+          <span>{b.name}</span>
+        </a>
       ))}
     </div>
   );
@@ -279,7 +421,7 @@ function Gap() {
           {rows.map((r, i) => (
             <div key={r.tag} className="rv bg-bg p-7" style={{ "--d": i } as CSSProperties}>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10.5px] tracking-[0.12em] text-no">✕</span>
+                <span className="h-[9px] w-[9px] border border-no" aria-hidden />
                 <span className="kicker">{r.tag}</span>
               </div>
               <h3 className="mt-6 text-[21px] font-light leading-snug tracking-[-0.02em]">{r.title}</h3>
@@ -562,11 +704,11 @@ function Escrow({ live }: { live: ReturnType<typeof useLivePairs> }) {
       <div className={wrap}>
         <SectionHead
           id="escrow"
-          no="06"
+          no="07"
           kicker="The escrow invariant"
           title="Every token is backed by a dollar in"
           accent="the vault."
-          lead="The escrow does one job and checks it on every instruction. Before A resolves, the vault holds exactly as much USDC as there are cA_YES, and as there are cA_NO. After A resolves, it holds exactly the winning supply."
+          lead="The escrow does one job: every cA token it mints is backed by a USDC deposit, and every payout burns the tokens it pays for. Before A resolves, the vault holds exactly as much USDC as there are cA_YES, and as there are cA_NO. After A resolves, it holds exactly the winning supply."
         />
         <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="space-y-6">
@@ -651,6 +793,7 @@ function Escrow({ live }: { live: ReturnType<typeof useLivePairs> }) {
 function Uses() {
   const items = [
     {
+      art: "use-traders" as ArtName,
       who: "Traders",
       line: "Take a view on a consequence without paying for the condition.",
       body: "Think B follows from A but have no edge on A itself? Trade B in A’s world. If A fails, the stake returns and you’ve lost only time.",
@@ -658,6 +801,7 @@ function Uses() {
       cta: "Browse markets",
     },
     {
+      art: "use-hedgers" as ArtName,
       who: "Hedgers",
       line: "Cover the scenario you’re actually exposed to.",
       body: "Hedge “B, if A” exactly, instead of buying B outright and over-paying for the worlds you don’t care about.",
@@ -665,16 +809,18 @@ function Uses() {
       cta: "Find a pair",
     },
     {
+      art: "use-analysts" as ArtName,
       who: "Analysts",
       line: "Read the market’s view of cause and effect.",
-      body: "Lift and implied P(B) are live, on-chain numbers. Compare worlds, watch them move on news, and check them against the direct market.",
+      body: "Lift and implied P(B) are live, on-chain numbers, with history from the keeper’s on-chain snapshots. Compare worlds, watch them move on news, and check them against the direct market.",
       href: "#worlds",
       cta: "Explore two worlds",
     },
     {
+      art: "use-creators" as ArtName,
       who: "Creators",
       line: "List a question that depends on another one.",
-      body: "Launch a pair on any USDC market on PREDICT, or create Market A too. The app creates and seeds every market from your wallet, and resumes if you stop halfway.",
+      body: "Launch a pair on any USDC market on PREDICT, create Market A too, or make A a Pyth price condition the resolver bot settles. The app creates and seeds every market from your wallet, and resumes if you stop halfway.",
       href: "/launch",
       cta: "Launch a pair",
     },
@@ -682,10 +828,11 @@ function Uses() {
   return (
     <section id="uses" className="scroll-mt-20 border-t border-line py-28">
       <div className={wrap}>
-        <SectionHead id="uses" no="07" kicker="Who it’s for" title="Built for anyone whose question starts with" accent="“if”." />
+        <SectionHead id="uses" no="08" kicker="Who it’s for" title="Built for anyone whose question starts with" accent="“if”." />
         <Reveal className="mt-16 grid gap-px border border-line bg-line md:grid-cols-2">
           {items.map((it, i) => (
             <div key={it.who} className="rv group flex flex-col bg-bg p-7 transition-colors hover:bg-sheet" style={{ "--d": i } as CSSProperties}>
+              <Art name={it.art} className="seq-art-soft -mx-2 -mt-2 mb-6 aspect-[3/2] w-[calc(100%+1rem)] object-contain transition-transform duration-700 group-hover:scale-[1.02]" />
               <div className="flex items-baseline justify-between">
                 <span className="kicker text-world-a">{it.who}</span>
                 <span className="font-mono text-[10.5px] text-faint">0{i + 1}</span>
@@ -707,9 +854,10 @@ function Uses() {
 
 function Honest() {
   const items = [
-    ["Resolvers are people.", "Each PREDICT market is resolved by its creator. Every market page lists its resolvers, and featured pairs come from creators the registry admin has vetted. Check who resolves before you trade."],
+    ["Resolvers are mostly people.", "Each PREDICT market is resolved by its creator. Pairs marked Pyth-resolved are settled by a bot from Pyth’s on-chain price, with the price account and transaction posted on the market page. Every market page lists its resolvers; check who resolves before you trade."],
     ["Branch liquidity is in cA tokens.", "LPs in the branch markets hold cA_YES or cA_NO, so the value of that liquidity depends on A’s outcome as well as B’s."],
     ["Withdrawals change after resolution.", "PREDICT blocks normal liquidity withdrawals once a market resolves. LPs recover through claim_lp_residuals and claim_winnings, which the app runs for you."],
+    ["The bots are run by this deployment.", "The keeper trades its own USDC and the Pyth resolver is the authority on the markets it creates. Neither touches user funds, and every action is posted on-chain with its reason, but they run on the operator’s infrastructure."],
     ["Not audited.", "Sequitur’s escrow is small and covered by end-to-end tests against the real PREDICT binary, but it has not had an external audit."],
     [
       CLUSTER === "mainnet" ? "Real funds." : "Test funds.",
@@ -740,7 +888,7 @@ function Honest() {
 function SectionHeadStack() {
   return (
     <Reveal>
-      <Kicker no="08">Risks and trust</Kicker>
+      <Kicker no="09">Risks and trust</Kicker>
       <h2 className="display mt-6 text-[clamp(2.2rem,4.6vw,4rem)]">
         <Words text="What to know" />{" "}
         <span className="rw">
@@ -760,13 +908,14 @@ function SectionHeadStack() {
 
 const FAQ: [string, ReactNode][] = [
   ["Is the refund really 100%?", "Yes, of the stake. The refund leg is the half of your split that was never traded, so it pays no fee and has no price risk. If your world doesn’t happen, it redeems 1:1 for the USDC you put in. Network fees for the transactions are separate."],
-  ["Who sets the prices?", "PREDICT’s official pm-AMM. Sequitur only escrows USDC and mints the conditional tokens that the branch markets use as collateral. It has no pricing logic of its own."],
-  ["Who decides the outcomes?", "Each PREDICT market’s creator resolves it. Market A decides which conditional token redeems; the branch markets decide B. The market page names every resolver."],
+  ["Who sets the prices?", "PREDICT’s official pm-AMM. Sequitur only escrows USDC and mints the conditional tokens that the branch markets use as collateral. It has no pricing logic of its own. The keeper bot trades on PREDICT like any user, only to pull a direct B market back to the blend its branch markets imply."],
+  ["Who decides the outcomes?", "Each PREDICT market’s creator resolves it. Market A decides which conditional token redeems; the branch markets decide B. Price conditions such as “SOL/USD above $X” can be Pyth-resolved: a resolver bot settles them from Pyth’s on-chain price at expiry and posts the evidence. The market page names every resolver."],
   ["What does a trade cost?", "PREDICT’s 2% fee on the traded leg, price impact from the pool, and Solana network fees. The ticket shows each before you sign, and your slippage limit caps the price."],
   ["Can I exit before anything resolves?", "Yes. Close a position from the market page: it sells your B shares back to the pool and merges matched cA_YES + cA_NO into USDC."],
   ["What is lift, exactly?", "P(B|A) − P(B|¬A), from the two branch markets. It is the market’s price for how much A moves B. It is a price, not a proof of cause."],
   ["Can Market A be any PREDICT market?", "Any unresolved USDC market on PREDICT. A creator can build a pair on an existing market or create Market A as part of the launch."],
-  ["Does the app hold my keys or funds?", "No. Every transaction is built in your browser and signed by your wallet. Funds sit in PREDICT markets, in the Sequitur vault, or in your wallet."],
+  ["What does the coherence keeper do?", "When a pair also lists B on its own, its price should match the implied blend P(A)·P(B|A) + P(¬A)·P(B|¬A). A keeper bot checks every open pair that has a direct B market about every 20 seconds and trades it back toward the blend when the gap passes 1.5 pp, within a per-fix cap, then posts the before and after gap on-chain. Each market page shows the latest fixes with links."],
+  ["Does the app hold my keys or funds?", "No. Every trade, claim and launch step is built in your browser and signed by your wallet. The one exception is a Pyth price condition for Market A, which the server creates with the resolver key so the bot can settle it. Funds sit in PREDICT markets, in the Sequitur vault, or in your wallet."],
 ];
 
 function Faq() {
@@ -775,7 +924,7 @@ function Faq() {
       <div className={wrap}>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <Reveal>
-            <Kicker no="09">Questions</Kicker>
+            <Kicker no="10">Questions</Kicker>
             <h2 className="display mt-6 text-[clamp(2.2rem,4.6vw,4rem)]">
               <Words text="The short" />{" "}
               <span className="rw">
@@ -807,10 +956,7 @@ function Faq() {
 function Closing() {
   return (
     <section className="relative isolate overflow-hidden border-t border-line">
-      <ForkField
-        maxThreads={3}
-        className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-70 [mask-image:radial-gradient(ellipse_70%_80%_at_70%_50%,#000_20%,transparent_80%)]"
-      />
+      <Art name="closing-horizon" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-80 [mask-image:linear-gradient(to_right,transparent,#000_45%)]" />
       <Reveal className={cx(wrap, "py-32")}>
         <Kicker>Begin</Kicker>
         <h2 className="display mt-6 max-w-4xl text-[clamp(2.6rem,6vw,5.4rem)]">
@@ -840,7 +986,7 @@ function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-faint">
-            Conditional markets on the PREDICT pm-AMM. One escrow program, two worlds, every price on-chain.
+            Conditional markets on the PREDICT pm-AMM. One escrow program, two worlds, every price on-chain, kept coherent by an on-chain-logged keeper and settled by Pyth where a price decides.
           </p>
         </div>
         <div>
@@ -854,7 +1000,9 @@ function Footer() {
         <div>
           <div className="kicker mb-4">Read</div>
           <ul className="space-y-2 text-[13px] text-muted">
+            <li><Link className="u-link hover:text-fg" href="/docs">Docs</Link></li>
             <li><a className="u-link hover:text-fg" href="#mechanism">Mechanism</a></li>
+            <li><a className="u-link hover:text-fg" href="#autopilot">Autopilot</a></li>
             <li><a className="u-link hover:text-fg" href="#escrow">Escrow invariant</a></li>
             <li><a className="u-link hover:text-fg" href="#honest">Risks</a></li>
           </ul>
@@ -864,6 +1012,8 @@ function Footer() {
           <ul className="space-y-2 font-mono text-[12px] text-muted">
             <li><a className="u-link hover:text-fg" href={explorerAddress(SEQUITUR_PROGRAM_ID.toBase58())} target="_blank" rel="noreferrer">Sequitur {shortAddr(SEQUITUR_PROGRAM_ID.toBase58())}</a></li>
             <li><a className="u-link hover:text-fg" href={explorerAddress(PREDICT_PROGRAM_ID.toBase58())} target="_blank" rel="noreferrer">PREDICT {shortAddr(PREDICT_PROGRAM_ID.toBase58())}</a></li>
+            {BOT_ENV.keeper && <li><a className="u-link hover:text-fg" href={explorerAddress(BOT_ENV.keeper.toBase58())} target="_blank" rel="noreferrer">Keeper {shortAddr(BOT_ENV.keeper.toBase58())}</a></li>}
+            {BOT_ENV.resolver && <li><a className="u-link hover:text-fg" href={explorerAddress(BOT_ENV.resolver.toBase58())} target="_blank" rel="noreferrer">Resolver {shortAddr(BOT_ENV.resolver.toBase58())}</a></li>}
           </ul>
         </div>
       </div>
@@ -883,14 +1033,25 @@ function Footer() {
 
 export function Landing() {
   const live = useLivePairs();
+  const rounds = useRounds();
+  const marks: ForkMark[] = useMemo(
+    () =>
+      live.open.slice(0, 6).flatMap((v) => [
+        { a: `B|A ${v.prices.pBGivenA!.toFixed(2)}`, n: `B|¬A ${v.prices.pBGivenNotA!.toFixed(2)}`, stake: `pair #${v.pair.pairId}` },
+        { a: `lift ${pp(v.causality!.lift, 0).replace(" ", "")}`, n: "refund 1:1", stake: "100 USDC" },
+      ]),
+    [live.open]
+  );
   // The labs start on the hero pair's live prices until the reader changes them.
   const [chosen, setWorlds] = useState<Worlds | null>(null);
   const worlds = chosen ?? (live.hero ? worldsOf(live.hero) : EXAMPLE_WORLDS);
 
   return (
     <div className="min-h-screen overflow-x-clip">
+      <SiteBackdrop marks={marks} minX={0.52} dimAfter={640} />
       <Nav />
-      <Hero live={live} />
+      <div className="relative z-[1]">
+      <Hero live={live} rounds={rounds} />
       <LedgerStrip live={live} />
       <BuiltOn />
       <Gap />
@@ -898,12 +1059,14 @@ export function Landing() {
       <WorldsSection worlds={worlds} setWorlds={setWorlds} presets={live.open} />
       <Payoffs worlds={worlds} />
       <LivePairs live={live} />
+      <AutopilotSection />
       <Escrow live={live} />
       <Uses />
       <Honest />
       <Faq />
       <Closing />
       <Footer />
+      </div>
     </div>
   );
 }

@@ -266,15 +266,25 @@ export function ForkField({
   marks = DEFAULT_MARKS,
   maxThreads = 4,
   minX = 0,
+  narrowThreads = 2,
+  threadOpacity = 1,
 }: {
   className?: string;
   marks?: ForkMark[];
   maxThreads?: number;
   /** On wide screens, keep threads right of this fraction of the width (clear of text). */
   minX?: number;
+  /** Thread cap below 720px wide (0: grid only). */
+  narrowThreads?: number;
+  /** Multiplier for the threads and their labels only; the grid and pointer glow keep full strength. */
+  threadOpacity?: number;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const marksRef = useRef(marks);
+  const threadAlpha = useRef(threadOpacity);
+  useEffect(() => {
+    threadAlpha.current = threadOpacity;
+  }, [threadOpacity]);
   useEffect(() => {
     marksRef.current = marks.length ? marks : DEFAULT_MARKS;
   }, [marks]);
@@ -350,25 +360,29 @@ export function ForkField({
       pointer.k += ((pointer.x > -9000 ? 1 : 0) - pointer.k) * 0.08;
       ctx.clearRect(0, 0, w, h);
       drawGrid(now);
-      const cap = w < 720 ? Math.min(2, maxThreads) : maxThreads;
+      const cap = w < 720 ? Math.min(narrowThreads, maxThreads) : maxThreads;
       if (now > nextSpawn && threads.length < cap) {
         spawn(now);
         nextSpawn = now + 900 + Math.random() * 1600;
       }
+      ctx.globalAlpha = threadAlpha.current;
       for (let i = threads.length - 1; i >= 0; i--) {
         if (!drawThread(ctx, threads[i], now)) threads.splice(i, 1);
       }
+      ctx.globalAlpha = 1;
     };
 
     const drawStatic = () => {
       ctx.clearRect(0, 0, w, h);
       drawGrid(0);
       threads.length = 0;
-      for (let i = 0; i < Math.min(3, maxThreads); i++) spawn(0);
+      for (let i = 0; i < Math.min(3, maxThreads, w < 720 ? narrowThreads : 3); i++) spawn(0);
+      ctx.globalAlpha = threadAlpha.current;
       for (const t of threads) {
         // freeze at the "hold" stage: both worlds drawn, labels shown
         drawThread(ctx, t, t.tTrunk + t.tBranch + 900);
       }
+      ctx.globalAlpha = 1;
     };
 
     readPalette();
@@ -420,7 +434,7 @@ export function ForkField({
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [maxThreads, minX]);
+  }, [maxThreads, minX, narrowThreads]);
 
   return <canvas ref={ref} aria-hidden className={className ?? "pointer-events-none absolute inset-0 h-full w-full"} />;
 }
