@@ -25,6 +25,8 @@ Built for the Solana Perps & Prediction Markets Hackathon (December 2026), PREDI
 
 **Judges, start here.** Open [onsequitur.vercel.app/markets/5](https://onsequitur.vercel.app/markets/5): a pair that ran end to end on devnet with no manual step. The resolver bot's key created it, the keeper bot kept it coherent, and every market settled from Pyth prices ([transactions below](#a-real-run-pair-5-end-to-end)). No wallet is needed to read it. Then open the landing page: when the bots are funded, a **live round** card shows a pair that settles within minutes, and its **Try a live round, free** link (`/markets/<id>?try=1`) connects a browser test wallet and funds it from the faucet in one tap. AI agents can trade it too: Claude, Codex, Cursor, Grok or Antigravity connect to the [MCP server](#ai-agents-mcp) and prepare a trade that the person signs, and [@OnSequiturBot](https://t.me/OnSequiturBot) brings rounds and signing (Solflare app) into Telegram.
 
+![The Sequitur landing page: "If A, then B. Trade what follows." with a live round card counting down and its prices in both worlds](docs/images/landing.png)
+
 ---
 
 ## Contents
@@ -146,6 +148,8 @@ sequenceDiagram
 
 ### Trading
 
+![Pair #6 on devnet: P(A) 36%, B if A 93.2%, B if not A 23.3%, a lift of +69.9 points, the outcome matrix, the lift over time and the trade ticket filled in for $5 on B YES if A happens](docs/images/market.png)
+
 - **Two worlds, one ticket.** Pick a world (A happens, or A doesn't) and a side of B. One transaction does `split(N)` and a PREDICT swap (`buildTrade` in `app/src/lib/flows.ts`). The ticket shows average price, shares, payout if right, the refund if the condition fails, the fee and the price impact.
 - **Slippage tolerance.** 0.5%, 1% or 2%, default 1% (`SLIPPAGE = [50, 100, 200]` in `app/src/components/TradeTicket.tsx`). Every swap carries a minimum output that PREDICT enforces.
 - **Price-impact guard on buying.** Slippage only covers the price moving between quote and execution; the guard covers an order that moves the price itself (`impactLevel` in `app/src/lib/flows.ts`):
@@ -263,6 +267,8 @@ sequenceDiagram
 - Charts (lift over time with keeper fixes as markers, and portfolio P&L) use TradingView Lightweight Charts 5.3, themed to the app (`app/src/components/charts/TimeChart.tsx`, `app/src/components/PnlChart.tsx`).
 
 ### AI agents (MCP)
+
+![The landing page's AI agents section: Claude, Codex, Cursor, Grok and Antigravity logos, copyable MCP setup for each client, and the three steps (agent reads, agent prepares, you sign)](docs/images/agents.png)
 
 - **An MCP server at `/api/mcp`** (`app/src/lib/agent-tools.ts`, `app/src/app/api/mcp/route.ts`). Streamable HTTP, stateless, no key. Claude Code: `claude mcp add --transport http sequitur https://onsequitur.vercel.app/api/mcp`. Codex: `codex mcp add sequitur --url https://onsequitur.vercel.app/api/mcp`. Antigravity: `{ "mcpServers": { "sequitur": { "serverUrl": "https://onsequitur.vercel.app/api/mcp" } } }` in its MCP config. Cursor: the same URL under `mcpServers` in `~/.cursor/mcp.json`. Grok: `{ "type": "mcp", "server_label": "sequitur", "server_url": "…/api/mcp" }` in the xAI API request's `tools`. The Claude apps and other clients take the same URL as a custom connector.
 - **Six read-only tools.** `list_markets`, `get_market`, `get_live_round`, `quote_trade`, `prepare_trade`, `get_positions`. They reuse the ticket's own quote, price-impact and trade-building code, so an agent sees the numbers a person would see, including the impact level and the largest stake that needs no warning.
