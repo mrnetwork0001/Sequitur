@@ -1,0 +1,23 @@
+{
+  "note": "Every wallet the Sequitur team controls on devnet. Swaps signed by these are never counted as outside activity.",
+  "bots": {
+    "EaVMsvjjKQs7qT1uqv4K2vimnpA625XGRxtZg33BgNXd": "deployer / program upgrade authority",
+    "DJmKTVYBdgN2QXCnopfHR7YNRTBMHLdNj2q87PchHNXQ": "keeper bot",
+    "CMPaoH34F3m3o3wECPrU7NaGGnK7qB3FZd7xBwTcDfbz": "resolver bot (creates pairs, launches live rounds)",
+    "FDMrRo7wzefbWL9mTW8aB37HR7kUttMUF5ynerf4kHP6": "faucet (test SOL and the test-USDC reserve)",
+    "DTZF7WEKUw1oCrgbYvL5KGnPKfzeS6U8aE3fvSUDrtHD": "developer CLI wallet"
+  },
+  "test": {
+    "727YVikXFpPRwAXEtztApDEmptiDVrnQitQCa26M2Pfc": "local testing, 2026-12-05 (before the site was public)",
+    "3EnndvycPp1ybciVemdyfQoHdDzwGJrQ6uqvdNj9kiiB": "local testing, 2026-12-05/06 (before the site was public)",
+    "EFA7KAMWkkYPMSYWtUuaHnCxqDHMnvscggswAq1mvH7y": "local testing, 2026-12-06 (before the site was public)",
+    "4LZ8LsDREQYwWErDFNb4pV2LmXNwemnEpmFZMdeLxhLu": "local testing, 2026-12-06 (before the site was public)",
+    "Aar4Z5vxNTPUsDUyYXbnXXxxusHJc6B5LXJFvtsQasxz": "local testing, 2026-12-06 (before the site was public)",
+    "HohxS59q7fbX71eFResf81ARUZVPncUCPS8qL51YQcK": "local testing, 2026-12-06 (before the site was public)",
+    "4AqYsBw8XevSCWdzFFZQwrJBB5fSnSPjftHowF6AGyF2": "local testing, 2026-12-06 (before the site was public)",
+    "73kH2DvEneVJkaGpT9RkcBJhvxmP6wx61GLFb9YPQ7BQ": "team check of the live site after the Vercel fix, 2026-12-06",
+    "FvYXhxYcsLPniYFwBGyhUgUYHWSSN5Cw1vy9eiYjqHHv": "team check of the faucet reserve on the live site, 2026-12-07",
+    "HEjbKbNUFHfY1Wexcis56BqAfg3hphCjU5NsuRsuTSC3": "end-to-end test of the Telegram Mini App and Solflare relay, 2026-12-07 (two $2 trades on round #66)"
+  },
+  "publicSince": "2026-12-06T20:26:46Z"
+}

@@ -1,46 +1,40 @@
 {
- "readAt": "2026-12-06T22:17:17.181Z",
+ "readAt": "2026-12-07T07:39:54.552Z",
  "cluster": "devnet",
  "note": "Devnet, test USDC. Volume is the USDC leg of each swap (collateral, incl. cA world tokens, which are 1:1 USDC). Fees are the pm-AMM's 2% on that leg.",
- "pairs": 29,
- "markets": 93,
- "marketsCreatedSeen": 93,
- "liquidityDeposits": 93,
- "liquidityUsdc": 20070,
+ "pairs": 48,
+ "markets": 150,
+ "marketsCreatedSeen": 150,
+ "liquidityDeposits": 150,
+ "liquidityUsdc": 35270,
  "window": {
   "first": "2026-12-05T23:37:26.000Z",
-  "last": "2026-12-06T20:33:54.000Z"
+  "last": "2026-12-07T07:28:31.000Z"
  },
  "total": {
-  "swaps": 25,
-  "buys": 19,
+  "swaps": 26,
+  "buys": 20,
   "sells": 6,
-  "txs": 25,
-  "wallets": 9,
-  "volumeUsdc": 1585.36,
-  "feesUsdc": 31.71
+  "txs": 26,
+  "wallets": 10,
+  "volumeUsdc": 1595.36,
+  "feesUsdc": 31.91
  },
+ "rules": "A swap is a PREDICT swap instruction on a market linked by a Sequitur pair. It is team activity if the signer is in data/team-wallets.json or the transaction carries a sequitur: memo; every other signer is an outside wallet.",
+ "memoTaggedSwaps": 12,
  "bots": {
-  "swaps": 12,
-  "buys": 7,
-  "sells": 5,
-  "txs": 12,
-  "wallets": 1,
-  "volumeUsdc": 149.07,
-  "feesUsdc": 2.98,
+  "swaps": 26,
+  "buys": 20,
+  "sells": 6,
+  "txs": 26,
+  "wallets": 10,
+  "volumeUsdc": 1595.36,
+  "feesUsdc": 31.91,
   "byBot": {
    "keeper": 12
-  }
- },
- "people": {
-  "swaps": 13,
-  "buys": 12,
-  "sells": 1,
-  "txs": 13,
-  "wallets": 8,
-  "volumeUsdc": 1436.29,
-  "feesUsdc": 28.73,
-  "perWallet": {
+  },
+  "teamTestSwaps": {
+   "FvYXhxYcsLPniYFwBGyhUgUYHWSSN5Cw1vy9eiYjqHHv": 1,
    "73kH2DvEneVJkaGpT9RkcBJhvxmP6wx61GLFb9YPQ7BQ": 1,
    "HohxS59q7fbX71eFResf81ARUZVPncUCPS8qL51YQcK": 1,
    "3EnndvycPp1ybciVemdyfQoHdDzwGJrQ6uqvdNj9kiiB": 3,
@@ -50,5 +44,15 @@
    "4AqYsBw8XevSCWdzFFZQwrJBB5fSnSPjftHowF6AGyF2": 3,
    "Aar4Z5vxNTPUsDUyYXbnXXxxusHJc6B5LXJFvtsQasxz": 1
   }
+ },
+ "people": {
+  "swaps": 0,
+  "buys": 0,
+  "sells": 0,
+  "txs": 0,
+  "wallets": 0,
+  "volumeUsdc": 0,
+  "feesUsdc": 0,
+  "perWallet": {}
  }
 }

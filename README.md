@@ -936,6 +936,8 @@ Be clear about what this is: a hackathon build on devnet with test tokens. Sequi
 | Portfolio P&L and share cards, rebuilt from real transactions | **Landing explainers:** the sliders and payoff tree are illustrations; the hero shows "Illustrative pair" until it can read a live one |
 | | **Localnet:** a stand-in USDC mint at the mainnet USDC address, and Pyth prices read from mainnet |
 
+**Activity figures** (markets opened, liquidity, swaps, fees) are counted by public rules that separate the team and its bots from outside wallets, with a script anyone can rerun: see [docs/metrics.md](docs/metrics.md).
+
 ## Roadmap
 
 Planned, not built:

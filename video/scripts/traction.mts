@@ -25,6 +25,12 @@ const BOTS = new Map([
   ["DTZF7WEKUw1oCrgbYvL5KGnPKfzeS6U8aE3fvSUDrtHD", "cli"],
 ]);
 
+// Test wallets the team itself traded from (browser test wallets made while recording the demo
+// or testing the live site). Listed so they are not counted as outside traders.
+const TEAM_TEST = new Map<string, string>(Object.entries(JSON.parse(process.env.TEAM_TEST_JSON || "{}")));
+for (const [k, v] of Object.entries((await import("../data/team-wallets.json", { with: { type: "json" } })).default.test as Record<string, string>)) TEAM_TEST.set(k, v);
+const isTeam = (w: string) => BOTS.has(w) || TEAM_TEST.has(w);
+
 const pairs = await fetchAllPairs(connection);
 const markets = new Set<string>();
 for (const p of pairs) for (const m of [p.marketA, p.marketBGivenA, p.marketBGivenNotA, p.marketB]) if (m) markets.add(m.toBase58());
@@ -63,7 +69,9 @@ interface Agg { swaps: number; buys: number; sells: number; volume: number; fees
 const agg = (): Agg => ({ swaps: 0, buys: 0, sells: 0, volume: 0, fees: 0, wallets: new Set(), txs: 0 });
 const bots = agg(), people = agg();
 const perBot: Record<string, number> = {};
-const personSwaps: Record<string, number> = {};
+const personSwaps: Record<string, { swaps: number; first: number; last: number }> = {};
+const teamTestSwaps: Record<string, number> = {};
+let memoTagged = 0;
 let marketsCreated = 0, first = Infinity, last = 0, liquidity = 0, deposits = 0;
 
 function collateralDelta(tx: VersionedTransactionResponse, owner: string, mint: string) {
@@ -94,7 +102,9 @@ for (const tx of txs) {
     const args = (d.data as { args?: unknown }).args ?? d.data;
     const dir = Object.keys((args as { direction: object }).direction)[0];
     const amountIn = Number((args as { amountIn: { toString(): string } }).amountIn.toString()) / 1e6;
-    const a = BOTS.has(signer) ? bots : people;
+    const memo = (tx.meta.logMessages ?? []).some((l) => l.includes("sequitur:"));
+    if (memo) memoTagged++;
+    const a = isTeam(signer) || memo ? bots : people;
     a.swaps++;
     touched = true;
     if (dir === "usdcToYes" || dir === "usdcToNo") { a.buys++; a.volume += amountIn; a.fees += amountIn * FEE; }
@@ -107,10 +117,17 @@ for (const tx of txs) {
       a.sells++; a.volume += gross; a.fees += gross * FEE;
     }
     if (BOTS.has(signer)) perBot[BOTS.get(signer)!] = (perBot[BOTS.get(signer)!] ?? 0) + 1;
-    else personSwaps[signer] = (personSwaps[signer] ?? 0) + 1;
+    else if (TEAM_TEST.has(signer)) teamTestSwaps[signer] = (teamTestSwaps[signer] ?? 0) + 1;
+    else if (memo) perBot["memo-tagged"] = (perBot["memo-tagged"] ?? 0) + 1;
+    else {
+      const t = tx.blockTime ?? 0;
+      const e = (personSwaps[signer] ??= { swaps: 0, first: t, last: t });
+      e.swaps++; e.first = Math.min(e.first, t); e.last = Math.max(e.last, t);
+    }
   }
   if (touched) {
-    const a = BOTS.has(signer) ? bots : people;
+    const memo = (tx.meta.logMessages ?? []).some((l) => l.includes("sequitur:"));
+    const a = isTeam(signer) || memo ? bots : people;
     a.txs++;
     a.wallets.add(signer);
     if (tx.blockTime) { first = Math.min(first, tx.blockTime); last = Math.max(last, tx.blockTime); }
@@ -129,8 +146,10 @@ const out = {
   liquidityUsdc: +liquidity.toFixed(2),
   window: { first: new Date(first * 1000).toISOString(), last: new Date(last * 1000).toISOString() },
   total: show({ ...agg(), swaps: bots.swaps + people.swaps, buys: bots.buys + people.buys, sells: bots.sells + people.sells, txs: bots.txs + people.txs, volume: bots.volume + people.volume, fees: bots.fees + people.fees, wallets: new Set([...bots.wallets, ...people.wallets]) }),
-  bots: { ...show(bots), byBot: perBot },
-  people: { ...show(people), perWallet: personSwaps },
+  rules: "A swap is a PREDICT swap instruction on a market linked by a Sequitur pair. It is team activity if the signer is in data/team-wallets.json or the transaction carries a sequitur: memo; every other signer is an outside wallet.",
+  memoTaggedSwaps: memoTagged,
+  bots: { ...show(bots), byBot: perBot, teamTestSwaps },
+  people: { ...show(people), perWallet: Object.fromEntries(Object.entries(personSwaps).map(([k, v]) => [k, { swaps: v.swaps, first: new Date(v.first * 1000).toISOString(), last: new Date(v.last * 1000).toISOString() }])) },
 };
 writeFileSync(join(import.meta.dirname, "../data/traction.json"), JSON.stringify(out, null, 1));
 console.log(JSON.stringify(out, null, 1));
