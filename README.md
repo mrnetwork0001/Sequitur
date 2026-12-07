@@ -266,6 +266,13 @@ sequenceDiagram
 - **A person signs every trade.** `prepare_trade` returns `approve_url`, a link that opens the trade ticket filled in (`/markets/<id>?world=yes&side=no&amount=5`). Nothing executes until that person reviews it and signs with their own wallet; the impact guard applies as usual and `blocked` orders are refused. Given a wallet address, it also simulates the trade for that wallet and returns the unsigned transaction.
 - Docs: `/docs/agents`.
 
+### Telegram bot and Mini App
+
+- **Bot** (`app/scripts/tg-bot.mts`, pm2 `sequitur-tg` on the VPS): `/round` with one-tap $5 trades, `/markets`, `/alerts` (new live rounds and their results), `/watch <address>` (a position resolves or has something to collect), `/positions`. It holds no key and reads no RPC: data comes from `/api/rounds` and the MCP server. `--preview` prints its messages without Telegram.
+- **Mini App** at `/tg`: the full app inside Telegram. The entry reads Telegram's start parameter (bot deep links such as `m66-y-y-500` open the ticket filled in) and hands over to the normal pages.
+- **Signing through the Solflare mobile app.** No wallet extension exists inside Telegram, so a wallet adapter (`app/src/lib/tg/solflare-adapter.ts`) uses Solflare's deeplinks: `/api/tg/solflare` builds the connect and `signAndSendTransaction` links, Solflare answers at `/tg/return`, which decrypts it and reopens the Mini App with `t.me/<bot>?startapp=<token>`. The server derives the per-request encryption key from a secret and the request id, so it stores nothing (`app/src/lib/tg/relay.ts`). A sent trade is also picked up from the chain by its blockhash, so the app confirms it even when Telegram does not reopen the page. Also offered: Solflare's browse link (the app inside Solflare's own browser) and the test wallet.
+- Docs: `/docs/telegram`.
+
 ### Mobile
 
 - Under 900 px wide (`PHONE_QUERY` in `app/src/components/mobile/MobileKit.tsx`) the app shows a bottom nav: Today, Markets, Portfolio, Launch, More.
@@ -275,7 +282,7 @@ sequenceDiagram
 
 ### Docs, landing page and backdrop
 
-- **Docs** at `/docs`: 12 pages in four groups (Getting started, The product, Build, Trust), defined in `app/src/components/docs/nav.ts`: welcome, how it works, trading and the refund, price-impact guard, portfolio and P&L, share cards, launching a pair, autopilot, HTTP API, AI agents (MCP), self-hosting and deployment, limits and FAQ. Numbers the docs quote are imported from the code where the code exports them (`app/src/components/docs/facts.ts`).
+- **Docs** at `/docs`: 13 pages in four groups (Getting started, The product, Build, Trust), defined in `app/src/components/docs/nav.ts`: welcome, how it works, trading and the refund, price-impact guard, portfolio and P&L, share cards, launching a pair, autopilot, HTTP API, AI agents (MCP), Telegram bot and Mini App, self-hosting and deployment, limits and FAQ. Numbers the docs quote are imported from the code where the code exports them (`app/src/components/docs/facts.ts`).
 - **Landing page** (`/`): header links Mechanism, Live pairs, Autopilot, Docs, Markets. Sections include the mechanism (`#mechanism`), interactive two-worlds sliders (`#worlds`), a payoff tree (`#payoffs`), live pairs read from the chain (`#markets`), the escrow invariant (`#escrow`), the autopilot (`#autopilot`), risks and trust (`#honest`) and a FAQ (`#faq`).
 - **Backdrop.** `SiteBackdrop` (`app/src/components/SiteBackdrop.tsx`) draws `ForkField` (`app/src/components/ForkField.tsx`) behind every page: a grid that warms under the pointer and stakes that fork into two worlds and resolve. Quieter in the app and docs.
 - **Theme.** Light and dark, toggled in the header; the theme is set before first paint (`app/src/lib/theme.ts`).
@@ -488,6 +495,7 @@ All routes live in `app/src/app/api/`, are `force-dynamic`, and have no authenti
 | `/api/oracle/condition` | POST `{ feed, op, strike, endTs, priceBps }` | Resolver creates and seeds a Pyth Market A | none | 404 on mainnet; 503 without a resolver key or when the resolver holds less than the seed; expiry 5 minutes to 90 days out in the route (PREDICT's own limit is 30 days); `priceBps` 100 to 9900 |
 | `/api/card/[wallet]/[pair]` | GET `?theme=light&format=json&v=` | Share-card PNG (1200×630) or its JSON | in memory 30 s per wallet, pair and `v`; PNG `public, max-age=30, s-maxage=60, stale-while-revalidate=300`; JSON `public, max-age=15, s-maxage=30` | 400 bad address, 404 no trades, 502 build failure |
 | `/api/mcp` | POST (MCP JSON-RPC), GET, DELETE | MCP server for AI agents: six read-only tools over chain state, see `/docs/agents` | pair list in memory 5 s; live rounds 4 s | Stateless Streamable HTTP, JSON responses, CORS open. Tool errors come back as MCP tool errors |
+| `/api/tg/solflare` | POST `{ op: "connect" \| "sign", bot, rid?, spk?, session?, tx? }` | Solflare deeplink for the Telegram Mini App | none | 503 when the server has no relay secret or key; 400 on a bad bot name, request id or transaction |
 
 The full request and response contracts, with example responses, are on the docs page `/docs/api` (`app/src/app/docs/api/page.tsx`).
 

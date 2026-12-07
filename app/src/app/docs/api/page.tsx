@@ -24,7 +24,7 @@ export default function Api() {
       accent="API."
       lead={
         <>
-          <strong>The app has seven server routes, all under <C>/api</C>, and none of them needs authentication or touches user funds.</strong>{" "}
+          <strong>The app has eight server routes, all under <C>/api</C>, and none of them needs authentication or touches user funds.</strong>{" "}
           Everything else the browser shows comes straight from the Solana RPC. Responses are JSON unless noted; the examples below are real responses from the devnet deployment.
         </>
       }
@@ -40,6 +40,7 @@ export default function Api() {
           [<C key="4">/api/oracle/condition</C>, "GET, POST", "Status of, and creation of, Pyth-resolved Market A"],
           [<C key="5">/api/card/&lt;wallet&gt;/&lt;pair&gt;</C>, "GET", "Share card PNG, or its data as JSON"],
           [<C key="7">/api/mcp</C>, "POST", <>MCP server for AI agents (see <A href="/docs/agents">AI agents</A>)</>],
+          [<C key="8">/api/tg/solflare</C>, "POST", <>Solflare deeplinks for the Telegram Mini App (see <A href="/docs/telegram">Telegram</A>)</>],
         ]}
       />
 
