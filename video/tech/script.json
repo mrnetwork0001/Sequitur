@@ -1,0 +1,230 @@
+{
+ "title": "Sequitur: the whiteboard",
+ "model": "eleven_multilingual_v2",
+ "voices": {
+  "narrator": {
+   "name": "Michael Onoja",
+   "id": "lessJP1z7bvQVbfEDaZ9",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.22,
+    "use_speaker_boost": true,
+    "speed": 1.15
+   }
+  }
+ },
+ "timing": {
+  "max": 8970,
+  "tail": 18,
+  "endHold": {
+   "recap": 90,
+   "hello": 20
+  },
+  "trimOrder": []
+ },
+ "overrides": {
+  "recap_0": {
+   "stability": 0.6,
+   "style": 0.25,
+   "speed": 1.08
+  }
+ },
+ "music": "Light playful lo-fi instrumental for a whiteboard explainer video about how a piece of software works, about 92 BPM, warm and curious, soft brushed drums, mellow electric piano chords, a gentle plucked bass, a few soft marimba and glockenspiel accents, friendly and clever like a good teacher, steady and unobtrusive under a voice, no big drops, no vocals. Ends on a warm resolved chord with a short tail. No vocals, no lyrics.",
+ "sfx": {
+  "marker": [
+   "Felt tip marker writing quickly on a whiteboard, continuous squeaky strokes, close, dry, no music",
+   4
+  ],
+  "marker2": [
+   "Dry erase marker drawing long lines on a whiteboard, squeak and scratch, close, no music",
+   4
+  ],
+  "cap": [
+   "Marker pen cap pulled off with a soft pop, close, dry, single",
+   0.6
+  ],
+  "erase": [
+   "Whiteboard eraser rubbing fast across a board, felt brushing sound, close, dry",
+   1.0
+  ],
+  "sticky": [
+   "Sticky note slapped onto a whiteboard, paper tap, single, close, dry",
+   0.5
+  ],
+  "tap": [
+   "Marker tip tapping twice on a whiteboard, close, dry",
+   0.6
+  ],
+  "ding": [
+   "Soft friendly correct answer ding, single bright bell, short",
+   1.0
+  ],
+  "pop": [
+   "Soft UI pop, single, clean, short",
+   0.5
+  ]
+ },
+ "scenes": [
+  {
+   "id": "hello",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Grab a marker. Let's draw how Sequitur works: the accounts, the maths and the bots, all straight from the code."
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Here's the question. If A happens, does B happen? A normal market on B gives one number, a blend of two worlds: P of A times P of B given A, plus one minus P of A, times P of B given not A. Sequitur trades each world on its own."
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Here's the system. On Solana, the PREDICT pm-AMM runs every market, and our Sequitur program sits on top as an escrow. Pyth supplies prices, and memos keep a public log. Off chain, a Next.js app reads it all from the chain, and three bots run on a server: a keeper, a resolver and a round maker.",
+     "say": "Here's the system. On Solana, the PREDICT P.M.A.M.M. runs every market, and our Sequitur program sits on top as an escrow. Pith supplies prices, and memos keep a public log. Off chain, a Next J S app reads it all from the chain, and three bots run on a server: a keeper, a resolver and a round maker."
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "The core idea is one instruction: split. Deposit one USDC into a vault owned by the program, and it mints one cA_YES and one cA_NO. When A resolves, one is worth a dollar, the other nothing. Merge goes back at any time: burn one of each, get your dollar back.",
+     "say": "The core idea is one instruction: split. Deposit one USDC into a vault owned by the program, and it mints one C.A. yes and one C.A. no. When A resolves, one is worth a dollar, the other nothing. Merge goes back at any time: burn one of each, get your dollar back."
+    }
+   ]
+  },
+  {
+   "id": "worlds",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Now the clever part. One pm-AMM market for B uses cA_YES as its money, another uses cA_NO. Link markets checks both mints on chain, and that one authority resolves both. So one market lives only in the world where A happens, the other only where it doesn't.",
+     "say": "Now the clever part. One P.M.A.M.M. market for B uses C.A. yes as its money, another uses C.A. no. Link markets checks both mints on chain, and that one authority resolves both. So one market lives only in the world where A happens, the other only where it doesn't."
+    }
+   ]
+  },
+  {
+   "id": "trade",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Let's trade: B yes, if A. One transaction, two instructions. Split ten USDC into ten cA_YES and ten cA_NO. Swap the cA_YES for B yes shares in the B given A pool, with a minimum output, so if the price runs away, it all reverts. The ten cA_NO stay in your wallet: your refund ticket.",
+     "say": "Let's trade: B yes, if A. One transaction, two instructions. Split ten USDC into ten C.A. yes and ten C.A. no. Swap the C.A. yes for B yes shares in the B given A pool, with a minimum output, so if the price runs away, it all reverts. The ten C.A. no stay in your wallet: your refund ticket."
+    }
+   ]
+  },
+  {
+   "id": "settle",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Pop quiz. A resolves no. What do you get back? All ten dollars. cA_NO is the winning token, and redeem burns it for one USDC each. If A and B both happen, PREDICT pays you in cA_YES, and redeem turns that into USDC. Every payout is matched by a burn.",
+     "say": "Pop quiz. A resolves no. What do you get back? All ten dollars. C.A. no is the winning token, and redeem burns it for one USDC each. If A and B both happen, PREDICT pays you in C.A. yes, and redeem turns that into USDC. Every payout is matched by a burn."
+    }
+   ]
+  },
+  {
+   "id": "invariant",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "So the escrow keeps one rule. Before A resolves, the vault equals the supply of cA_YES, and of cA_NO. After, it equals the supply of the winner. Every account is pinned by address, so no fake mint or vault gets in, and there's no admin withdraw.",
+     "say": "So the escrow keeps one rule. Before A resolves, the vault equals the supply of C.A. yes, and of C.A. no. After, it equals the supply of the winner. Every account is pinned by address, so no fake mint or vault gets in, and there's no admin withdraw."
+    }
+   ]
+  },
+  {
+   "id": "pmamm",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Now the pricing. Why the pm-AMM? It's a curve built for prediction markets. The yes price is Phi of y minus x, over L: Phi is the normal curve, x and y the reserves. L shrinks with the square root of time left, so liquidity providers lose at a steady rate instead of bleeding out at expiry. The app runs the same maths to quote every trade before you sign.",
+     "say": "Now the pricing. Why the P.M.A.M.M.? It's a curve built for prediction markets. The yes price is Phi of y minus x, over L: Phi is the normal curve, x and y the reserves. L shrinks with the square root of time left, so liquidity providers lose at a steady rate instead of bleeding out at expiry. The app runs the same maths to quote every trade before you sign."
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Thin pools move, so the app grades your price impact first. Under five points, fine. Five points, or a fifth of the room to a hundred percent: a warning, and the largest calm stake. Fifteen points, or half the room: you must confirm. If your shares can't even cover your stake, it's blocked."
+    }
+   ]
+  },
+  {
+   "id": "keeper",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Three markets price one event, so they should agree. Every twenty seconds, the keeper computes P of B from the two worlds and compares it with the direct market. If they're over one and a half points apart, it bisects the quote for the trade that closes the gap, and writes a fix memo. The app's charts come from those memos."
+    }
+   ]
+  },
+  {
+   "id": "resolver",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Who decides the outcome? The resolver reads the Pyth price account on chain. It only accepts a price published at or after the deadline, waits up to twenty minutes for one, then writes the price and its timestamp in a memo, so anyone can check the call.",
+     "say": "Who decides the outcome? The resolver reads the Pith price account on chain. It only accepts a price published at or after the deadline, waits up to twenty minutes for one, then writes the price and its timestamp in a memo, so anyone can check the call."
+    }
+   ]
+  },
+  {
+   "id": "rounds",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "The round maker keeps the board alive. About every thirty minutes it opens a pair from live Pyth prices: A seeded with three hundred USDC, each world for B with two fifty, starting at fifty, sixty and forty percent. B closes a minute after A. Settled money is recycled into the next round.",
+     "say": "The round maker keeps the board alive. About every thirty minutes it opens a pair from live Pith prices: A seeded with three hundred USDC, each world for B with two fifty, starting at fifty, sixty and forty percent. B closes a minute after A. Settled money is recycled into the next round."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "What do you trust? PREDICT markets are settled by their authority, so you trust the resolver, and the program isn't audited yet. What you don't trust is the escrow: only a burn moves money out of the vault."
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "seconds": 3,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "So: one split, two worlds, one transaction, and a refund the code enforces. That's Sequitur. Try it at onsequitur.vercel.app.",
+     "say": "So: one split, two worlds, one transaction, and a refund the code enforces. That's Sequitur. Try it at on sequitur dot vercel dot app."
+    }
+   ]
+  }
+ ]
+}

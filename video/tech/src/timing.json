@@ -1,0 +1,4380 @@
+{
+ "fps": 30,
+ "totalFrames": 8902,
+ "bpm": 91.5,
+ "beats": [
+  10,
+  30,
+  50,
+  69,
+  89,
+  109,
+  128,
+  148,
+  168,
+  187,
+  207,
+  227,
+  246,
+  266,
+  286,
+  305,
+  325,
+  345,
+  364,
+  384,
+  404,
+  423,
+  443,
+  463,
+  482,
+  502,
+  522,
+  541,
+  561,
+  581,
+  600,
+  620,
+  640,
+  659,
+  679,
+  699,
+  718,
+  738,
+  758,
+  777,
+  797,
+  817,
+  836,
+  856,
+  876,
+  895,
+  915,
+  935,
+  954,
+  974,
+  994,
+  1013,
+  1033,
+  1053,
+  1072,
+  1092,
+  1112,
+  1132,
+  1151,
+  1171,
+  1191,
+  1210,
+  1230,
+  1250,
+  1269,
+  1289,
+  1309,
+  1328,
+  1348,
+  1368,
+  1387,
+  1407,
+  1427,
+  1446,
+  1466,
+  1486,
+  1505,
+  1525,
+  1545,
+  1564,
+  1584,
+  1604,
+  1623,
+  1643,
+  1663,
+  1682,
+  1702,
+  1722,
+  1741,
+  1761,
+  1781,
+  1800,
+  1820,
+  1840,
+  1859,
+  1879,
+  1899,
+  1918,
+  1938,
+  1958,
+  1977,
+  1997,
+  2017,
+  2036,
+  2056,
+  2076,
+  2095,
+  2115,
+  2135,
+  2154,
+  2174,
+  2194,
+  2213,
+  2233,
+  2253,
+  2272,
+  2292,
+  2312,
+  2332,
+  2351,
+  2371,
+  2391,
+  2410,
+  2430,
+  2450,
+  2469,
+  2489,
+  2509,
+  2528,
+  2548,
+  2568,
+  2587,
+  2607,
+  2627,
+  2646,
+  2666,
+  2686,
+  2705,
+  2725,
+  2745,
+  2764,
+  2784,
+  2804,
+  2823,
+  2843,
+  2863,
+  2882,
+  2902,
+  2922,
+  2941,
+  2961,
+  2981,
+  3000,
+  3020,
+  3040,
+  3059,
+  3079,
+  3099,
+  3118,
+  3138,
+  3158,
+  3177,
+  3197,
+  3217,
+  3236,
+  3256,
+  3276,
+  3295,
+  3315,
+  3335,
+  3354,
+  3374,
+  3394,
+  3413,
+  3433,
+  3453,
+  3472,
+  3492,
+  3512,
+  3532,
+  3551,
+  3571,
+  3591,
+  3610,
+  3630,
+  3650,
+  3669,
+  3689,
+  3709,
+  3728,
+  3748,
+  3768,
+  3787,
+  3807,
+  3827,
+  3846,
+  3866,
+  3886,
+  3905,
+  3925,
+  3945,
+  3964,
+  3984,
+  4004,
+  4023,
+  4043,
+  4063,
+  4082,
+  4102,
+  4122,
+  4141,
+  4161,
+  4181,
+  4200,
+  4220,
+  4240,
+  4259,
+  4279,
+  4299,
+  4318,
+  4338,
+  4358,
+  4377,
+  4397,
+  4417,
+  4436,
+  4456,
+  4476,
+  4495,
+  4515,
+  4535,
+  4554,
+  4574,
+  4594,
+  4613,
+  4633,
+  4653,
+  4672,
+  4692,
+  4712,
+  4732,
+  4751,
+  4771,
+  4791,
+  4810,
+  4830,
+  4850,
+  4869,
+  4889,
+  4909,
+  4928,
+  4948,
+  4968,
+  4987,
+  5007,
+  5027,
+  5046,
+  5066,
+  5086,
+  5105,
+  5125,
+  5145,
+  5164,
+  5184,
+  5204,
+  5223,
+  5243,
+  5263,
+  5282,
+  5302,
+  5322,
+  5341,
+  5361,
+  5381,
+  5400,
+  5420,
+  5440,
+  5459,
+  5479,
+  5499,
+  5518,
+  5538,
+  5558,
+  5577,
+  5597,
+  5617,
+  5636,
+  5656,
+  5676,
+  5695,
+  5715,
+  5735,
+  5754,
+  5774,
+  5794,
+  5813,
+  5833,
+  5853,
+  5872,
+  5892,
+  5912,
+  5932,
+  5951,
+  5971,
+  5991,
+  6010,
+  6030,
+  6050,
+  6069,
+  6089,
+  6109,
+  6128,
+  6148,
+  6168,
+  6187,
+  6207,
+  6227,
+  6246,
+  6266,
+  6286,
+  6305,
+  6325,
+  6345,
+  6364,
+  6384,
+  6404,
+  6423,
+  6443,
+  6463,
+  6482,
+  6502,
+  6522,
+  6541,
+  6561,
+  6581,
+  6600,
+  6620,
+  6640,
+  6659,
+  6679,
+  6699,
+  6718,
+  6738,
+  6758,
+  6777,
+  6797,
+  6817,
+  6836,
+  6856,
+  6876,
+  6895,
+  6915,
+  6935,
+  6954,
+  6974,
+  6994,
+  7013,
+  7033,
+  7053,
+  7072,
+  7092,
+  7112,
+  7132,
+  7151,
+  7171,
+  7191,
+  7210,
+  7230,
+  7250,
+  7269,
+  7289,
+  7309,
+  7328,
+  7348,
+  7368,
+  7387,
+  7407,
+  7427,
+  7446,
+  7466,
+  7486,
+  7505,
+  7525,
+  7545,
+  7564,
+  7584,
+  7604,
+  7623,
+  7643,
+  7663,
+  7682,
+  7702,
+  7722,
+  7741,
+  7761,
+  7781,
+  7800,
+  7820,
+  7840,
+  7859,
+  7879,
+  7899,
+  7918,
+  7938,
+  7958,
+  7977,
+  7997,
+  8017,
+  8036,
+  8056,
+  8076,
+  8095,
+  8115,
+  8135,
+  8154,
+  8174,
+  8194,
+  8213,
+  8233,
+  8253,
+  8272,
+  8292,
+  8312,
+  8332,
+  8351,
+  8371,
+  8391,
+  8410,
+  8430,
+  8450,
+  8469,
+  8489,
+  8509,
+  8528,
+  8548,
+  8568,
+  8587,
+  8607,
+  8627,
+  8646,
+  8666,
+  8686,
+  8705,
+  8725,
+  8745,
+  8764,
+  8784,
+  8804,
+  8823,
+  8843,
+  8863,
+  8882
+ ],
+ "music": {
+  "file": "audio/music.mp3",
+  "source": "elevenlabs-music"
+ },
+ "scenes": [
+  {
+   "id": "hello",
+   "from": 0,
+   "durationInFrames": 245,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Grab a marker. Let's draw how Sequitur works: the accounts, the maths and the bots, all straight from the code.",
+     "file": "audio/vo/hello_0.mp3",
+     "startFrame": 8,
+     "durationFrames": 218,
+     "words": [
+      {
+       "word": "Grab",
+       "start": 8,
+       "end": 16
+      },
+      {
+       "word": "a",
+       "start": 17,
+       "end": 18
+      },
+      {
+       "word": "marker.",
+       "start": 19,
+       "end": 32
+      },
+      {
+       "word": "Let's",
+       "start": 40,
+       "end": 46
+      },
+      {
+       "word": "draw",
+       "start": 47,
+       "end": 54
+      },
+      {
+       "word": "how",
+       "start": 57,
+       "end": 64
+      },
+      {
+       "word": "Sequitur",
+       "start": 67,
+       "end": 81
+      },
+      {
+       "word": "works:",
+       "start": 84,
+       "end": 100
+      },
+      {
+       "word": "the",
+       "start": 107,
+       "end": 110
+      },
+      {
+       "word": "accounts,",
+       "start": 112,
+       "end": 130
+      },
+      {
+       "word": "the",
+       "start": 135,
+       "end": 138
+      },
+      {
+       "word": "maths",
+       "start": 140,
+       "end": 150
+      },
+      {
+       "word": "and",
+       "start": 154,
+       "end": 159
+      },
+      {
+       "word": "the",
+       "start": 160,
+       "end": 162
+      },
+      {
+       "word": "bots,",
+       "start": 163,
+       "end": 178
+      },
+      {
+       "word": "all",
+       "start": 185,
+       "end": 190
+      },
+      {
+       "word": "straight",
+       "start": 191,
+       "end": 199
+      },
+      {
+       "word": "from",
+       "start": 200,
+       "end": 204
+      },
+      {
+       "word": "the",
+       "start": 205,
+       "end": 207
+      },
+      {
+       "word": "code.",
+       "start": 209,
+       "end": 225
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "from": 245,
+   "durationInFrames": 639,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Here's the question. If A happens, does B happen? A normal market on B gives one number, a blend of two worlds: P of A times P of B given A, plus one minus P of A, times P of B given not A. Sequitur trades each world on its own.",
+     "file": "audio/vo/question_0.mp3",
+     "startFrame": 253,
+     "durationFrames": 614,
+     "words": [
+      {
+       "word": "Here's",
+       "start": 253,
+       "end": 260
+      },
+      {
+       "word": "the",
+       "start": 261,
+       "end": 263
+      },
+      {
+       "word": "question.",
+       "start": 265,
+       "end": 282
+      },
+      {
+       "word": "If",
+       "start": 290,
+       "end": 294
+      },
+      {
+       "word": "A",
+       "start": 297,
+       "end": 302
+      },
+      {
+       "word": "happens,",
+       "start": 305,
+       "end": 323
+      },
+      {
+       "word": "does",
+       "start": 327,
+       "end": 332
+      },
+      {
+       "word": "B",
+       "start": 335,
+       "end": 339
+      },
+      {
+       "word": "happen?",
+       "start": 345,
+       "end": 360
+      },
+      {
+       "word": "A",
+       "start": 377,
+       "end": 380
+      },
+      {
+       "word": "normal",
+       "start": 383,
+       "end": 391
+      },
+      {
+       "word": "market",
+       "start": 392,
+       "end": 403
+      },
+      {
+       "word": "on",
+       "start": 405,
+       "end": 409
+      },
+      {
+       "word": "B",
+       "start": 411,
+       "end": 414
+      },
+      {
+       "word": "gives",
+       "start": 423,
+       "end": 430
+      },
+      {
+       "word": "one",
+       "start": 432,
+       "end": 437
+      },
+      {
+       "word": "number,",
+       "start": 438,
+       "end": 449
+      },
+      {
+       "word": "a",
+       "start": 460,
+       "end": 462
+      },
+      {
+       "word": "blend",
+       "start": 464,
+       "end": 471
+      },
+      {
+       "word": "of",
+       "start": 472,
+       "end": 474
+      },
+      {
+       "word": "two",
+       "start": 477,
+       "end": 482
+      },
+      {
+       "word": "worlds:",
+       "start": 484,
+       "end": 501
+      },
+      {
+       "word": "P",
+       "start": 508,
+       "end": 513
+      },
+      {
+       "word": "of",
+       "start": 522,
+       "end": 527
+      },
+      {
+       "word": "A",
+       "start": 530,
+       "end": 536
+      },
+      {
+       "word": "times",
+       "start": 544,
+       "end": 557
+      },
+      {
+       "word": "P",
+       "start": 564,
+       "end": 568
+      },
+      {
+       "word": "of",
+       "start": 576,
+       "end": 581
+      },
+      {
+       "word": "B",
+       "start": 584,
+       "end": 588
+      },
+      {
+       "word": "given",
+       "start": 595,
+       "end": 603
+      },
+      {
+       "word": "A,",
+       "start": 606,
+       "end": 618
+      },
+      {
+       "word": "plus",
+       "start": 628,
+       "end": 639
+      },
+      {
+       "word": "one",
+       "start": 644,
+       "end": 651
+      },
+      {
+       "word": "minus",
+       "start": 652,
+       "end": 660
+      },
+      {
+       "word": "P",
+       "start": 662,
+       "end": 665
+      },
+      {
+       "word": "of",
+       "start": 672,
+       "end": 676
+      },
+      {
+       "word": "A,",
+       "start": 680,
+       "end": 690
+      },
+      {
+       "word": "times",
+       "start": 697,
+       "end": 709
+      },
+      {
+       "word": "P",
+       "start": 715,
+       "end": 719
+      },
+      {
+       "word": "of",
+       "start": 727,
+       "end": 731
+      },
+      {
+       "word": "B",
+       "start": 734,
+       "end": 737
+      },
+      {
+       "word": "given",
+       "start": 743,
+       "end": 752
+      },
+      {
+       "word": "not",
+       "start": 757,
+       "end": 764
+      },
+      {
+       "word": "A.",
+       "start": 768,
+       "end": 778
+      },
+      {
+       "word": "Sequitur",
+       "start": 786,
+       "end": 804
+      },
+      {
+       "word": "trades",
+       "start": 808,
+       "end": 819
+      },
+      {
+       "word": "each",
+       "start": 823,
+       "end": 828
+      },
+      {
+       "word": "world",
+       "start": 830,
+       "end": 838
+      },
+      {
+       "word": "on",
+       "start": 840,
+       "end": 844
+      },
+      {
+       "word": "its",
+       "start": 846,
+       "end": 849
+      },
+      {
+       "word": "own.",
+       "start": 851,
+       "end": 866
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "from": 884,
+   "durationInFrames": 666,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Here's the system. On Solana, the PREDICT pm-AMM runs every market, and our Sequitur program sits on top as an escrow. Pyth supplies prices, and memos keep a public log. Off chain, a Next.js app reads it all from the chain, and three bots run on a server: a keeper, a resolver and a round maker.",
+     "file": "audio/vo/map_0.mp3",
+     "startFrame": 892,
+     "durationFrames": 640,
+     "words": [
+      {
+       "word": "Here's",
+       "start": 892,
+       "end": 900
+      },
+      {
+       "word": "the",
+       "start": 900,
+       "end": 902
+      },
+      {
+       "word": "system.",
+       "start": 904,
+       "end": 918
+      },
+      {
+       "word": "On",
+       "start": 927,
+       "end": 931
+      },
+      {
+       "word": "Solana,",
+       "start": 933,
+       "end": 948
+      },
+      {
+       "word": "the",
+       "start": 950,
+       "end": 953
+      },
+      {
+       "word": "PREDICT",
+       "start": 955,
+       "end": 965
+      },
+      {
+       "word": "pm-AMM",
+       "start": 966,
+       "end": 996
+      },
+      {
+       "word": "runs",
+       "start": 1000,
+       "end": 1008
+      },
+      {
+       "word": "every",
+       "start": 1011,
+       "end": 1017
+      },
+      {
+       "word": "market,",
+       "start": 1019,
+       "end": 1036
+      },
+      {
+       "word": "and",
+       "start": 1041,
+       "end": 1045
+      },
+      {
+       "word": "our",
+       "start": 1046,
+       "end": 1050
+      },
+      {
+       "word": "Sequitur",
+       "start": 1052,
+       "end": 1067
+      },
+      {
+       "word": "program",
+       "start": 1069,
+       "end": 1082
+      },
+      {
+       "word": "sits",
+       "start": 1086,
+       "end": 1095
+      },
+      {
+       "word": "on",
+       "start": 1096,
+       "end": 1099
+      },
+      {
+       "word": "top",
+       "start": 1101,
+       "end": 1109
+      },
+      {
+       "word": "as",
+       "start": 1113,
+       "end": 1117
+      },
+      {
+       "word": "an",
+       "start": 1118,
+       "end": 1120
+      },
+      {
+       "word": "escrow.",
+       "start": 1123,
+       "end": 1142
+      },
+      {
+       "word": "Pyth",
+       "start": 1152,
+       "end": 1162
+      },
+      {
+       "word": "supplies",
+       "start": 1166,
+       "end": 1178
+      },
+      {
+       "word": "prices,",
+       "start": 1180,
+       "end": 1198
+      },
+      {
+       "word": "and",
+       "start": 1202,
+       "end": 1206
+      },
+      {
+       "word": "memos",
+       "start": 1208,
+       "end": 1217
+      },
+      {
+       "word": "keep",
+       "start": 1219,
+       "end": 1226
+      },
+      {
+       "word": "a",
+       "start": 1229,
+       "end": 1230
+      },
+      {
+       "word": "public",
+       "start": 1233,
+       "end": 1243
+      },
+      {
+       "word": "log.",
+       "start": 1245,
+       "end": 1256
+      },
+      {
+       "word": "Off",
+       "start": 1269,
+       "end": 1274
+      },
+      {
+       "word": "chain,",
+       "start": 1276,
+       "end": 1287
+      },
+      {
+       "word": "a",
+       "start": 1294,
+       "end": 1296
+      },
+      {
+       "word": "Next",
+       "start": 1299,
+       "end": 1305
+      },
+      {
+       "word": "J",
+       "start": 1306,
+       "end": 1310
+      },
+      {
+       "word": "S",
+       "start": 1313,
+       "end": 1317
+      },
+      {
+       "word": "app",
+       "start": 1321,
+       "end": 1327
+      },
+      {
+       "word": "reads",
+       "start": 1332,
+       "end": 1337
+      },
+      {
+       "word": "it",
+       "start": 1338,
+       "end": 1340
+      },
+      {
+       "word": "all",
+       "start": 1342,
+       "end": 1348
+      },
+      {
+       "word": "from",
+       "start": 1349,
+       "end": 1353
+      },
+      {
+       "word": "the",
+       "start": 1355,
+       "end": 1357
+      },
+      {
+       "word": "chain,",
+       "start": 1358,
+       "end": 1371
+      },
+      {
+       "word": "and",
+       "start": 1378,
+       "end": 1382
+      },
+      {
+       "word": "three",
+       "start": 1384,
+       "end": 1390
+      },
+      {
+       "word": "bots",
+       "start": 1391,
+       "end": 1398
+      },
+      {
+       "word": "run",
+       "start": 1400,
+       "end": 1405
+      },
+      {
+       "word": "on",
+       "start": 1407,
+       "end": 1410
+      },
+      {
+       "word": "a",
+       "start": 1411,
+       "end": 1412
+      },
+      {
+       "word": "server:",
+       "start": 1414,
+       "end": 1429
+      },
+      {
+       "word": "a",
+       "start": 1437,
+       "end": 1439
+      },
+      {
+       "word": "keeper,",
+       "start": 1442,
+       "end": 1457
+      },
+      {
+       "word": "a",
+       "start": 1464,
+       "end": 1467
+      },
+      {
+       "word": "resolver",
+       "start": 1469,
+       "end": 1484
+      },
+      {
+       "word": "and",
+       "start": 1492,
+       "end": 1497
+      },
+      {
+       "word": "a",
+       "start": 1498,
+       "end": 1499
+      },
+      {
+       "word": "round",
+       "start": 1502,
+       "end": 1508
+      },
+      {
+       "word": "maker.",
+       "start": 1509,
+       "end": 1532
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "from": 1550,
+   "durationInFrames": 623,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "The core idea is one instruction: split. Deposit one USDC into a vault owned by the program, and it mints one cA_YES and one cA_NO. When A resolves, one is worth a dollar, the other nothing. Merge goes back at any time: burn one of each, get your dollar back.",
+     "file": "audio/vo/split_0.mp3",
+     "startFrame": 1558,
+     "durationFrames": 598,
+     "words": [
+      {
+       "word": "The",
+       "start": 1558,
+       "end": 1562
+      },
+      {
+       "word": "core",
+       "start": 1565,
+       "end": 1574
+      },
+      {
+       "word": "idea",
+       "start": 1576,
+       "end": 1588
+      },
+      {
+       "word": "is",
+       "start": 1593,
+       "end": 1599
+      },
+      {
+       "word": "one",
+       "start": 1602,
+       "end": 1610
+      },
+      {
+       "word": "instruction:",
+       "start": 1612,
+       "end": 1634
+      },
+      {
+       "word": "split.",
+       "start": 1643,
+       "end": 1660
+      },
+      {
+       "word": "Deposit",
+       "start": 1675,
+       "end": 1687
+      },
+      {
+       "word": "one",
+       "start": 1689,
+       "end": 1694
+      },
+      {
+       "word": "USDC",
+       "start": 1696,
+       "end": 1709
+      },
+      {
+       "word": "into",
+       "start": 1714,
+       "end": 1720
+      },
+      {
+       "word": "a",
+       "start": 1722,
+       "end": 1722
+      },
+      {
+       "word": "vault",
+       "start": 1724,
+       "end": 1732
+      },
+      {
+       "word": "owned",
+       "start": 1735,
+       "end": 1741
+      },
+      {
+       "word": "by",
+       "start": 1742,
+       "end": 1744
+      },
+      {
+       "word": "the",
+       "start": 1745,
+       "end": 1747
+      },
+      {
+       "word": "program,",
+       "start": 1749,
+       "end": 1764
+      },
+      {
+       "word": "and",
+       "start": 1771,
+       "end": 1774
+      },
+      {
+       "word": "it",
+       "start": 1776,
+       "end": 1778
+      },
+      {
+       "word": "mints",
+       "start": 1781,
+       "end": 1789
+      },
+      {
+       "word": "one",
+       "start": 1792,
+       "end": 1798
+      },
+      {
+       "word": "C.A.",
+       "start": 1798,
+       "end": 1804
+      },
+      {
+       "word": "yes",
+       "start": 1805,
+       "end": 1815
+      },
+      {
+       "word": "and",
+       "start": 1823,
+       "end": 1828
+      },
+      {
+       "word": "one",
+       "start": 1830,
+       "end": 1836
+      },
+      {
+       "word": "C.A.",
+       "start": 1837,
+       "end": 1847
+      },
+      {
+       "word": "no.",
+       "start": 1848,
+       "end": 1858
+      },
+      {
+       "word": "When",
+       "start": 1873,
+       "end": 1878
+      },
+      {
+       "word": "A",
+       "start": 1880,
+       "end": 1882
+      },
+      {
+       "word": "resolves,",
+       "start": 1884,
+       "end": 1903
+      },
+      {
+       "word": "one",
+       "start": 1908,
+       "end": 1916
+      },
+      {
+       "word": "is",
+       "start": 1917,
+       "end": 1921
+      },
+      {
+       "word": "worth",
+       "start": 1922,
+       "end": 1927
+      },
+      {
+       "word": "a",
+       "start": 1928,
+       "end": 1929
+      },
+      {
+       "word": "dollar,",
+       "start": 1930,
+       "end": 1943
+      },
+      {
+       "word": "the",
+       "start": 1953,
+       "end": 1956
+      },
+      {
+       "word": "other",
+       "start": 1958,
+       "end": 1965
+      },
+      {
+       "word": "nothing.",
+       "start": 1970,
+       "end": 1983
+      },
+      {
+       "word": "Merge",
+       "start": 1998,
+       "end": 2010
+      },
+      {
+       "word": "goes",
+       "start": 2011,
+       "end": 2017
+      },
+      {
+       "word": "back",
+       "start": 2019,
+       "end": 2025
+      },
+      {
+       "word": "at",
+       "start": 2027,
+       "end": 2032
+      },
+      {
+       "word": "any",
+       "start": 2034,
+       "end": 2039
+      },
+      {
+       "word": "time:",
+       "start": 2041,
+       "end": 2053
+      },
+      {
+       "word": "burn",
+       "start": 2064,
+       "end": 2073
+      },
+      {
+       "word": "one",
+       "start": 2077,
+       "end": 2083
+      },
+      {
+       "word": "of",
+       "start": 2084,
+       "end": 2086
+      },
+      {
+       "word": "each,",
+       "start": 2088,
+       "end": 2098
+      },
+      {
+       "word": "get",
+       "start": 2111,
+       "end": 2118
+      },
+      {
+       "word": "your",
+       "start": 2121,
+       "end": 2125
+      },
+      {
+       "word": "dollar",
+       "start": 2127,
+       "end": 2135
+      },
+      {
+       "word": "back.",
+       "start": 2137,
+       "end": 2155
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worlds",
+   "from": 2173,
+   "durationInFrames": 605,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Now the clever part. One pm-AMM market for B uses cA_YES as its money, another uses cA_NO. Link markets checks both mints on chain, and that one authority resolves both. So one market lives only in the world where A happens, the other only where it doesn't.",
+     "file": "audio/vo/worlds_0.mp3",
+     "startFrame": 2181,
+     "durationFrames": 579,
+     "words": [
+      {
+       "word": "Now",
+       "start": 2181,
+       "end": 2185
+      },
+      {
+       "word": "the",
+       "start": 2186,
+       "end": 2188
+      },
+      {
+       "word": "clever",
+       "start": 2189,
+       "end": 2196
+      },
+      {
+       "word": "part.",
+       "start": 2198,
+       "end": 2211
+      },
+      {
+       "word": "One",
+       "start": 2222,
+       "end": 2228
+      },
+      {
+       "word": "pm-AMM",
+       "start": 2229,
+       "end": 2264
+      },
+      {
+       "word": "market",
+       "start": 2266,
+       "end": 2276
+      },
+      {
+       "word": "for",
+       "start": 2278,
+       "end": 2281
+      },
+      {
+       "word": "B",
+       "start": 2283,
+       "end": 2287
+      },
+      {
+       "word": "uses",
+       "start": 2305,
+       "end": 2316
+      },
+      {
+       "word": "C.A.",
+       "start": 2320,
+       "end": 2335
+      },
+      {
+       "word": "yes",
+       "start": 2337,
+       "end": 2347
+      },
+      {
+       "word": "as",
+       "start": 2350,
+       "end": 2354
+      },
+      {
+       "word": "its",
+       "start": 2356,
+       "end": 2359
+      },
+      {
+       "word": "money,",
+       "start": 2360,
+       "end": 2370
+      },
+      {
+       "word": "another",
+       "start": 2385,
+       "end": 2393
+      },
+      {
+       "word": "uses",
+       "start": 2394,
+       "end": 2401
+      },
+      {
+       "word": "C.A.",
+       "start": 2402,
+       "end": 2415
+      },
+      {
+       "word": "no.",
+       "start": 2419,
+       "end": 2430
+      },
+      {
+       "word": "Link",
+       "start": 2448,
+       "end": 2454
+      },
+      {
+       "word": "markets",
+       "start": 2456,
+       "end": 2467
+      },
+      {
+       "word": "checks",
+       "start": 2468,
+       "end": 2476
+      },
+      {
+       "word": "both",
+       "start": 2478,
+       "end": 2484
+      },
+      {
+       "word": "mints",
+       "start": 2486,
+       "end": 2492
+      },
+      {
+       "word": "on",
+       "start": 2493,
+       "end": 2495
+      },
+      {
+       "word": "chain,",
+       "start": 2497,
+       "end": 2509
+      },
+      {
+       "word": "and",
+       "start": 2520,
+       "end": 2524
+      },
+      {
+       "word": "that",
+       "start": 2525,
+       "end": 2529
+      },
+      {
+       "word": "one",
+       "start": 2530,
+       "end": 2534
+      },
+      {
+       "word": "authority",
+       "start": 2535,
+       "end": 2551
+      },
+      {
+       "word": "resolves",
+       "start": 2556,
+       "end": 2567
+      },
+      {
+       "word": "both.",
+       "start": 2569,
+       "end": 2582
+      },
+      {
+       "word": "So",
+       "start": 2593,
+       "end": 2597
+      },
+      {
+       "word": "one",
+       "start": 2599,
+       "end": 2602
+      },
+      {
+       "word": "market",
+       "start": 2603,
+       "end": 2612
+      },
+      {
+       "word": "lives",
+       "start": 2614,
+       "end": 2621
+      },
+      {
+       "word": "only",
+       "start": 2625,
+       "end": 2632
+      },
+      {
+       "word": "in",
+       "start": 2634,
+       "end": 2635
+      },
+      {
+       "word": "the",
+       "start": 2636,
+       "end": 2638
+      },
+      {
+       "word": "world",
+       "start": 2639,
+       "end": 2647
+      },
+      {
+       "word": "where",
+       "start": 2650,
+       "end": 2657
+      },
+      {
+       "word": "A",
+       "start": 2659,
+       "end": 2664
+      },
+      {
+       "word": "happens,",
+       "start": 2667,
+       "end": 2685
+      },
+      {
+       "word": "the",
+       "start": 2695,
+       "end": 2698
+      },
+      {
+       "word": "other",
+       "start": 2700,
+       "end": 2709
+      },
+      {
+       "word": "only",
+       "start": 2714,
+       "end": 2724
+      },
+      {
+       "word": "where",
+       "start": 2728,
+       "end": 2734
+      },
+      {
+       "word": "it",
+       "start": 2735,
+       "end": 2737
+      },
+      {
+       "word": "doesn't.",
+       "start": 2739,
+       "end": 2760
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trade",
+   "from": 2778,
+   "durationInFrames": 703,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Let's trade: B yes, if A. One transaction, two instructions. Split ten USDC into ten cA_YES and ten cA_NO. Swap the cA_YES for B yes shares in the B given A pool, with a minimum output, so if the price runs away, it all reverts. The ten cA_NO stay in your wallet: your refund ticket.",
+     "file": "audio/vo/trade_0.mp3",
+     "startFrame": 2786,
+     "durationFrames": 677,
+     "words": [
+      {
+       "word": "Let's",
+       "start": 2786,
+       "end": 2793
+      },
+      {
+       "word": "trade:",
+       "start": 2794,
+       "end": 2805
+      },
+      {
+       "word": "B",
+       "start": 2809,
+       "end": 2813
+      },
+      {
+       "word": "yes,",
+       "start": 2819,
+       "end": 2830
+      },
+      {
+       "word": "if",
+       "start": 2831,
+       "end": 2836
+      },
+      {
+       "word": "A.",
+       "start": 2839,
+       "end": 2850
+      },
+      {
+       "word": "One",
+       "start": 2857,
+       "end": 2862
+      },
+      {
+       "word": "transaction,",
+       "start": 2863,
+       "end": 2885
+      },
+      {
+       "word": "two",
+       "start": 2890,
+       "end": 2897
+      },
+      {
+       "word": "instructions.",
+       "start": 2899,
+       "end": 2922
+      },
+      {
+       "word": "Split",
+       "start": 2931,
+       "end": 2940
+      },
+      {
+       "word": "ten",
+       "start": 2942,
+       "end": 2951
+      },
+      {
+       "word": "USDC",
+       "start": 2956,
+       "end": 2970
+      },
+      {
+       "word": "into",
+       "start": 2979,
+       "end": 2985
+      },
+      {
+       "word": "ten",
+       "start": 2987,
+       "end": 2996
+      },
+      {
+       "word": "C.A.",
+       "start": 3005,
+       "end": 3025
+      },
+      {
+       "word": "yes",
+       "start": 3030,
+       "end": 3038
+      },
+      {
+       "word": "and",
+       "start": 3042,
+       "end": 3046
+      },
+      {
+       "word": "ten",
+       "start": 3048,
+       "end": 3057
+      },
+      {
+       "word": "C.A.",
+       "start": 3063,
+       "end": 3083
+      },
+      {
+       "word": "no.",
+       "start": 3086,
+       "end": 3096
+      },
+      {
+       "word": "Swap",
+       "start": 3106,
+       "end": 3114
+      },
+      {
+       "word": "the",
+       "start": 3115,
+       "end": 3117
+      },
+      {
+       "word": "C.A.",
+       "start": 3118,
+       "end": 3134
+      },
+      {
+       "word": "yes",
+       "start": 3138,
+       "end": 3146
+      },
+      {
+       "word": "for",
+       "start": 3148,
+       "end": 3151
+      },
+      {
+       "word": "B",
+       "start": 3153,
+       "end": 3157
+      },
+      {
+       "word": "yes",
+       "start": 3163,
+       "end": 3171
+      },
+      {
+       "word": "shares",
+       "start": 3174,
+       "end": 3185
+      },
+      {
+       "word": "in",
+       "start": 3187,
+       "end": 3189
+      },
+      {
+       "word": "the",
+       "start": 3190,
+       "end": 3192
+      },
+      {
+       "word": "B",
+       "start": 3194,
+       "end": 3196
+      },
+      {
+       "word": "given",
+       "start": 3202,
+       "end": 3211
+      },
+      {
+       "word": "A",
+       "start": 3214,
+       "end": 3215
+      },
+      {
+       "word": "pool,",
+       "start": 3219,
+       "end": 3230
+      },
+      {
+       "word": "with",
+       "start": 3237,
+       "end": 3241
+      },
+      {
+       "word": "a",
+       "start": 3242,
+       "end": 3243
+      },
+      {
+       "word": "minimum",
+       "start": 3244,
+       "end": 3252
+      },
+      {
+       "word": "output,",
+       "start": 3253,
+       "end": 3268
+      },
+      {
+       "word": "so",
+       "start": 3270,
+       "end": 3275
+      },
+      {
+       "word": "if",
+       "start": 3276,
+       "end": 3278
+      },
+      {
+       "word": "the",
+       "start": 3279,
+       "end": 3281
+      },
+      {
+       "word": "price",
+       "start": 3283,
+       "end": 3290
+      },
+      {
+       "word": "runs",
+       "start": 3291,
+       "end": 3296
+      },
+      {
+       "word": "away,",
+       "start": 3297,
+       "end": 3306
+      },
+      {
+       "word": "it",
+       "start": 3309,
+       "end": 3313
+      },
+      {
+       "word": "all",
+       "start": 3315,
+       "end": 3321
+      },
+      {
+       "word": "reverts.",
+       "start": 3323,
+       "end": 3338
+      },
+      {
+       "word": "The",
+       "start": 3343,
+       "end": 3346
+      },
+      {
+       "word": "ten",
+       "start": 3347,
+       "end": 3356
+      },
+      {
+       "word": "C.A.",
+       "start": 3360,
+       "end": 3378
+      },
+      {
+       "word": "no",
+       "start": 3382,
+       "end": 3385
+      },
+      {
+       "word": "stay",
+       "start": 3387,
+       "end": 3395
+      },
+      {
+       "word": "in",
+       "start": 3397,
+       "end": 3399
+      },
+      {
+       "word": "your",
+       "start": 3400,
+       "end": 3403
+      },
+      {
+       "word": "wallet:",
+       "start": 3405,
+       "end": 3418
+      },
+      {
+       "word": "your",
+       "start": 3425,
+       "end": 3428
+      },
+      {
+       "word": "refund",
+       "start": 3430,
+       "end": 3441
+      },
+      {
+       "word": "ticket.",
+       "start": 3444,
+       "end": 3463
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "settle",
+   "from": 3481,
+   "durationInFrames": 687,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Pop quiz. A resolves no. What do you get back? All ten dollars. cA_NO is the winning token, and redeem burns it for one USDC each. If A and B both happen, PREDICT pays you in cA_YES, and redeem turns that into USDC. Every payout is matched by a burn.",
+     "file": "audio/vo/settle_0.mp3",
+     "startFrame": 3489,
+     "durationFrames": 661,
+     "words": [
+      {
+       "word": "Pop",
+       "start": 3489,
+       "end": 3497
+      },
+      {
+       "word": "quiz.",
+       "start": 3499,
+       "end": 3513
+      },
+      {
+       "word": "A",
+       "start": 3521,
+       "end": 3523
+      },
+      {
+       "word": "resolves",
+       "start": 3525,
+       "end": 3538
+      },
+      {
+       "word": "no.",
+       "start": 3541,
+       "end": 3552
+      },
+      {
+       "word": "What",
+       "start": 3562,
+       "end": 3567
+      },
+      {
+       "word": "do",
+       "start": 3568,
+       "end": 3570
+      },
+      {
+       "word": "you",
+       "start": 3571,
+       "end": 3573
+      },
+      {
+       "word": "get",
+       "start": 3574,
+       "end": 3578
+      },
+      {
+       "word": "back?",
+       "start": 3580,
+       "end": 3592
+      },
+      {
+       "word": "All",
+       "start": 3602,
+       "end": 3608
+      },
+      {
+       "word": "ten",
+       "start": 3609,
+       "end": 3615
+      },
+      {
+       "word": "dollars.",
+       "start": 3617,
+       "end": 3634
+      },
+      {
+       "word": "C.A.",
+       "start": 3645,
+       "end": 3664
+      },
+      {
+       "word": "no",
+       "start": 3672,
+       "end": 3680
+      },
+      {
+       "word": "is",
+       "start": 3683,
+       "end": 3687
+      },
+      {
+       "word": "the",
+       "start": 3688,
+       "end": 3691
+      },
+      {
+       "word": "winning",
+       "start": 3692,
+       "end": 3699
+      },
+      {
+       "word": "token,",
+       "start": 3700,
+       "end": 3717
+      },
+      {
+       "word": "and",
+       "start": 3725,
+       "end": 3729
+      },
+      {
+       "word": "redeem",
+       "start": 3730,
+       "end": 3743
+      },
+      {
+       "word": "burns",
+       "start": 3748,
+       "end": 3756
+      },
+      {
+       "word": "it",
+       "start": 3758,
+       "end": 3760
+      },
+      {
+       "word": "for",
+       "start": 3762,
+       "end": 3766
+      },
+      {
+       "word": "one",
+       "start": 3767,
+       "end": 3775
+      },
+      {
+       "word": "USDC",
+       "start": 3778,
+       "end": 3792
+      },
+      {
+       "word": "each.",
+       "start": 3797,
+       "end": 3810
+      },
+      {
+       "word": "If",
+       "start": 3825,
+       "end": 3830
+      },
+      {
+       "word": "A",
+       "start": 3833,
+       "end": 3839
+      },
+      {
+       "word": "and",
+       "start": 3843,
+       "end": 3848
+      },
+      {
+       "word": "B",
+       "start": 3850,
+       "end": 3853
+      },
+      {
+       "word": "both",
+       "start": 3859,
+       "end": 3868
+      },
+      {
+       "word": "happen,",
+       "start": 3869,
+       "end": 3887
+      },
+      {
+       "word": "PREDICT",
+       "start": 3894,
+       "end": 3910
+      },
+      {
+       "word": "pays",
+       "start": 3913,
+       "end": 3921
+      },
+      {
+       "word": "you",
+       "start": 3923,
+       "end": 3926
+      },
+      {
+       "word": "in",
+       "start": 3928,
+       "end": 3931
+      },
+      {
+       "word": "C.A.",
+       "start": 3934,
+       "end": 3951
+      },
+      {
+       "word": "yes,",
+       "start": 3955,
+       "end": 3973
+      },
+      {
+       "word": "and",
+       "start": 3979,
+       "end": 3983
+      },
+      {
+       "word": "redeem",
+       "start": 3984,
+       "end": 3997
+      },
+      {
+       "word": "turns",
+       "start": 4002,
+       "end": 4012
+      },
+      {
+       "word": "that",
+       "start": 4014,
+       "end": 4020
+      },
+      {
+       "word": "into",
+       "start": 4023,
+       "end": 4034
+      },
+      {
+       "word": "USDC.",
+       "start": 4038,
+       "end": 4062
+      },
+      {
+       "word": "Every",
+       "start": 4076,
+       "end": 4084
+      },
+      {
+       "word": "payout",
+       "start": 4086,
+       "end": 4098
+      },
+      {
+       "word": "is",
+       "start": 4104,
+       "end": 4108
+      },
+      {
+       "word": "matched",
+       "start": 4111,
+       "end": 4121
+      },
+      {
+       "word": "by",
+       "start": 4124,
+       "end": 4129
+      },
+      {
+       "word": "a",
+       "start": 4131,
+       "end": 4131
+      },
+      {
+       "word": "burn.",
+       "start": 4133,
+       "end": 4150
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "invariant",
+   "from": 4168,
+   "durationInFrames": 540,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "So the escrow keeps one rule. Before A resolves, the vault equals the supply of cA_YES, and of cA_NO. After, it equals the supply of the winner. Every account is pinned by address, so no fake mint or vault gets in, and there's no admin withdraw.",
+     "file": "audio/vo/invariant_0.mp3",
+     "startFrame": 4176,
+     "durationFrames": 515,
+     "words": [
+      {
+       "word": "So",
+       "start": 4176,
+       "end": 4181
+      },
+      {
+       "word": "the",
+       "start": 4182,
+       "end": 4184
+      },
+      {
+       "word": "escrow",
+       "start": 4185,
+       "end": 4196
+      },
+      {
+       "word": "keeps",
+       "start": 4198,
+       "end": 4206
+      },
+      {
+       "word": "one",
+       "start": 4208,
+       "end": 4215
+      },
+      {
+       "word": "rule.",
+       "start": 4216,
+       "end": 4226
+      },
+      {
+       "word": "Before",
+       "start": 4234,
+       "end": 4242
+      },
+      {
+       "word": "A",
+       "start": 4244,
+       "end": 4245
+      },
+      {
+       "word": "resolves,",
+       "start": 4248,
+       "end": 4265
+      },
+      {
+       "word": "the",
+       "start": 4269,
+       "end": 4272
+      },
+      {
+       "word": "vault",
+       "start": 4275,
+       "end": 4283
+      },
+      {
+       "word": "equals",
+       "start": 4286,
+       "end": 4298
+      },
+      {
+       "word": "the",
+       "start": 4301,
+       "end": 4305
+      },
+      {
+       "word": "supply",
+       "start": 4306,
+       "end": 4318
+      },
+      {
+       "word": "of",
+       "start": 4322,
+       "end": 4326
+      },
+      {
+       "word": "C.A.",
+       "start": 4329,
+       "end": 4347
+      },
+      {
+       "word": "yes,",
+       "start": 4351,
+       "end": 4364
+      },
+      {
+       "word": "and",
+       "start": 4371,
+       "end": 4376
+      },
+      {
+       "word": "of",
+       "start": 4377,
+       "end": 4379
+      },
+      {
+       "word": "C.A.",
+       "start": 4381,
+       "end": 4397
+      },
+      {
+       "word": "no.",
+       "start": 4401,
+       "end": 4411
+      },
+      {
+       "word": "After,",
+       "start": 4419,
+       "end": 4434
+      },
+      {
+       "word": "it",
+       "start": 4440,
+       "end": 4443
+      },
+      {
+       "word": "equals",
+       "start": 4445,
+       "end": 4457
+      },
+      {
+       "word": "the",
+       "start": 4460,
+       "end": 4463
+      },
+      {
+       "word": "supply",
+       "start": 4465,
+       "end": 4479
+      },
+      {
+       "word": "of",
+       "start": 4484,
+       "end": 4487
+      },
+      {
+       "word": "the",
+       "start": 4488,
+       "end": 4490
+      },
+      {
+       "word": "winner.",
+       "start": 4492,
+       "end": 4502
+      },
+      {
+       "word": "Every",
+       "start": 4510,
+       "end": 4517
+      },
+      {
+       "word": "account",
+       "start": 4518,
+       "end": 4530
+      },
+      {
+       "word": "is",
+       "start": 4532,
+       "end": 4536
+      },
+      {
+       "word": "pinned",
+       "start": 4539,
+       "end": 4547
+      },
+      {
+       "word": "by",
+       "start": 4549,
+       "end": 4553
+      },
+      {
+       "word": "address,",
+       "start": 4555,
+       "end": 4569
+      },
+      {
+       "word": "so",
+       "start": 4570,
+       "end": 4574
+      },
+      {
+       "word": "no",
+       "start": 4576,
+       "end": 4578
+      },
+      {
+       "word": "fake",
+       "start": 4580,
+       "end": 4588
+      },
+      {
+       "word": "mint",
+       "start": 4589,
+       "end": 4595
+      },
+      {
+       "word": "or",
+       "start": 4598,
+       "end": 4602
+      },
+      {
+       "word": "vault",
+       "start": 4604,
+       "end": 4613
+      },
+      {
+       "word": "gets",
+       "start": 4616,
+       "end": 4623
+      },
+      {
+       "word": "in,",
+       "start": 4625,
+       "end": 4634
+      },
+      {
+       "word": "and",
+       "start": 4640,
+       "end": 4643
+      },
+      {
+       "word": "there's",
+       "start": 4644,
+       "end": 4650
+      },
+      {
+       "word": "no",
+       "start": 4651,
+       "end": 4654
+      },
+      {
+       "word": "admin",
+       "start": 4657,
+       "end": 4666
+      },
+      {
+       "word": "withdraw.",
+       "start": 4667,
+       "end": 4690
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pmamm",
+   "from": 4708,
+   "durationInFrames": 808,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Now the pricing. Why the pm-AMM? It's a curve built for prediction markets. The yes price is Phi of y minus x, over L: Phi is the normal curve, x and y the reserves. L shrinks with the square root of time left, so liquidity providers lose at a steady rate instead of bleeding out at expiry. The app runs the same maths to quote every trade before you sign.",
+     "file": "audio/vo/pmamm_0.mp3",
+     "startFrame": 4716,
+     "durationFrames": 782,
+     "words": [
+      {
+       "word": "Now",
+       "start": 4716,
+       "end": 4721
+      },
+      {
+       "word": "the",
+       "start": 4722,
+       "end": 4724
+      },
+      {
+       "word": "pricing.",
+       "start": 4725,
+       "end": 4744
+      },
+      {
+       "word": "Why",
+       "start": 4757,
+       "end": 4761
+      },
+      {
+       "word": "the",
+       "start": 4763,
+       "end": 4765
+      },
+      {
+       "word": "pm-AMM?",
+       "start": 4768,
+       "end": 4820
+      },
+      {
+       "word": "It's",
+       "start": 4831,
+       "end": 4837
+      },
+      {
+       "word": "a",
+       "start": 4838,
+       "end": 4839
+      },
+      {
+       "word": "curve",
+       "start": 4842,
+       "end": 4854
+      },
+      {
+       "word": "built",
+       "start": 4857,
+       "end": 4865
+      },
+      {
+       "word": "for",
+       "start": 4866,
+       "end": 4870
+      },
+      {
+       "word": "prediction",
+       "start": 4871,
+       "end": 4885
+      },
+      {
+       "word": "markets.",
+       "start": 4886,
+       "end": 4904
+      },
+      {
+       "word": "The",
+       "start": 4915,
+       "end": 4918
+      },
+      {
+       "word": "yes",
+       "start": 4920,
+       "end": 4926
+      },
+      {
+       "word": "price",
+       "start": 4928,
+       "end": 4939
+      },
+      {
+       "word": "is",
+       "start": 4940,
+       "end": 4944
+      },
+      {
+       "word": "Phi",
+       "start": 4948,
+       "end": 4958
+      },
+      {
+       "word": "of",
+       "start": 4962,
+       "end": 4967
+      },
+      {
+       "word": "y",
+       "start": 4971,
+       "end": 4979
+      },
+      {
+       "word": "minus",
+       "start": 4983,
+       "end": 4992
+      },
+      {
+       "word": "x,",
+       "start": 4998,
+       "end": 5009
+      },
+      {
+       "word": "over",
+       "start": 5015,
+       "end": 5022
+      },
+      {
+       "word": "L:",
+       "start": 5025,
+       "end": 5038
+      },
+      {
+       "word": "Phi",
+       "start": 5043,
+       "end": 5055
+      },
+      {
+       "word": "is",
+       "start": 5058,
+       "end": 5061
+      },
+      {
+       "word": "the",
+       "start": 5062,
+       "end": 5064
+      },
+      {
+       "word": "normal",
+       "start": 5066,
+       "end": 5074
+      },
+      {
+       "word": "curve,",
+       "start": 5076,
+       "end": 5089
+      },
+      {
+       "word": "x",
+       "start": 5097,
+       "end": 5103
+      },
+      {
+       "word": "and",
+       "start": 5108,
+       "end": 5113
+      },
+      {
+       "word": "y",
+       "start": 5116,
+       "end": 5123
+      },
+      {
+       "word": "the",
+       "start": 5128,
+       "end": 5131
+      },
+      {
+       "word": "reserves.",
+       "start": 5133,
+       "end": 5152
+      },
+      {
+       "word": "L",
+       "start": 5162,
+       "end": 5166
+      },
+      {
+       "word": "shrinks",
+       "start": 5169,
+       "end": 5182
+      },
+      {
+       "word": "with",
+       "start": 5184,
+       "end": 5189
+      },
+      {
+       "word": "the",
+       "start": 5190,
+       "end": 5192
+      },
+      {
+       "word": "square",
+       "start": 5193,
+       "end": 5202
+      },
+      {
+       "word": "root",
+       "start": 5203,
+       "end": 5209
+      },
+      {
+       "word": "of",
+       "start": 5211,
+       "end": 5213
+      },
+      {
+       "word": "time",
+       "start": 5216,
+       "end": 5225
+      },
+      {
+       "word": "left,",
+       "start": 5226,
+       "end": 5239
+      },
+      {
+       "word": "so",
+       "start": 5243,
+       "end": 5247
+      },
+      {
+       "word": "liquidity",
+       "start": 5248,
+       "end": 5259
+      },
+      {
+       "word": "providers",
+       "start": 5261,
+       "end": 5275
+      },
+      {
+       "word": "lose",
+       "start": 5279,
+       "end": 5289
+      },
+      {
+       "word": "at",
+       "start": 5290,
+       "end": 5293
+      },
+      {
+       "word": "a",
+       "start": 5294,
+       "end": 5295
+      },
+      {
+       "word": "steady",
+       "start": 5296,
+       "end": 5303
+      },
+      {
+       "word": "rate",
+       "start": 5305,
+       "end": 5315
+      },
+      {
+       "word": "instead",
+       "start": 5320,
+       "end": 5329
+      },
+      {
+       "word": "of",
+       "start": 5330,
+       "end": 5331
+      },
+      {
+       "word": "bleeding",
+       "start": 5335,
+       "end": 5345
+      },
+      {
+       "word": "out",
+       "start": 5347,
+       "end": 5354
+      },
+      {
+       "word": "at",
+       "start": 5358,
+       "end": 5362
+      },
+      {
+       "word": "expiry.",
+       "start": 5363,
+       "end": 5383
+      },
+      {
+       "word": "The",
+       "start": 5390,
+       "end": 5394
+      },
+      {
+       "word": "app",
+       "start": 5396,
+       "end": 5403
+      },
+      {
+       "word": "runs",
+       "start": 5406,
+       "end": 5413
+      },
+      {
+       "word": "the",
+       "start": 5414,
+       "end": 5416
+      },
+      {
+       "word": "same",
+       "start": 5417,
+       "end": 5423
+      },
+      {
+       "word": "maths",
+       "start": 5424,
+       "end": 5433
+      },
+      {
+       "word": "to",
+       "start": 5436,
+       "end": 5438
+      },
+      {
+       "word": "quote",
+       "start": 5440,
+       "end": 5447
+      },
+      {
+       "word": "every",
+       "start": 5449,
+       "end": 5455
+      },
+      {
+       "word": "trade",
+       "start": 5456,
+       "end": 5465
+      },
+      {
+       "word": "before",
+       "start": 5466,
+       "end": 5474
+      },
+      {
+       "word": "you",
+       "start": 5475,
+       "end": 5478
+      },
+      {
+       "word": "sign.",
+       "start": 5480,
+       "end": 5498
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "from": 5516,
+   "durationInFrames": 671,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Thin pools move, so the app grades your price impact first. Under five points, fine. Five points, or a fifth of the room to a hundred percent: a warning, and the largest calm stake. Fifteen points, or half the room: you must confirm. If your shares can't even cover your stake, it's blocked.",
+     "file": "audio/vo/guard_0.mp3",
+     "startFrame": 5524,
+     "durationFrames": 646,
+     "words": [
+      {
+       "word": "Thin",
+       "start": 5524,
+       "end": 5531
+      },
+      {
+       "word": "pools",
+       "start": 5533,
+       "end": 5543
+      },
+      {
+       "word": "move,",
+       "start": 5545,
+       "end": 5557
+      },
+      {
+       "word": "so",
+       "start": 5565,
+       "end": 5568
+      },
+      {
+       "word": "the",
+       "start": 5570,
+       "end": 5572
+      },
+      {
+       "word": "app",
+       "start": 5574,
+       "end": 5579
+      },
+      {
+       "word": "grades",
+       "start": 5581,
+       "end": 5589
+      },
+      {
+       "word": "your",
+       "start": 5590,
+       "end": 5594
+      },
+      {
+       "word": "price",
+       "start": 5596,
+       "end": 5606
+      },
+      {
+       "word": "impact",
+       "start": 5608,
+       "end": 5624
+      },
+      {
+       "word": "first.",
+       "start": 5629,
+       "end": 5646
+      },
+      {
+       "word": "Under",
+       "start": 5662,
+       "end": 5669
+      },
+      {
+       "word": "five",
+       "start": 5672,
+       "end": 5681
+      },
+      {
+       "word": "points,",
+       "start": 5682,
+       "end": 5699
+      },
+      {
+       "word": "fine.",
+       "start": 5703,
+       "end": 5718
+      },
+      {
+       "word": "Five",
+       "start": 5733,
+       "end": 5741
+      },
+      {
+       "word": "points,",
+       "start": 5742,
+       "end": 5757
+      },
+      {
+       "word": "or",
+       "start": 5764,
+       "end": 5769
+      },
+      {
+       "word": "a",
+       "start": 5770,
+       "end": 5771
+      },
+      {
+       "word": "fifth",
+       "start": 5774,
+       "end": 5784
+      },
+      {
+       "word": "of",
+       "start": 5788,
+       "end": 5793
+      },
+      {
+       "word": "the",
+       "start": 5794,
+       "end": 5796
+      },
+      {
+       "word": "room",
+       "start": 5798,
+       "end": 5804
+      },
+      {
+       "word": "to",
+       "start": 5807,
+       "end": 5811
+      },
+      {
+       "word": "a",
+       "start": 5814,
+       "end": 5814
+      },
+      {
+       "word": "hundred",
+       "start": 5817,
+       "end": 5826
+      },
+      {
+       "word": "percent:",
+       "start": 5827,
+       "end": 5844
+      },
+      {
+       "word": "a",
+       "start": 5857,
+       "end": 5859
+      },
+      {
+       "word": "warning,",
+       "start": 5863,
+       "end": 5875
+      },
+      {
+       "word": "and",
+       "start": 5887,
+       "end": 5891
+      },
+      {
+       "word": "the",
+       "start": 5892,
+       "end": 5894
+      },
+      {
+       "word": "largest",
+       "start": 5896,
+       "end": 5906
+      },
+      {
+       "word": "calm",
+       "start": 5908,
+       "end": 5917
+      },
+      {
+       "word": "stake.",
+       "start": 5919,
+       "end": 5933
+      },
+      {
+       "word": "Fifteen",
+       "start": 5949,
+       "end": 5960
+      },
+      {
+       "word": "points,",
+       "start": 5962,
+       "end": 5977
+      },
+      {
+       "word": "or",
+       "start": 5985,
+       "end": 5989
+      },
+      {
+       "word": "half",
+       "start": 5991,
+       "end": 5998
+      },
+      {
+       "word": "the",
+       "start": 6000,
+       "end": 6003
+      },
+      {
+       "word": "room:",
+       "start": 6004,
+       "end": 6014
+      },
+      {
+       "word": "you",
+       "start": 6028,
+       "end": 6030
+      },
+      {
+       "word": "must",
+       "start": 6032,
+       "end": 6036
+      },
+      {
+       "word": "confirm.",
+       "start": 6038,
+       "end": 6054
+      },
+      {
+       "word": "If",
+       "start": 6073,
+       "end": 6076
+      },
+      {
+       "word": "your",
+       "start": 6077,
+       "end": 6081
+      },
+      {
+       "word": "shares",
+       "start": 6082,
+       "end": 6090
+      },
+      {
+       "word": "can't",
+       "start": 6091,
+       "end": 6097
+      },
+      {
+       "word": "even",
+       "start": 6098,
+       "end": 6104
+      },
+      {
+       "word": "cover",
+       "start": 6106,
+       "end": 6115
+      },
+      {
+       "word": "your",
+       "start": 6116,
+       "end": 6120
+      },
+      {
+       "word": "stake,",
+       "start": 6121,
+       "end": 6136
+      },
+      {
+       "word": "it's",
+       "start": 6144,
+       "end": 6150
+      },
+      {
+       "word": "blocked.",
+       "start": 6151,
+       "end": 6169
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keeper",
+   "from": 6187,
+   "durationInFrames": 661,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Three markets price one event, so they should agree. Every twenty seconds, the keeper computes P of B from the two worlds and compares it with the direct market. If they're over one and a half points apart, it bisects the quote for the trade that closes the gap, and writes a fix memo. The app's charts come from those memos.",
+     "file": "audio/vo/keeper_0.mp3",
+     "startFrame": 6195,
+     "durationFrames": 636,
+     "words": [
+      {
+       "word": "Three",
+       "start": 6195,
+       "end": 6203
+      },
+      {
+       "word": "markets",
+       "start": 6205,
+       "end": 6218
+      },
+      {
+       "word": "price",
+       "start": 6221,
+       "end": 6233
+      },
+      {
+       "word": "one",
+       "start": 6236,
+       "end": 6244
+      },
+      {
+       "word": "event,",
+       "start": 6245,
+       "end": 6260
+      },
+      {
+       "word": "so",
+       "start": 6263,
+       "end": 6271
+      },
+      {
+       "word": "they",
+       "start": 6274,
+       "end": 6279
+      },
+      {
+       "word": "should",
+       "start": 6280,
+       "end": 6286
+      },
+      {
+       "word": "agree.",
+       "start": 6287,
+       "end": 6299
+      },
+      {
+       "word": "Every",
+       "start": 6309,
+       "end": 6317
+      },
+      {
+       "word": "twenty",
+       "start": 6318,
+       "end": 6325
+      },
+      {
+       "word": "seconds,",
+       "start": 6327,
+       "end": 6343
+      },
+      {
+       "word": "the",
+       "start": 6345,
+       "end": 6348
+      },
+      {
+       "word": "keeper",
+       "start": 6350,
+       "end": 6359
+      },
+      {
+       "word": "computes",
+       "start": 6361,
+       "end": 6375
+      },
+      {
+       "word": "P",
+       "start": 6379,
+       "end": 6383
+      },
+      {
+       "word": "of",
+       "start": 6388,
+       "end": 6391
+      },
+      {
+       "word": "B",
+       "start": 6394,
+       "end": 6397
+      },
+      {
+       "word": "from",
+       "start": 6404,
+       "end": 6410
+      },
+      {
+       "word": "the",
+       "start": 6411,
+       "end": 6413
+      },
+      {
+       "word": "two",
+       "start": 6414,
+       "end": 6419
+      },
+      {
+       "word": "worlds",
+       "start": 6420,
+       "end": 6431
+      },
+      {
+       "word": "and",
+       "start": 6440,
+       "end": 6445
+      },
+      {
+       "word": "compares",
+       "start": 6447,
+       "end": 6459
+      },
+      {
+       "word": "it",
+       "start": 6461,
+       "end": 6464
+      },
+      {
+       "word": "with",
+       "start": 6466,
+       "end": 6472
+      },
+      {
+       "word": "the",
+       "start": 6473,
+       "end": 6475
+      },
+      {
+       "word": "direct",
+       "start": 6476,
+       "end": 6483
+      },
+      {
+       "word": "market.",
+       "start": 6485,
+       "end": 6499
+      },
+      {
+       "word": "If",
+       "start": 6505,
+       "end": 6510
+      },
+      {
+       "word": "they're",
+       "start": 6511,
+       "end": 6517
+      },
+      {
+       "word": "over",
+       "start": 6518,
+       "end": 6524
+      },
+      {
+       "word": "one",
+       "start": 6528,
+       "end": 6535
+      },
+      {
+       "word": "and",
+       "start": 6536,
+       "end": 6539
+      },
+      {
+       "word": "a",
+       "start": 6541,
+       "end": 6542
+      },
+      {
+       "word": "half",
+       "start": 6544,
+       "end": 6549
+      },
+      {
+       "word": "points",
+       "start": 6551,
+       "end": 6558
+      },
+      {
+       "word": "apart,",
+       "start": 6560,
+       "end": 6574
+      },
+      {
+       "word": "it",
+       "start": 6582,
+       "end": 6585
+      },
+      {
+       "word": "bisects",
+       "start": 6587,
+       "end": 6601
+      },
+      {
+       "word": "the",
+       "start": 6602,
+       "end": 6605
+      },
+      {
+       "word": "quote",
+       "start": 6607,
+       "end": 6619
+      },
+      {
+       "word": "for",
+       "start": 6621,
+       "end": 6626
+      },
+      {
+       "word": "the",
+       "start": 6627,
+       "end": 6629
+      },
+      {
+       "word": "trade",
+       "start": 6630,
+       "end": 6642
+      },
+      {
+       "word": "that",
+       "start": 6644,
+       "end": 6649
+      },
+      {
+       "word": "closes",
+       "start": 6651,
+       "end": 6661
+      },
+      {
+       "word": "the",
+       "start": 6662,
+       "end": 6665
+      },
+      {
+       "word": "gap,",
+       "start": 6667,
+       "end": 6681
+      },
+      {
+       "word": "and",
+       "start": 6685,
+       "end": 6690
+      },
+      {
+       "word": "writes",
+       "start": 6692,
+       "end": 6701
+      },
+      {
+       "word": "a",
+       "start": 6704,
+       "end": 6705
+      },
+      {
+       "word": "fix",
+       "start": 6708,
+       "end": 6715
+      },
+      {
+       "word": "memo.",
+       "start": 6718,
+       "end": 6731
+      },
+      {
+       "word": "The",
+       "start": 6743,
+       "end": 6746
+      },
+      {
+       "word": "app's",
+       "start": 6749,
+       "end": 6756
+      },
+      {
+       "word": "charts",
+       "start": 6758,
+       "end": 6771
+      },
+      {
+       "word": "come",
+       "start": 6777,
+       "end": 6788
+      },
+      {
+       "word": "from",
+       "start": 6792,
+       "end": 6797
+      },
+      {
+       "word": "those",
+       "start": 6799,
+       "end": 6805
+      },
+      {
+       "word": "memos.",
+       "start": 6806,
+       "end": 6830
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resolver",
+   "from": 6848,
+   "durationInFrames": 502,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Who decides the outcome? The resolver reads the Pyth price account on chain. It only accepts a price published at or after the deadline, waits up to twenty minutes for one, then writes the price and its timestamp in a memo, so anyone can check the call.",
+     "file": "audio/vo/resolver_0.mp3",
+     "startFrame": 6856,
+     "durationFrames": 477,
+     "words": [
+      {
+       "word": "Who",
+       "start": 6856,
+       "end": 6866
+      },
+      {
+       "word": "decides",
+       "start": 6871,
+       "end": 6888
+      },
+      {
+       "word": "the",
+       "start": 6893,
+       "end": 6896
+      },
+      {
+       "word": "outcome?",
+       "start": 6898,
+       "end": 6915
+      },
+      {
+       "word": "The",
+       "start": 6925,
+       "end": 6928
+      },
+      {
+       "word": "resolver",
+       "start": 6930,
+       "end": 6944
+      },
+      {
+       "word": "reads",
+       "start": 6950,
+       "end": 6958
+      },
+      {
+       "word": "the",
+       "start": 6961,
+       "end": 6964
+      },
+      {
+       "word": "Pyth",
+       "start": 6967,
+       "end": 6975
+      },
+      {
+       "word": "price",
+       "start": 6979,
+       "end": 6989
+      },
+      {
+       "word": "account",
+       "start": 6990,
+       "end": 7003
+      },
+      {
+       "word": "on",
+       "start": 7006,
+       "end": 7010
+      },
+      {
+       "word": "chain.",
+       "start": 7013,
+       "end": 7026
+      },
+      {
+       "word": "It",
+       "start": 7032,
+       "end": 7035
+      },
+      {
+       "word": "only",
+       "start": 7037,
+       "end": 7042
+      },
+      {
+       "word": "accepts",
+       "start": 7043,
+       "end": 7055
+      },
+      {
+       "word": "a",
+       "start": 7057,
+       "end": 7058
+      },
+      {
+       "word": "price",
+       "start": 7061,
+       "end": 7071
+      },
+      {
+       "word": "published",
+       "start": 7072,
+       "end": 7085
+      },
+      {
+       "word": "at",
+       "start": 7088,
+       "end": 7096
+      },
+      {
+       "word": "or",
+       "start": 7098,
+       "end": 7103
+      },
+      {
+       "word": "after",
+       "start": 7105,
+       "end": 7118
+      },
+      {
+       "word": "the",
+       "start": 7122,
+       "end": 7125
+      },
+      {
+       "word": "deadline,",
+       "start": 7127,
+       "end": 7142
+      },
+      {
+       "word": "waits",
+       "start": 7149,
+       "end": 7156
+      },
+      {
+       "word": "up",
+       "start": 7158,
+       "end": 7161
+      },
+      {
+       "word": "to",
+       "start": 7163,
+       "end": 7164
+      },
+      {
+       "word": "twenty",
+       "start": 7166,
+       "end": 7173
+      },
+      {
+       "word": "minutes",
+       "start": 7174,
+       "end": 7181
+      },
+      {
+       "word": "for",
+       "start": 7182,
+       "end": 7186
+      },
+      {
+       "word": "one,",
+       "start": 7188,
+       "end": 7196
+      },
+      {
+       "word": "then",
+       "start": 7203,
+       "end": 7207
+      },
+      {
+       "word": "writes",
+       "start": 7209,
+       "end": 7216
+      },
+      {
+       "word": "the",
+       "start": 7218,
+       "end": 7220
+      },
+      {
+       "word": "price",
+       "start": 7222,
+       "end": 7233
+      },
+      {
+       "word": "and",
+       "start": 7234,
+       "end": 7237
+      },
+      {
+       "word": "its",
+       "start": 7238,
+       "end": 7242
+      },
+      {
+       "word": "timestamp",
+       "start": 7243,
+       "end": 7258
+      },
+      {
+       "word": "in",
+       "start": 7261,
+       "end": 7264
+      },
+      {
+       "word": "a",
+       "start": 7266,
+       "end": 7266
+      },
+      {
+       "word": "memo,",
+       "start": 7268,
+       "end": 7280
+      },
+      {
+       "word": "so",
+       "start": 7284,
+       "end": 7288
+      },
+      {
+       "word": "anyone",
+       "start": 7290,
+       "end": 7299
+      },
+      {
+       "word": "can",
+       "start": 7300,
+       "end": 7304
+      },
+      {
+       "word": "check",
+       "start": 7305,
+       "end": 7311
+      },
+      {
+       "word": "the",
+       "start": 7312,
+       "end": 7314
+      },
+      {
+       "word": "call.",
+       "start": 7316,
+       "end": 7332
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rounds",
+   "from": 7350,
+   "durationInFrames": 672,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "The round maker keeps the board alive. About every thirty minutes it opens a pair from live Pyth prices: A seeded with three hundred USDC, each world for B with two fifty, starting at fifty, sixty and forty percent. B closes a minute after A. Settled money is recycled into the next round.",
+     "file": "audio/vo/rounds_0.mp3",
+     "startFrame": 7358,
+     "durationFrames": 647,
+     "words": [
+      {
+       "word": "The",
+       "start": 7358,
+       "end": 7362
+      },
+      {
+       "word": "round",
+       "start": 7364,
+       "end": 7370
+      },
+      {
+       "word": "maker",
+       "start": 7372,
+       "end": 7383
+      },
+      {
+       "word": "keeps",
+       "start": 7387,
+       "end": 7395
+      },
+      {
+       "word": "the",
+       "start": 7397,
+       "end": 7399
+      },
+      {
+       "word": "board",
+       "start": 7402,
+       "end": 7411
+      },
+      {
+       "word": "alive.",
+       "start": 7413,
+       "end": 7432
+      },
+      {
+       "word": "About",
+       "start": 7445,
+       "end": 7453
+      },
+      {
+       "word": "every",
+       "start": 7455,
+       "end": 7461
+      },
+      {
+       "word": "thirty",
+       "start": 7463,
+       "end": 7471
+      },
+      {
+       "word": "minutes",
+       "start": 7473,
+       "end": 7481
+      },
+      {
+       "word": "it",
+       "start": 7483,
+       "end": 7487
+      },
+      {
+       "word": "opens",
+       "start": 7489,
+       "end": 7497
+      },
+      {
+       "word": "a",
+       "start": 7498,
+       "end": 7499
+      },
+      {
+       "word": "pair",
+       "start": 7502,
+       "end": 7512
+      },
+      {
+       "word": "from",
+       "start": 7516,
+       "end": 7522
+      },
+      {
+       "word": "live",
+       "start": 7525,
+       "end": 7535
+      },
+      {
+       "word": "Pyth",
+       "start": 7538,
+       "end": 7549
+      },
+      {
+       "word": "prices:",
+       "start": 7553,
+       "end": 7574
+      },
+      {
+       "word": "A",
+       "start": 7588,
+       "end": 7590
+      },
+      {
+       "word": "seeded",
+       "start": 7593,
+       "end": 7605
+      },
+      {
+       "word": "with",
+       "start": 7607,
+       "end": 7612
+      },
+      {
+       "word": "three",
+       "start": 7614,
+       "end": 7620
+      },
+      {
+       "word": "hundred",
+       "start": 7622,
+       "end": 7631
+      },
+      {
+       "word": "USDC,",
+       "start": 7636,
+       "end": 7661
+      },
+      {
+       "word": "each",
+       "start": 7671,
+       "end": 7677
+      },
+      {
+       "word": "world",
+       "start": 7678,
+       "end": 7686
+      },
+      {
+       "word": "for",
+       "start": 7688,
+       "end": 7693
+      },
+      {
+       "word": "B",
+       "start": 7695,
+       "end": 7699
+      },
+      {
+       "word": "with",
+       "start": 7709,
+       "end": 7715
+      },
+      {
+       "word": "two",
+       "start": 7716,
+       "end": 7722
+      },
+      {
+       "word": "fifty,",
+       "start": 7723,
+       "end": 7740
+      },
+      {
+       "word": "starting",
+       "start": 7747,
+       "end": 7757
+      },
+      {
+       "word": "at",
+       "start": 7758,
+       "end": 7760
+      },
+      {
+       "word": "fifty,",
+       "start": 7762,
+       "end": 7779
+      },
+      {
+       "word": "sixty",
+       "start": 7785,
+       "end": 7801
+      },
+      {
+       "word": "and",
+       "start": 7807,
+       "end": 7813
+      },
+      {
+       "word": "forty",
+       "start": 7815,
+       "end": 7823
+      },
+      {
+       "word": "percent.",
+       "start": 7825,
+       "end": 7842
+      },
+      {
+       "word": "B",
+       "start": 7851,
+       "end": 7855
+      },
+      {
+       "word": "closes",
+       "start": 7864,
+       "end": 7875
+      },
+      {
+       "word": "a",
+       "start": 7876,
+       "end": 7877
+      },
+      {
+       "word": "minute",
+       "start": 7879,
+       "end": 7887
+      },
+      {
+       "word": "after",
+       "start": 7888,
+       "end": 7898
+      },
+      {
+       "word": "A.",
+       "start": 7901,
+       "end": 7914
+      },
+      {
+       "word": "Settled",
+       "start": 7924,
+       "end": 7935
+      },
+      {
+       "word": "money",
+       "start": 7937,
+       "end": 7942
+      },
+      {
+       "word": "is",
+       "start": 7944,
+       "end": 7947
+      },
+      {
+       "word": "recycled",
+       "start": 7949,
+       "end": 7966
+      },
+      {
+       "word": "into",
+       "start": 7969,
+       "end": 7975
+      },
+      {
+       "word": "the",
+       "start": 7977,
+       "end": 7979
+      },
+      {
+       "word": "next",
+       "start": 7980,
+       "end": 7985
+      },
+      {
+       "word": "round.",
+       "start": 7987,
+       "end": 8004
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "from": 8022,
+   "durationInFrames": 444,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "What do you trust? PREDICT markets are settled by their authority, so you trust the resolver, and the program isn't audited yet. What you don't trust is the escrow: only a burn moves money out of the vault.",
+     "file": "audio/vo/limits_0.mp3",
+     "startFrame": 8030,
+     "durationFrames": 418,
+     "words": [
+      {
+       "word": "What",
+       "start": 8030,
+       "end": 8039
+      },
+      {
+       "word": "do",
+       "start": 8044,
+       "end": 8047
+      },
+      {
+       "word": "you",
+       "start": 8049,
+       "end": 8052
+      },
+      {
+       "word": "trust?",
+       "start": 8053,
+       "end": 8070
+      },
+      {
+       "word": "PREDICT",
+       "start": 8080,
+       "end": 8093
+      },
+      {
+       "word": "markets",
+       "start": 8097,
+       "end": 8111
+      },
+      {
+       "word": "are",
+       "start": 8113,
+       "end": 8117
+      },
+      {
+       "word": "settled",
+       "start": 8118,
+       "end": 8130
+      },
+      {
+       "word": "by",
+       "start": 8134,
+       "end": 8138
+      },
+      {
+       "word": "their",
+       "start": 8139,
+       "end": 8144
+      },
+      {
+       "word": "authority,",
+       "start": 8145,
+       "end": 8168
+      },
+      {
+       "word": "so",
+       "start": 8174,
+       "end": 8178
+      },
+      {
+       "word": "you",
+       "start": 8179,
+       "end": 8182
+      },
+      {
+       "word": "trust",
+       "start": 8184,
+       "end": 8192
+      },
+      {
+       "word": "the",
+       "start": 8193,
+       "end": 8196
+      },
+      {
+       "word": "resolver,",
+       "start": 8197,
+       "end": 8215
+      },
+      {
+       "word": "and",
+       "start": 8222,
+       "end": 8225
+      },
+      {
+       "word": "the",
+       "start": 8226,
+       "end": 8229
+      },
+      {
+       "word": "program",
+       "start": 8231,
+       "end": 8244
+      },
+      {
+       "word": "isn't",
+       "start": 8248,
+       "end": 8258
+      },
+      {
+       "word": "audited",
+       "start": 8261,
+       "end": 8275
+      },
+      {
+       "word": "yet.",
+       "start": 8277,
+       "end": 8289
+      },
+      {
+       "word": "What",
+       "start": 8299,
+       "end": 8304
+      },
+      {
+       "word": "you",
+       "start": 8305,
+       "end": 8307
+      },
+      {
+       "word": "don't",
+       "start": 8309,
+       "end": 8314
+      },
+      {
+       "word": "trust",
+       "start": 8315,
+       "end": 8326
+      },
+      {
+       "word": "is",
+       "start": 8329,
+       "end": 8333
+      },
+      {
+       "word": "the",
+       "start": 8334,
+       "end": 8337
+      },
+      {
+       "word": "escrow:",
+       "start": 8339,
+       "end": 8356
+      },
+      {
+       "word": "only",
+       "start": 8366,
+       "end": 8373
+      },
+      {
+       "word": "a",
+       "start": 8375,
+       "end": 8377
+      },
+      {
+       "word": "burn",
+       "start": 8380,
+       "end": 8389
+      },
+      {
+       "word": "moves",
+       "start": 8394,
+       "end": 8401
+      },
+      {
+       "word": "money",
+       "start": 8403,
+       "end": 8410
+      },
+      {
+       "word": "out",
+       "start": 8414,
+       "end": 8419
+      },
+      {
+       "word": "of",
+       "start": 8421,
+       "end": 8423
+      },
+      {
+       "word": "the",
+       "start": 8424,
+       "end": 8426
+      },
+      {
+       "word": "vault.",
+       "start": 8428,
+       "end": 8448
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "from": 8466,
+   "durationInFrames": 436,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "So: one split, two worlds, one transaction, and a refund the code enforces. That's Sequitur. Try it at onsequitur.vercel.app.",
+     "file": "audio/vo/recap_0.mp3",
+     "startFrame": 8474,
+     "durationFrames": 339,
+     "words": [
+      {
+       "word": "So:",
+       "start": 8474,
+       "end": 8487
+      },
+      {
+       "word": "one",
+       "start": 8497,
+       "end": 8503
+      },
+      {
+       "word": "split,",
+       "start": 8504,
+       "end": 8518
+      },
+      {
+       "word": "two",
+       "start": 8524,
+       "end": 8530
+      },
+      {
+       "word": "worlds,",
+       "start": 8532,
+       "end": 8546
+      },
+      {
+       "word": "one",
+       "start": 8555,
+       "end": 8562
+      },
+      {
+       "word": "transaction,",
+       "start": 8562,
+       "end": 8587
+      },
+      {
+       "word": "and",
+       "start": 8594,
+       "end": 8598
+      },
+      {
+       "word": "a",
+       "start": 8599,
+       "end": 8600
+      },
+      {
+       "word": "refund",
+       "start": 8603,
+       "end": 8619
+      },
+      {
+       "word": "the",
+       "start": 8622,
+       "end": 8625
+      },
+      {
+       "word": "code",
+       "start": 8628,
+       "end": 8637
+      },
+      {
+       "word": "enforces.",
+       "start": 8639,
+       "end": 8663
+      },
+      {
+       "word": "That's",
+       "start": 8670,
+       "end": 8679
+      },
+      {
+       "word": "Sequitur.",
+       "start": 8681,
+       "end": 8702
+      },
+      {
+       "word": "Try",
+       "start": 8711,
+       "end": 8717
+      },
+      {
+       "word": "it",
+       "start": 8719,
+       "end": 8721
+      },
+      {
+       "word": "at",
+       "start": 8723,
+       "end": 8727
+      },
+      {
+       "word": "on",
+       "start": 8729,
+       "end": 8733
+      },
+      {
+       "word": "Sequitur",
+       "start": 8735,
+       "end": 8752
+      },
+      {
+       "word": "dot",
+       "start": 8755,
+       "end": 8763
+      },
+      {
+       "word": "vercel",
+       "start": 8766,
+       "end": 8780
+      },
+      {
+       "word": "dot",
+       "start": 8784,
+       "end": 8792
+      },
+      {
+       "word": "app.",
+       "start": 8795,
+       "end": 8812
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
