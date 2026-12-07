@@ -65,7 +65,7 @@ export const SCRIPT = {
   cardCacheSeconds: 30, // lib/card.ts TTL_MS
   pythCacheSeconds: 10, // api/pyth TTL_MS
   localFaucetUsdc: 5_000, // api/faucet LOCAL_USDC
-  gasSol: 0.05, // api/faucet GAS_SOL
+  gasSol: 0.02, // api/faucet GAS_SOL
   oracleSeedDevnet: 50, // api/oracle/condition SEED (devnet)
   oracleSeedLocal: 500, // SEED (localnet)
   launchMinSeconds: 300, // components/LaunchView.tsx MIN_DURATION

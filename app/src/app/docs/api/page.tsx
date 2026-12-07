@@ -60,7 +60,7 @@ export default function Api() {
         min={520}
         head={["Status", "Body"]}
         rows={[
-          ["200", <C key="a">{`{ "ok": true, "usdc": <amount>, "airdrop": "1 SOL" | "0.05 SOL" | "already funded" | null, "signature": "…" }`}</C>],
+          ["200", <C key="a">{`{ "ok": true, "usdc": <amount>, "airdrop": "1 SOL" | "0.02 SOL" | "already funded" | null, "signature": "…" }`}</C>],
           ["400", <C key="b">{`{ "error": "Pass a valid wallet address" }`}</C>],
           ["PREDICT’s status, or 502", <><C>{`{ "error": "<reason>. The PREDICT devnet faucet allows one request per wallet per hour.", "airdrop": … }`}</C></>],
           ["500 (localnet)", "Missing mint authority file, or the mint transaction failed"],

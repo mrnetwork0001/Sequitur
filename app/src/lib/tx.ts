@@ -49,7 +49,10 @@ export function explainFailure(err: unknown, logs?: string[] | null): string {
     return "Not enough SOL to pay fees and rent";
   }
   const text = typeof err === "string" ? err : JSON.stringify(err);
-  if (text?.includes("AccountNotFound")) return "Fee payer has no SOL on this cluster";
+  // A wallet with no SOL at all fails simulation as AccountNotFound or InvalidAccountForFee.
+  if (text?.includes("AccountNotFound") || text?.includes("InvalidAccountForFee")) {
+    return "This wallet has no SOL for network fees. Use Get test USDC to top it up, then try again.";
+  }
   return `Transaction failed: ${text}`;
 }
 

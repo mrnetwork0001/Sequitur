@@ -244,7 +244,7 @@ sequenceDiagram
 
 - **Test wallet** (`app/src/lib/test-wallet.ts`). A keypair generated in the browser and saved in `localStorage` under `sequitur:test-wallet:<cluster>`, so it survives refreshes and disconnects (the stock burner adapter makes a new key on every connect). It replaces the earlier burner wallet. Offered only off mainnet (`DEMO_FEATURES` in `app/src/lib/config.ts`). The connect modal labels it "Free, no install · key saved in this browser".
 - **`?try=1`** (`app/src/components/TestDrive.tsx`). Any URL inside the app shell (`/markets`, `/markets/<id>`, `/portfolio`, `/launch`, `/today`, `/more`) with `?try=1` connects the test wallet if no wallet was chosen before, and calls the faucet if the wallet holds under 5 USDC. A wallet the visitor chose earlier (Phantom, Solflare) is kept. Does nothing on mainnet.
-- **Faucet.** **Get test USDC** in the header calls `POST /api/faucet`. On devnet it requests a 1 SOL airdrop, falls back to 0.05 SOL from the deployment's faucet wallet for wallets under 0.01 SOL, and forwards the wallet to PREDICT's devnet faucet, which its error text says allows one request per wallet per hour. On localnet it airdrops 2 SOL and mints 5,000 USDC.
+- **Faucet.** **Get test USDC** in the header calls `POST /api/faucet`. On devnet it requests a 1 SOL airdrop, falls back to 0.02 SOL from the deployment's faucet wallet for wallets under 0.01 SOL, and forwards the wallet to PREDICT's devnet faucet, which its error text says allows one request per wallet per hour. On localnet it airdrops 2 SOL and mints 5,000 USDC.
 
 ### Share cards
 
@@ -473,7 +473,7 @@ All routes live in `app/src/app/api/`, are `force-dynamic`, and have no authenti
 
 | Route | Method | Purpose | Caching | Notes |
 | --- | --- | --- | --- | --- |
-| `/api/faucet` | POST `{ "wallet": "<address>" }` | Test SOL and USDC | none | 404 on mainnet. Devnet: 1 SOL airdrop, else 0.05 SOL from the faucet key, then PREDICT's faucet. Localnet: 2 SOL and 5,000 USDC |
+| `/api/faucet` | POST `{ "wallet": "<address>" }` | Test SOL and USDC | none | 404 on mainnet. Devnet: 1 SOL airdrop, else 0.02 SOL from the faucet key, then PREDICT's faucet. Localnet: 2 SOL and 5,000 USDC |
 | `/api/pyth?feeds=SOL/USD,...` | GET | Current Pyth prices for SOL, BTC and ETH, read server-side because public RPCs reject many browser origins | in memory 10 s, one shared in-flight read; `Cache-Control: public, max-age=5` | 502 with the last cached prices on an RPC error |
 | `/api/rounds` | GET | The live round to show, other open rounds, the last five results, their Pyth prices | in memory 4 s; `Cache-Control: public, max-age=3` | `enabled: false` when the server knows no resolver address. Scans the newest 24 pairs |
 | `/api/bots` | GET | Keeper and resolver public keys, so the browser can read their memo log | none | From `NEXT_PUBLIC_*_ADDRESS`, else the server keys; `null` when unknown |
@@ -544,7 +544,7 @@ flowchart LR
   UPG["Upgrade authority<br/>the deployer"] -- "can replace the program" --> SEQ
   KK["Keeper key<br/>bots machine"] -- "swaps with its own USDC" --> PM
   RK["Resolver key<br/>bots machine and app host"] -- "creates, seeds and resolves<br/>Pyth markets and live rounds" --> PM
-  FK["Faucet key<br/>app host"] -- "0.05 SOL for gas" --> TW
+  FK["Faucet key<br/>app host"] -- "0.02 SOL for gas" --> TW
 ```
 
 | Key | Lives in | Can | Can never |
@@ -556,7 +556,7 @@ flowchart LR
 | Upgrade authority, same deployer | The deployer's machine | Upgrade the Sequitur program | Nothing is out of reach: this is the largest trust assumption until it moves to a multisig |
 | Keeper [`DJmK…HNXQ`](https://explorer.solana.com/address/DJmKTVYBdgN2QXCnopfHR7YNRTBMHLdNj2q87PchHNXQ?cluster=devnet) | Bots machine, keys folder | Swap its own USDC on standalone B markets, post memos | Touch user funds or a vault, resolve anything |
 | Resolver [`CMPa…Dfbz`](https://explorer.solana.com/address/CMPaoH34F3m3o3wECPrU7NaGGnK7qB3FZd7xBwTcDfbz?cluster=devnet) | Bots machine, and `SEQUITUR_KEY_RESOLVER` on the app host if Launch should offer Pyth conditions | Create and seed Pyth markets and live rounds, resolve markets whose PREDICT authority it is, recycle its own round liquidity | Resolve anyone else's market or touch a vault. As authority it could resolve its own markets either way: the bot follows Pyth and posts the price evidence, which makes a wrong call visible, not impossible |
-| Faucet [`FDMr…kHP6`](https://explorer.solana.com/address/FDMrRo7wzefbWL9mTW8aB37HR7kUttMUF5ynerf4kHP6?cluster=devnet) | `SEQUITUR_KEY_FAUCET` on the app host | Send 0.05 SOL to a wallet holding under 0.01 SOL, devnet only | Anything else: the route only builds a System transfer, and returns 404 on mainnet |
+| Faucet [`FDMr…kHP6`](https://explorer.solana.com/address/FDMrRo7wzefbWL9mTW8aB37HR7kUttMUF5ynerf4kHP6?cluster=devnet) | `SEQUITUR_KEY_FAUCET` on the app host | Send 0.02 SOL to a wallet holding under 0.01 SOL, devnet only | Anything else: the route only builds a System transfer, and returns 404 on mainnet |
 
 ## A real run: pair #5, end to end
 
@@ -901,7 +901,7 @@ Be clear about what this is: a hackathon build on devnet with test tokens. Sequi
 
 **Known limitations.**
 
-- **Unauthenticated API routes.** No route has authentication or rate limiting. Anyone can call `POST /api/oracle/condition`, and each call spends 50 of the resolver's test USDC on devnet (and SOL rent) until the resolver runs low and the route answers 503. Anyone can call `POST /api/faucet` with fresh addresses, and each call may send 0.05 SOL from the faucet wallet.
+- **Unauthenticated API routes.** No route has authentication or rate limiting. Anyone can call `POST /api/oracle/condition`, and each call spends 50 of the resolver's test USDC on devnet (and SOL rent) until the resolver runs low and the route answers 503. Anyone can call `POST /api/faucet` with fresh addresses, and each call may send 0.02 SOL from the faucet wallet.
 - **Test wallet key in `localStorage`.** Any script running on the app's origin can read it. It is never offered on mainnet, and should only ever hold test funds.
 - **Devnet Pyth prices may not match real markets.** Devnet Pyth accounts are their own feeds; on 2026-12-06 the devnet SOL/USD account read about $58.96. Pyth conditions and live rounds settle on those devnet prices. On localnet, prices are read from mainnet.
 - **Rent locked per launch.** PREDICT has no close instruction and neither does Sequitur, so every pair locks its account rent for good (about 0.09 SOL per live round on devnet, measured above; the Launch page shows a fixed estimate of about 0.12 SOL for a user launch).

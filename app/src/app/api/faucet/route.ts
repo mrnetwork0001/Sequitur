@@ -7,6 +7,7 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   createAssociatedTokenAccountIdempotentInstruction,
   createMintToInstruction,
+  createTransferInstruction,
   getAssociatedTokenAddressSync,
 } from "@solana/spl-token";
 import {
@@ -45,7 +46,8 @@ async function airdrop(connection: Connection, to: PublicKey, sol: number) {
 }
 
 /** Devnet airdrops are unreliable; top up from the deployment's own faucet wallet instead. */
-const GAS_SOL = 0.05;
+// Enough for the token accounts and fees of several trades (each new token account is ~0.002 SOL).
+const GAS_SOL = 0.02;
 async function gas(connection: Connection, to: PublicKey) {
   const faucet = loadServerKey("faucet");
   if (!faucet) return null;
@@ -54,6 +56,30 @@ async function gas(connection: Connection, to: PublicKey) {
     const tx = new Transaction().add(SystemProgram.transfer({ fromPubkey: faucet.publicKey, toPubkey: to, lamports: GAS_SOL * LAMPORTS_PER_SOL }));
     await sendAndConfirmTransaction(connection, tx, [faucet], { commitment: "confirmed" });
     return `${GAS_SOL} SOL`;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * When PREDICT's devnet faucet is capped or down, pay test USDC from this deployment's own
+ * faucet wallet instead, if it holds a reserve. Same mint, so the app can't tell the difference.
+ */
+const RESERVE_USDC = 20;
+async function reserveUsdc(connection: Connection, to: PublicKey) {
+  const faucet = loadServerKey("faucet");
+  if (!faucet) return null;
+  try {
+    const from = getAssociatedTokenAddressSync(USDC_MINT, faucet.publicKey, true);
+    const bal = await connection.getTokenAccountBalance(from).catch(() => null);
+    if (!bal || Number(bal.value.amount) < RESERVE_USDC * 1_000_000) return null;
+    const ata = getAssociatedTokenAddressSync(USDC_MINT, to, true);
+    const tx = new Transaction().add(
+      createAssociatedTokenAccountIdempotentInstruction(faucet.publicKey, ata, to, USDC_MINT),
+      createTransferInstruction(from, ata, faucet.publicKey, BigInt(RESERVE_USDC * 1_000_000))
+    );
+    const signature = await sendAndConfirmTransaction(connection, tx, [faucet], { commitment: "confirmed" });
+    return { usdc: RESERVE_USDC, signature };
   } catch {
     return null;
   }
@@ -102,6 +128,8 @@ export async function POST(req: NextRequest) {
   }).catch(() => null);
   const data = res ? await res.json().catch(() => ({})) : {};
   if (!res || !res.ok) {
+    const backup = await reserveUsdc(connection, wallet);
+    if (backup) return NextResponse.json({ ok: true, usdc: backup.usdc, airdrop: sol, signature: backup.signature, source: "reserve" });
     const reason = (data as { error?: string }).error ?? "PREDICT faucet unavailable";
     return NextResponse.json(
       { error: res?.status === 429 ? `${reason}. The PREDICT devnet faucet allows one request per wallet per hour.` : reason, airdrop: sol },
