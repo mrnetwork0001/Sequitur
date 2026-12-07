@@ -22,6 +22,8 @@ const JOINS = [[["P", "M", "A", "M", "M,"], "pm-AMM,"], [["P", "M", "A", "M", "M
 const show = (w) => {
   const k = w.toLowerCase().replace(/[^a-z]/g, "");
   if (k === "pmamm") return "pm-AMM" + (w.match(/[?,!]$/)?.[0] ?? "");
+  // Acronyms the voice is given with dots ("A.I.", "M.C.P.") show without them.
+  if (/^([A-Z]\.){2,}[,?!]?$/.test(w)) return w.replace(/\./g, "");
   return DISPLAY[k] ? w.replace(/[A-Za-z]+/, DISPLAY[k]) : w;
 };
 const dur = (f) => parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", f]).toString());

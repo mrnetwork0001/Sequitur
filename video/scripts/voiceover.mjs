@@ -27,6 +27,7 @@ const OVERRIDES = script.overrides ?? {
   turn_0: { stability: 0.55, style: 0.3, speed: 0.9 },
   close_0: { stability: 0.6, style: 0.25, speed: 0.98 },
   pmamm_0: { speed: 1.1 },
+  agents_0: { speed: 1.1 },
 };
 
 const only = process.env.ONLY ? process.env.ONLY.split(",") : null;

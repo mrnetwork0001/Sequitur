@@ -25,5 +25,5 @@ export const TONE: Record<Tone, { bg: string; ink: string; muted: string; line: 
 };
 export const SCENE_TONE: Record<string, Tone> = {
   open: "dark", problem: "light", pain: "light", turn: "brand", stack: "dark", split: "dark", worlds: "dark", lift: "dark", pmamm: "dark",
-  refund: "light", try: "dark", trade: "dark", proof: "dark", rounds: "dark", why: "light", close: "dark",
+  refund: "light", try: "dark", trade: "dark", proof: "dark", rounds: "dark", agents: "dark", why: "light", close: "dark",
 };

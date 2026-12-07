@@ -160,6 +160,17 @@
       ]
     },
     {
+      "id": "agents",
+      "seconds": 10,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "AI agents can trade it too. Claude, Codex or Antigravity connect over MCP and prepare the trade. Or use our Telegram bot. Either way, you sign.",
+          "say": "A.I. agents can trade it too. Claude, Codex or Antigravity connect over M.C.P. and prepare the trade. Or use our Telegram bot. Either way, you sign."
+        }
+      ]
+    },
+    {
       "id": "why",
       "seconds": 8,
       "lines": [
@@ -180,5 +191,8 @@
         }
       ]
     }
-  ]
+  ],
+  "timing": {
+    "max": 5370
+  }
 }

@@ -11,10 +11,11 @@ import { Try, Trade, Proof, Rounds } from "./scenes/Demo";
 import { Why, Close } from "./scenes/End";
 import { Stack } from "./scenes/Stack";
 import { Pmamm } from "./scenes/Pmamm";
+import { Agents } from "./scenes/Agents";
 
 const SCENES: Record<string, React.FC> = {
   open: Open, problem: Problem, pain: Pain, turn: Turn, stack: Stack, split: Split, worlds: Worlds, lift: Lift, pmamm: Pmamm, refund: Refund,
-  try: Try, trade: Trade, proof: Proof, rounds: Rounds, why: Why, close: Close,
+  try: Try, trade: Trade, proof: Proof, rounds: Rounds, agents: Agents, why: Why, close: Close,
 };
 const OVERLAP = 10;
 
@@ -87,6 +88,12 @@ function effects(): Fx[] {
     { file: "whoosh", at: sc("rounds") - 8, vol: 0.28 },
     ...[0, 6].map((d) => ({ file: "pop", at: w("rounds", "markets") - 4 + d, vol: 0.26 })),
     ...[0, 4, 8, 12].map((d) => ({ file: "stamp", at: w("rounds", "settled") + d, vol: 0.16 })),
+    { file: "whoosh", at: sc("agents") - 8, vol: 0.28 },
+    ...["Claude,", "Codex", "Antigravity"].map((x) => ({ file: "pop", at: w("agents", x) - 4, vol: 0.3 })),
+    { file: "scan", at: w("agents", "connect") - 2, vol: 0.2 },
+    { file: "click", at: w("agents", "prepare") - 2, vol: 0.35 },
+    { file: "pop", at: w("agents", "Telegram") - 4, vol: 0.3 },
+    { file: "chime", at: w("agents", "sign") + 2, vol: 0.32 },
     { file: "whoosh", at: sc("why") - 8, vol: 0.28 },
     ...[["No", 0], ["No", 1], ["One", 0]].map(([x, n]) => ({ file: "pop", at: w("why", x as string, n as number) - 2, vol: 0.3 })),
     { file: "stamp", at: w("why", "burn.") - 2, vol: 0.4 },
