@@ -8,12 +8,13 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { ROOT } from "./root.mjs";
 
-const ROOT = join(fileURLToPath(import.meta.url), "../..");
-const FPS = 30, MAX = 5250; // 2:55 ceiling (hard limit 3:00)
-const END_HOLD = { close: 75, turn: 30, open: 16, lift: 20, refund: 20 }; // min frames after last word, per scene
-const TRIM_ORDER = ["pmamm", "rounds", "why", "proof", "worlds", "split", "problem", "pain", "open"];
+const script = JSON.parse(readFileSync(join(ROOT, "script.json"), "utf8"));
+// A film can set its own budget in script.json `timing`; these are the demo film's.
+const FPS = 30, MAX = script.timing?.max ?? 5250; // 2:55 ceiling (hard limit 3:00)
+const END_HOLD = script.timing?.endHold ?? { close: 75, turn: 30, open: 16, lift: 20, refund: 20 }; // min frames after last word, per scene
+const TRIM_ORDER = script.timing?.trimOrder ?? ["pmamm", "rounds", "why", "proof", "worlds", "split", "problem", "pain", "open"];
 // Words the voice is given phonetically (script.json `say`) are shown as written.
 const DISPLAY = { pith: "Pyth", sequitur: "Sequitur" };
 // "P M A M M" is spoken letter by letter; captions show it as written.
@@ -23,12 +24,11 @@ const show = (w) => {
   if (k === "pmamm") return "pm-AMM" + (w.match(/[?,!]$/)?.[0] ?? "");
   return DISPLAY[k] ? w.replace(/[A-Za-z]+/, DISPLAY[k]) : w;
 };
-const script = JSON.parse(readFileSync(join(ROOT, "script.json"), "utf8"));
 const dur = (f) => parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", f]).toString());
 const wordsOf = (id) => JSON.parse(readFileSync(join(ROOT, ".cache/words", `${id}.json`), "utf8"));
 
-const LOOSE = { lead: 8, dialogue: 8, narration: 10, tail: 12 };
-const TIGHT = { lead: 8, dialogue: 6, narration: 8, tail: 8 };
+const LOOSE = { lead: 8, dialogue: 8, narration: 10, tail: script.timing?.tail ?? 12 };
+const TIGHT = { lead: 8, dialogue: 6, narration: 8, tail: script.timing?.tail ?? 8 };
 
 function build(sp, trim = {}) {
   let t = 0;

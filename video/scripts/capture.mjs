@@ -170,7 +170,7 @@ CLIPS.trade = async () => {
   await press(byText("button", "B Yes"), 500);
   await press(top('input[aria-label="Stake in USDC"]'), 300);
   await js(`document.querySelector('input[aria-label="Stake in USDC"]').select()`);
-  await typeText("25", 6);
+  await typeText(process.env.STAKE || "25", 6);
   mark("trade_quote");
   await sleep(1400);
   const yBuy = await docY(byText("button", "Buy B"));

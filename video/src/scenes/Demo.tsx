@@ -97,7 +97,7 @@ export const Proof: React.FC = () => {
 const res = (w: number) => (w === 1 ? "YES" : w === 2 ? "NO" : "…");
 const tick = (s: string) => s.replace(/ at expiry$/, "").replace(" above ", " > ");
 
-/** The first day on devnet: what Sequitur brought to the pm-AMM, read from chain, plus the rounds. */
+/** Devnet so far: what Sequitur brought to the pm-AMM, read from chain, plus the rounds. */
 export const Rounds: React.FC = () => {
   const { f, rel } = useCue("rounds");
   const L = D.live;
@@ -106,14 +106,14 @@ export const Rounds: React.FC = () => {
   const stats: [number, string, React.ReactNode][] = [
     [rel("markets"), "Markets opened on the pm-AMM", <Count to={TR.markets} at={rel("markets")} dur={30} />],
     [rel("markets") + 6, "Liquidity seeded into its pools", <><Count to={TR.liquidityUsdc} at={rel("markets") + 6} dur={34} /><Unit>USDC</Unit></>],
-    [rel("pm-AMM,"), "Swaps · volume", <><Count to={TR.total.swaps} at={rel("pm-AMM,")} dur={24} /><Unit>·</Unit><Count to={TR.total.volumeUsdc} at={rel("pm-AMM,")} dur={30} /><Unit>USDC</Unit></>],
+    [rel("pm-AMM,"), "Swaps · volume (team and bots)", <><Count to={TR.total.swaps} at={rel("pm-AMM,")} dur={24} /><Unit>·</Unit><Count to={TR.total.volumeUsdc} at={rel("pm-AMM,")} dur={30} /><Unit>USDC</Unit></>],
     [rel("pm-AMM,") + 6, "Fees paid to the pm-AMM (2%)", <><Count to={TR.total.feesUsdc} at={rel("pm-AMM,") + 6} dur={30} decimals={2} /><Unit>USDC</Unit></>],
     [rel("settled"), "Live rounds · settled", <><Count to={D.totals.rounds} at={rel("settled")} dur={24} /><Unit>·</Unit><span style={{ color: C.yes }}><Count to={D.totals.roundsSettled} at={rel("settled")} dur={24} /></span></>],
-    [rel("settled") + 6, "Wallets trading, besides our bots", <Count to={TR.people.wallets} at={rel("settled") + 6} dur={20} />],
+    [rel("settled") + 6, "Escrowed through Sequitur", <><Count to={D.totals.escrowedUsdc} at={rel("settled") + 6} dur={30} /><Unit>USDC</Unit></>],
   ];
   return (
     <Fill bg={C.bg} grid="rgba(236,235,229,0.05)">
-      <In at={2} style={{ position: "absolute", left: 140, top: 96 }}><Kicker>First day on devnet · test USDC · read from chain</Kicker></In>
+      <In at={2} style={{ position: "absolute", left: 140, top: 96 }}><Kicker>On devnet so far · test USDC · read from chain</Kicker></In>
       <div style={{ position: "absolute", left: 140, top: 190, width: 820, display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 40, rowGap: 34 }}>
         {stats.map(([at, k, v], i) => (
           <In key={i} at={at - 4} style={{ borderTop: `1px solid ${C.lineStrong}`, paddingTop: 18 }}>

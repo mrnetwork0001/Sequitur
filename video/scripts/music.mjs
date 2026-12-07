@@ -14,7 +14,8 @@ mkdirSync(join(ROOT, ".cache/music"), { recursive: true });
 const timing = existsSync(join(ROOT, "src/timing.json")) ? JSON.parse(readFileSync(join(ROOT, "src/timing.json"), "utf8")) : { totalFrames: 3540 };
 const seconds = Math.ceil(timing.totalFrames / 30 + 2);
 
-const PROMPT =
+const script = JSON.parse(readFileSync(join(ROOT, "script.json"), "utf8"));
+const PROMPT = script.music ??
   "Modern minimal electronic score for a two minute product film about conditional prediction markets on Solana, about 100 BPM, thoughtful, precise and warm, no vocals. 0-24s: sparse and curious, a soft sub pulse, a ticking muted percussion like a clock, two alternating synth notes like a question, slightly unresolved. 24-28s: a short airy riser to a clean warm hit at 27s, the reveal. 28-60s: a confident pulsing arpeggio enters with a warm analog bass, glassy plucks splitting left and right, light crisp percussion, forward momentum. 60-100s: steady groove, building in layers, focused and intelligent, a little brighter. 100-125s: the arrangement opens wider, more confident. Final 10 seconds: resolves on a warm major chord with one soft final hit and a short airy tail. No vocals, no lyrics.";
 
 const ff = (a) => execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...a]);

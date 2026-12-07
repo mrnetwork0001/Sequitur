@@ -2,9 +2,7 @@
 // (two-pass, TP -1.5) -> public/audio/vo/<id>.mp3. Shared by voiceover.mjs and timing.mjs.
 import { spawnSync, execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const ROOT = join(fileURLToPath(import.meta.url), "../..");
+import { ROOT } from "./root.mjs";
 export const VO_LUFS = -16;
 const BROADCAST = new Set([]);
 

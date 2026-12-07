@@ -1,10 +1,7 @@
 // Loads the ElevenLabs key at runtime. Never log or persist it.
 // Order: process.env.ELEVENLABS_API_KEY, then /Users/mrnetwork/.config/elevenlabs/.env.
 import { readFileSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
-export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+export { ROOT } from "./root.mjs";
 const KEY_FILE = "/Users/mrnetwork/.config/elevenlabs/.env";
 
 function load() {

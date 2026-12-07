@@ -22,7 +22,7 @@ for (const d of [OUT, RAW, WORDS]) mkdirSync(d, { recursive: true });
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : { lines: {}, charsUsed: 0 };
 
 // Per-line performance direction (overrides merged over the voice settings).
-const OVERRIDES = {
+const OVERRIDES = script.overrides ?? {
   open_0: { stability: 0.55, style: 0.3, speed: 1.0 },
   turn_0: { stability: 0.55, style: 0.3, speed: 0.9 },
   close_0: { stability: 0.6, style: 0.25, speed: 0.98 },

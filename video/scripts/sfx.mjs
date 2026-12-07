@@ -1,11 +1,12 @@
 // Sound effects via ElevenLabs /v1/sound-generation. Skips files that already exist.
 //   node scripts/sfx.mjs                 all missing
 //   ONLY=stamp,impact node scripts/sfx.mjs   force regenerate some
-import { writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, post, retry } from "./env.mjs";
 
-const SFX = {
+const film = JSON.parse(readFileSync(join(ROOT, "script.json"), "utf8"));
+const SFX = film.sfx ?? {
   tick: ["Single crisp clock tick, close, dry, short", 0.5],
   whoosh: ["Soft fast airy whoosh, smooth cinematic transition, no music", 1.0],
   swoosh_up: ["Quick rising digital swoosh, bright and clean, UI transition, no music", 0.9],
