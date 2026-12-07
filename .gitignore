@@ -15,3 +15,7 @@ app/out/
 .env*.local
 .localnet-alt-keys/
 tests/fixtures/*.so
+
+# Telegram bot state (chat ids, watched wallets)
+.tg-bot-state.json*
+app/.tg-bot-state.json*
