@@ -35,6 +35,7 @@ export const DOC_GROUPS: DocGroup[] = [
     label: "Build",
     items: [
       { href: "/docs/api", title: "HTTP API", blurb: "every server route, with requests and responses" },
+      { href: "/docs/agents", title: "AI agents (MCP)", blurb: "an MCP server agents use to find and prepare trades you sign" },
       { href: "/docs/self-hosting", title: "Self-hosting and deployment", blurb: "env vars, the devnet build, bots and what bites" },
     ],
   },

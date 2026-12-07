@@ -259,6 +259,13 @@ sequenceDiagram
 - P&L is rebuilt from the wallet's own transactions (token balances before and after each one, last 400 signatures) and valued at the keeper's on-chain price snapshots (`loadWalletEvents`, `computePnl` in `app/src/lib/pnl.ts`). No server database, no sign-up.
 - Charts (lift over time with keeper fixes as markers, and portfolio P&L) use TradingView Lightweight Charts 5.3, themed to the app (`app/src/components/charts/TimeChart.tsx`, `app/src/components/PnlChart.tsx`).
 
+### AI agents (MCP)
+
+- **An MCP server at `/api/mcp`** (`app/src/lib/agent-tools.ts`, `app/src/app/api/mcp/route.ts`). Streamable HTTP, stateless, no key. Claude Code: `claude mcp add --transport http sequitur https://onsequitur.vercel.app/api/mcp`; Claude, Cursor and other clients take the same URL as a custom connector.
+- **Six read-only tools.** `list_markets`, `get_market`, `get_live_round`, `quote_trade`, `prepare_trade`, `get_positions`. They reuse the ticket's own quote, price-impact and trade-building code, so an agent sees the numbers a person would see, including the impact level and the largest stake that needs no warning.
+- **A person signs every trade.** `prepare_trade` returns `approve_url`, a link that opens the trade ticket filled in (`/markets/<id>?world=yes&side=no&amount=5`). Nothing executes until that person reviews it and signs with their own wallet; the impact guard applies as usual and `blocked` orders are refused. Given a wallet address, it also simulates the trade for that wallet and returns the unsigned transaction.
+- Docs: `/docs/agents`.
+
 ### Mobile
 
 - Under 900 px wide (`PHONE_QUERY` in `app/src/components/mobile/MobileKit.tsx`) the app shows a bottom nav: Today, Markets, Portfolio, Launch, More.
@@ -268,7 +275,7 @@ sequenceDiagram
 
 ### Docs, landing page and backdrop
 
-- **Docs** at `/docs`: 11 pages in four groups (Getting started, The product, Build, Trust), defined in `app/src/components/docs/nav.ts`: welcome, how it works, trading and the refund, price-impact guard, portfolio and P&L, share cards, launching a pair, autopilot, HTTP API, self-hosting and deployment, limits and FAQ. Numbers the docs quote are imported from the code where the code exports them (`app/src/components/docs/facts.ts`).
+- **Docs** at `/docs`: 12 pages in four groups (Getting started, The product, Build, Trust), defined in `app/src/components/docs/nav.ts`: welcome, how it works, trading and the refund, price-impact guard, portfolio and P&L, share cards, launching a pair, autopilot, HTTP API, AI agents (MCP), self-hosting and deployment, limits and FAQ. Numbers the docs quote are imported from the code where the code exports them (`app/src/components/docs/facts.ts`).
 - **Landing page** (`/`): header links Mechanism, Live pairs, Autopilot, Docs, Markets. Sections include the mechanism (`#mechanism`), interactive two-worlds sliders (`#worlds`), a payoff tree (`#payoffs`), live pairs read from the chain (`#markets`), the escrow invariant (`#escrow`), the autopilot (`#autopilot`), risks and trust (`#honest`) and a FAQ (`#faq`).
 - **Backdrop.** `SiteBackdrop` (`app/src/components/SiteBackdrop.tsx`) draws `ForkField` (`app/src/components/ForkField.tsx`) behind every page: a grid that warms under the pointer and stakes that fork into two worlds and resolve. Quieter in the app and docs.
 - **Theme.** Light and dark, toggled in the header; the theme is set before first paint (`app/src/lib/theme.ts`).
@@ -480,6 +487,7 @@ All routes live in `app/src/app/api/`, are `force-dynamic`, and have no authenti
 | `/api/oracle/condition` | GET | `{ feeds, resolver, seed, available }` for the Launch form | none | |
 | `/api/oracle/condition` | POST `{ feed, op, strike, endTs, priceBps }` | Resolver creates and seeds a Pyth Market A | none | 404 on mainnet; 503 without a resolver key or when the resolver holds less than the seed; expiry 5 minutes to 90 days out in the route (PREDICT's own limit is 30 days); `priceBps` 100 to 9900 |
 | `/api/card/[wallet]/[pair]` | GET `?theme=light&format=json&v=` | Share-card PNG (1200×630) or its JSON | in memory 30 s per wallet, pair and `v`; PNG `public, max-age=30, s-maxage=60, stale-while-revalidate=300`; JSON `public, max-age=15, s-maxage=30` | 400 bad address, 404 no trades, 502 build failure |
+| `/api/mcp` | POST (MCP JSON-RPC), GET, DELETE | MCP server for AI agents: six read-only tools over chain state, see `/docs/agents` | pair list in memory 5 s; live rounds 4 s | Stateless Streamable HTTP, JSON responses, CORS open. Tool errors come back as MCP tool errors |
 
 The full request and response contracts, with example responses, are on the docs page `/docs/api` (`app/src/app/docs/api/page.tsx`).
 
