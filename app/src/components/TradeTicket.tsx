@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { buildTrade, quoteTrade, branchMarket, impactLevel, maxCalmStake, priceImpactPp, roomUsed } from "../lib/flows";
@@ -14,18 +14,39 @@ import { Button, Row, Segmented, cx, inputClass } from "./ui";
 
 const SLIPPAGE = [50, 100, 200];
 
+/**
+ * A trade link (?world=yes&side=no&amount=10, e.g. from an AI agent's prepare_trade)
+ * opens the ticket filled in. The person still reviews it and signs.
+ * The ticket renders only in the browser, after the pair loads.
+ */
+function tradeLink(): { world?: Side; side?: Side; amount?: string } | null {
+  if (typeof window === "undefined") return null;
+  const q = new URLSearchParams(window.location.search);
+  const pick = (k: string) => (q.get(k) === "yes" || q.get(k) === "no" ? (q.get(k) as Side) : undefined);
+  const amt = q.get("amount");
+  const out = { world: pick("world"), side: pick("side"), amount: amt && parseUsdc(amt) > 0 ? amt : undefined };
+  return out.world || out.side || out.amount ? out : null;
+}
+
 export function TradeTicket({ view }: { view: PairView }) {
   const { connected } = useWallet();
   const { setVisible } = useWalletModal();
   const { usdc } = useMarketData();
   const { run, busy, publicKey, connection } = useWalletTx();
-  const [branch, setBranch] = useState<Side>("yes");
-  const [side, setSide] = useState<Side>("yes");
+  const [link] = useState(tradeLink);
+  const [branch, setBranch] = useState<Side>(link?.world ?? "yes");
+  const [side, setSide] = useState<Side>(link?.side ?? "yes");
   // Devnet demo pools are seeded from a rate-limited faucet, so start with a stake that fits them.
-  const [amountText, setAmountText] = useState(CLUSTER === "devnet" ? "10" : "100");
+  const [amountText, setAmountText] = useState(link?.amount ?? (CLUSTER === "devnet" ? "10" : "100"));
   const [slippageBps, setSlippageBps] = useState(100);
   /** Which order (world, side, size) the user confirmed a large price impact for. */
   const [ack, setAck] = useState<string | null>(null);
+  const ticketRef = useRef<HTMLElement>(null);
+
+  // Opened from a trade link: bring the filled-in ticket into view.
+  useEffect(() => {
+    if (link) ticketRef.current?.scrollIntoView({ block: "center" });
+  }, [link]);
 
   const amount = parseUsdc(amountText);
   const market = branchMarket(view, branch);
@@ -77,7 +98,7 @@ export function TradeTicket({ view }: { view: PairView }) {
           ? "Trading has closed. Waiting for the markets to be resolved."
           : `A resolved ${view.status === "a_yes" ? "YES" : "NO"}. Claims are under Your position.`;
     return (
-      <section className=" border border-line bg-panel">
+      <section id="trade" ref={ticketRef} className=" scroll-mt-20 border border-line bg-panel">
         <header className="flex h-9 items-center border-b border-line px-4">
           <h2 className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">Trade</h2>
         </header>
@@ -87,7 +108,7 @@ export function TradeTicket({ view }: { view: PairView }) {
   }
 
   return (
-    <section className=" border border-line bg-panel">
+    <section id="trade" ref={ticketRef} className=" scroll-mt-20 border border-line bg-panel">
       <header className="flex h-9 items-center border-b border-line px-4">
         <h2 className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">Trade</h2>
       </header>
