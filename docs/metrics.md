@@ -39,12 +39,12 @@ Read from devnet on 2026-12-07 at 18:04 UTC.
 
 | | Count |
 | --- | --- |
-| Pairs | 70 |
-| pm-AMM markets opened | 216 |
-| Liquidity seeded into those markets | 52,870 test USDC |
-| Swaps, team and bots | 30 (12 keeper, 18 team test wallets) |
-| Volume, team and bots | 1,629 test USDC |
-| Fees paid to the pm-AMM | 32.59 test USDC |
+| Pairs | 71 |
+| pm-AMM markets opened | 219 |
+| Liquidity seeded into those markets | 53,670 test USDC |
+| Swaps, team and bots | 32 (12 keeper, 20 team test wallets) |
+| Volume, team and bots | 1,633 test USDC |
+| Fees paid to the pm-AMM | 32.67 test USDC |
 | **Swaps from outside wallets** | **1 (1 wallet, 9.04 test USDC)** |
 
 The markets and liquidity are the resolver bot opening a live round every 30 minutes, three markets per round. They show what Sequitur brings to PREDICT, not user demand. The one-tap trial went live on 2026-12-06; the first outside wallet traded on 2026-12-07.

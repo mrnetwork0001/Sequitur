@@ -36,9 +36,21 @@ async function handle(req: Request) {
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
-export const GET = handle;
+/**
+ * Stateless means there is no session to stream to or to end, so GET (the optional
+ * server-to-client stream) and DELETE answer 405, as the spec allows. Answering GET with
+ * an idle event stream made SDK clients stall: their next POST waited behind it.
+ */
+function notAllowed() {
+  return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code: -32000, message: "Method not allowed: this server is stateless, use POST" }, id: null }), {
+    status: 405,
+    headers: { ...CORS, allow: "POST, OPTIONS", "content-type": "application/json" },
+  });
+}
+
 export const POST = handle;
-export const DELETE = handle;
+export const GET = notAllowed;
+export const DELETE = notAllowed;
 
 export function OPTIONS() {
   return new Response(null, { status: 204, headers: CORS });

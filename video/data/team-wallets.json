@@ -18,7 +18,8 @@
   "73kH2DvEneVJkaGpT9RkcBJhvxmP6wx61GLFb9YPQ7BQ": "team check of the live site after the Vercel fix, 2026-12-06",
   "FvYXhxYcsLPniYFwBGyhUgUYHWSSN5Cw1vy9eiYjqHHv": "team check of the faucet reserve on the live site, 2026-12-07",
   "HEjbKbNUFHfY1Wexcis56BqAfg3hphCjU5NsuRsuTSC3": "end-to-end test of the Telegram Mini App and Solflare relay, 2026-12-07 (two $2 trades on round #66)",
-  "CgJsuTQtvR4UpJsYnxEdcLRvQwBcTQ3KT3DHVwYjp3j3": "team phone (Solflare app), Telegram Mini App test, 2026-12-07"
+  "CgJsuTQtvR4UpJsYnxEdcLRvQwBcTQ3KT3DHVwYjp3j3": "team phone (Solflare app), Telegram Mini App test, 2026-12-07",
+  "EbJfXxwMXHcB8MDAFzubg8dkP6qvVUUPc3P2E1kNrfKs": "end-to-end audit of the live site, 2026-12-07 (one $2 buy and its close on round #71)"
  },
  "publicSince": "2026-12-06T20:26:46Z"
 }

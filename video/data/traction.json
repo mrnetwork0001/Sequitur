@@ -1,39 +1,40 @@
 {
- "readAt": "2026-12-07T18:07:46.936Z",
+ "readAt": "2026-12-07T18:38:22.602Z",
  "cluster": "devnet",
  "note": "Devnet, test USDC. Volume is the USDC leg of each swap (collateral, incl. cA world tokens, which are 1:1 USDC). Fees are the pm-AMM's 2% on that leg.",
- "pairs": 70,
- "markets": 216,
- "marketsCreatedSeen": 216,
- "liquidityDeposits": 216,
- "liquidityUsdc": 52870,
+ "pairs": 71,
+ "markets": 219,
+ "marketsCreatedSeen": 219,
+ "liquidityDeposits": 219,
+ "liquidityUsdc": 53670,
  "window": {
   "first": "2026-12-05T23:37:26.000Z",
-  "last": "2026-12-07T16:55:15.000Z"
+  "last": "2026-12-07T18:29:22.000Z"
  },
  "total": {
-  "swaps": 31,
-  "buys": 25,
-  "sells": 6,
-  "txs": 31,
-  "wallets": 13,
-  "volumeUsdc": 1638.4,
-  "feesUsdc": 32.77
+  "swaps": 33,
+  "buys": 26,
+  "sells": 7,
+  "txs": 33,
+  "wallets": 14,
+  "volumeUsdc": 1642.34,
+  "feesUsdc": 32.85
  },
  "rules": "A swap is a PREDICT swap instruction on a market linked by a Sequitur pair. It is team activity if the signer is in data/team-wallets.json or the transaction carries a sequitur: memo; every other signer is an outside wallet.",
  "memoTaggedSwaps": 12,
  "bots": {
-  "swaps": 30,
-  "buys": 24,
-  "sells": 6,
-  "txs": 30,
-  "wallets": 12,
-  "volumeUsdc": 1629.36,
-  "feesUsdc": 32.59,
+  "swaps": 32,
+  "buys": 25,
+  "sells": 7,
+  "txs": 32,
+  "wallets": 13,
+  "volumeUsdc": 1633.3,
+  "feesUsdc": 32.67,
   "byBot": {
    "keeper": 12
   },
   "teamTestSwaps": {
+   "EbJfXxwMXHcB8MDAFzubg8dkP6qvVUUPc3P2E1kNrfKs": 2,
    "CgJsuTQtvR4UpJsYnxEdcLRvQwBcTQ3KT3DHVwYjp3j3": 2,
    "HEjbKbNUFHfY1Wexcis56BqAfg3hphCjU5NsuRsuTSC3": 2,
    "FvYXhxYcsLPniYFwBGyhUgUYHWSSN5Cw1vy9eiYjqHHv": 1,
