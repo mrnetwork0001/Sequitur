@@ -1,0 +1,54 @@
+{
+ "readAt": "2026-12-06T22:17:17.181Z",
+ "cluster": "devnet",
+ "note": "Devnet, test USDC. Volume is the USDC leg of each swap (collateral, incl. cA world tokens, which are 1:1 USDC). Fees are the pm-AMM's 2% on that leg.",
+ "pairs": 29,
+ "markets": 93,
+ "marketsCreatedSeen": 93,
+ "liquidityDeposits": 93,
+ "liquidityUsdc": 20070,
+ "window": {
+  "first": "2026-12-05T23:37:26.000Z",
+  "last": "2026-12-06T20:33:54.000Z"
+ },
+ "total": {
+  "swaps": 25,
+  "buys": 19,
+  "sells": 6,
+  "txs": 25,
+  "wallets": 9,
+  "volumeUsdc": 1585.36,
+  "feesUsdc": 31.71
+ },
+ "bots": {
+  "swaps": 12,
+  "buys": 7,
+  "sells": 5,
+  "txs": 12,
+  "wallets": 1,
+  "volumeUsdc": 149.07,
+  "feesUsdc": 2.98,
+  "byBot": {
+   "keeper": 12
+  }
+ },
+ "people": {
+  "swaps": 13,
+  "buys": 12,
+  "sells": 1,
+  "txs": 13,
+  "wallets": 8,
+  "volumeUsdc": 1436.29,
+  "feesUsdc": 28.73,
+  "perWallet": {
+   "73kH2DvEneVJkaGpT9RkcBJhvxmP6wx61GLFb9YPQ7BQ": 1,
+   "HohxS59q7fbX71eFResf81ARUZVPncUCPS8qL51YQcK": 1,
+   "3EnndvycPp1ybciVemdyfQoHdDzwGJrQ6uqvdNj9kiiB": 3,
+   "4LZ8LsDREQYwWErDFNb4pV2LmXNwemnEpmFZMdeLxhLu": 1,
+   "EFA7KAMWkkYPMSYWtUuaHnCxqDHMnvscggswAq1mvH7y": 1,
+   "727YVikXFpPRwAXEtztApDEmptiDVrnQitQCa26M2Pfc": 2,
+   "4AqYsBw8XevSCWdzFFZQwrJBB5fSnSPjftHowF6AGyF2": 3,
+   "Aar4Z5vxNTPUsDUyYXbnXXxxusHJc6B5LXJFvtsQasxz": 1
+  }
+ }
+}

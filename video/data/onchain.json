@@ -1,0 +1,215 @@
+{
+ "readAt": "2026-12-06T22:16:21.046Z",
+ "cluster": "devnet",
+ "site": "https://onsequitur.vercel.app",
+ "programId": "7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp",
+ "predictId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+ "totals": {
+  "pairs": 29,
+  "rounds": 23,
+  "roundsSettled": 22,
+  "settled": 23,
+  "escrowedUsdc": 7548
+ },
+ "pair5": {
+  "id": 5,
+  "a": "SOL/USD above $56 at expiry",
+  "b": "BTC/USD above $42,650 at expiry",
+  "category": "Crypto",
+  "status": "a_yes",
+  "pA": 1,
+  "pBA": 1,
+  "pBNA": 1,
+  "pB": 1,
+  "lift": 0,
+  "implied": 1,
+  "escrowedUsdc": 560,
+  "depthUsdc": 0,
+  "endA": 1796515015,
+  "aResolved": true,
+  "aWon": 1,
+  "keeperGapBefore": 33.28,
+  "keeperGapMid": 21.03,
+  "keeperGapAfter": 0,
+  "keeperTx": [
+   "XBiCSfYtcF3NYH3WwA4hN2APGrBkaVXeJ3cQQf2Fdta5ZPU459nhd9m1LRkbVp2NiUQuZ6Da3B8p6wAJTteKy1n",
+   "5UiwaoiJhQ5rjK4ZHY6CtSJYc22Zq9xA3zpE1HV7abn3ZhCyoDppMvEnvJybPwxQRXANYm5WyUTWU2aPPagneS6i"
+  ],
+  "resolveATx": "2n51M2wfuDFqRjo1fdzqPH2wXK8BrNksWeqY9yQBDei95UThfXijVao1D44CLqXPwBNUsgAL4CuTz1jNfr1euLtV",
+  "pythSol": 56.535919,
+  "pythBtc": 42983.915663,
+  "created": "2026-12-05T23:36:57Z",
+  "settledA": "2026-12-05T23:57:08Z",
+  "settledB": "2026-12-06T00:01:37Z"
+ },
+ "feature": {
+  "id": 6,
+  "a": "ETH/USD above $1,360 at expiry",
+  "b": "SOL/USD above $58.5 at expiry",
+  "category": "Crypto",
+  "status": "open",
+  "pA": 0.36000000000001137,
+  "pBA": 0.9318062052637762,
+  "pBNA": 0.2326617818369977,
+  "pB": 0.4760011070761668,
+  "lift": 0.6991444234267785,
+  "implied": 0.4843537742706459,
+  "escrowedUsdc": 168,
+  "depthUsdc": 18.503540025661184,
+  "endA": 1796773015,
+  "aResolved": false,
+  "aWon": 0
+ },
+ "live": {
+  "pairId": 29,
+  "a": {
+   "feed": "SOL/USD",
+   "op": ">",
+   "strike": 61.46,
+   "title": "SOL/USD above $61.46 at expiry"
+  },
+  "b": {
+   "feed": "BTC/USD",
+   "op": ">",
+   "strike": 46366,
+   "title": "BTC/USD above $46,366 at expiry"
+  },
+  "startTs": 1796594811,
+  "endA": 1796596611,
+  "endB": 1796596671,
+  "pA": 0.5000000010000096,
+  "pBA": 0.5999999999999881,
+  "pBNA": 0.4000000000000109,
+  "phase": "open",
+  "aWon": 0,
+  "bWon": 0,
+  "depth": 179
+ },
+ "recent": [
+  {
+   "pairId": 28,
+   "a": {
+    "feed": "ETH/USD",
+    "op": ">",
+    "strike": 1445,
+    "title": "ETH/USD above $1,445 at expiry"
+   },
+   "b": {
+    "feed": "SOL/USD",
+    "op": ">",
+    "strike": 61.8,
+    "title": "SOL/USD above $61.8 at expiry"
+   },
+   "startTs": 1796593086,
+   "endA": 1796594886,
+   "endB": 1796594946,
+   "pA": 0,
+   "pBA": 0,
+   "pBNA": 0,
+   "phase": "settled",
+   "aWon": 2,
+   "bWon": 2,
+   "depth": 0
+  },
+  {
+   "pairId": 27,
+   "a": {
+    "feed": "BTC/USD",
+    "op": ">",
+    "strike": 46520,
+    "title": "BTC/USD above $46,520 at expiry"
+   },
+   "b": {
+    "feed": "ETH/USD",
+    "op": ">",
+    "strike": 1444,
+    "title": "ETH/USD above $1,444 at expiry"
+   },
+   "startTs": 1796591361,
+   "endA": 1796593161,
+   "endB": 1796593221,
+   "pA": 1,
+   "pBA": 0,
+   "pBNA": 0,
+   "phase": "settled",
+   "aWon": 1,
+   "bWon": 2,
+   "depth": 0
+  },
+  {
+   "pairId": 26,
+   "a": {
+    "feed": "ETH/USD",
+    "op": ">",
+    "strike": 1452,
+    "title": "ETH/USD above $1,452 at expiry"
+   },
+   "b": {
+    "feed": "SOL/USD",
+    "op": ">",
+    "strike": 62.21,
+    "title": "SOL/USD above $62.21 at expiry"
+   },
+   "startTs": 1796589617,
+   "endA": 1796591417,
+   "endB": 1796591477,
+   "pA": 0,
+   "pBA": 0,
+   "pBNA": 0,
+   "phase": "settled",
+   "aWon": 2,
+   "bWon": 2,
+   "depth": 0
+  },
+  {
+   "pairId": 25,
+   "a": {
+    "feed": "BTC/USD",
+    "op": ">",
+    "strike": 46723,
+    "title": "BTC/USD above $46,723 at expiry"
+   },
+   "b": {
+    "feed": "ETH/USD",
+    "op": ">",
+    "strike": 1452,
+    "title": "ETH/USD above $1,452 at expiry"
+   },
+   "startTs": 1796587885,
+   "endA": 1796589685,
+   "endB": 1796589745,
+   "pA": 1,
+   "pBA": 1,
+   "pBNA": 1,
+   "phase": "settled",
+   "aWon": 1,
+   "bWon": 1,
+   "depth": 0
+  },
+  {
+   "pairId": 24,
+   "a": {
+    "feed": "SOL/USD",
+    "op": ">",
+    "strike": 61.67,
+    "title": "SOL/USD above $61.67 at expiry"
+   },
+   "b": {
+    "feed": "BTC/USD",
+    "op": ">",
+    "strike": 46094,
+    "title": "BTC/USD above $46,094 at expiry"
+   },
+   "startTs": 1796586152,
+   "endA": 1796587952,
+   "endB": 1796588012,
+   "pA": 1,
+   "pBA": 1,
+   "pBNA": 1,
+   "phase": "settled",
+   "aWon": 1,
+   "bWon": 1,
+   "depth": 0
+  }
+ ]
+}

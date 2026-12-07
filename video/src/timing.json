@@ -1,0 +1,2328 @@
+{
+ "fps": 30,
+ "totalFrames": 5020,
+ "bpm": 100,
+ "beats": [
+  1,
+  19,
+  37,
+  55,
+  73,
+  91,
+  109,
+  127,
+  145,
+  163,
+  181,
+  199,
+  217,
+  235,
+  253,
+  271,
+  289,
+  307,
+  325,
+  343,
+  361,
+  379,
+  397,
+  415,
+  433,
+  451,
+  469,
+  487,
+  505,
+  523,
+  541,
+  559,
+  577,
+  595,
+  613,
+  631,
+  649,
+  667,
+  685,
+  703,
+  721,
+  739,
+  757,
+  775,
+  793,
+  811,
+  829,
+  847,
+  865,
+  883,
+  901,
+  919,
+  937,
+  955,
+  973,
+  991,
+  1009,
+  1027,
+  1045,
+  1063,
+  1081,
+  1099,
+  1117,
+  1135,
+  1153,
+  1171,
+  1189,
+  1207,
+  1225,
+  1243,
+  1261,
+  1279,
+  1297,
+  1315,
+  1333,
+  1351,
+  1369,
+  1387,
+  1405,
+  1423,
+  1441,
+  1459,
+  1477,
+  1495,
+  1513,
+  1531,
+  1549,
+  1567,
+  1585,
+  1603,
+  1621,
+  1639,
+  1657,
+  1675,
+  1693,
+  1711,
+  1729,
+  1747,
+  1765,
+  1783,
+  1801,
+  1819,
+  1837,
+  1855,
+  1873,
+  1891,
+  1909,
+  1927,
+  1945,
+  1963,
+  1981,
+  1999,
+  2017,
+  2035,
+  2053,
+  2071,
+  2089,
+  2107,
+  2125,
+  2143,
+  2161,
+  2179,
+  2197,
+  2215,
+  2233,
+  2251,
+  2269,
+  2287,
+  2305,
+  2323,
+  2341,
+  2359,
+  2377,
+  2395,
+  2413,
+  2431,
+  2449,
+  2467,
+  2485,
+  2503,
+  2521,
+  2539,
+  2557,
+  2575,
+  2593,
+  2611,
+  2629,
+  2647,
+  2665,
+  2683,
+  2701,
+  2719,
+  2737,
+  2755,
+  2773,
+  2791,
+  2809,
+  2827,
+  2845,
+  2863,
+  2881,
+  2899,
+  2917,
+  2935,
+  2953,
+  2971,
+  2989,
+  3007,
+  3025,
+  3043,
+  3061,
+  3079,
+  3097,
+  3115,
+  3133,
+  3151,
+  3169,
+  3187,
+  3205,
+  3223,
+  3241,
+  3259,
+  3277,
+  3295,
+  3313,
+  3331,
+  3349,
+  3367,
+  3385,
+  3403,
+  3421,
+  3439,
+  3457,
+  3475,
+  3493,
+  3511,
+  3529,
+  3547,
+  3565,
+  3583,
+  3601,
+  3619,
+  3637,
+  3655,
+  3673,
+  3691,
+  3709,
+  3727,
+  3745,
+  3763,
+  3781,
+  3799,
+  3817,
+  3835,
+  3853,
+  3871,
+  3889,
+  3907,
+  3925,
+  3943,
+  3961,
+  3979,
+  3997,
+  4015,
+  4033,
+  4051,
+  4069,
+  4087,
+  4105,
+  4123,
+  4141,
+  4159,
+  4177,
+  4195,
+  4213,
+  4231,
+  4249,
+  4267,
+  4285,
+  4303,
+  4321,
+  4339,
+  4357,
+  4375,
+  4393,
+  4411,
+  4429,
+  4447,
+  4465,
+  4483,
+  4501,
+  4519,
+  4537,
+  4555,
+  4573,
+  4591,
+  4609,
+  4627,
+  4645,
+  4663,
+  4681,
+  4699,
+  4717,
+  4735,
+  4753,
+  4771,
+  4789,
+  4807,
+  4825,
+  4843,
+  4861,
+  4879,
+  4897,
+  4915,
+  4933,
+  4951,
+  4969,
+  4987,
+  5005
+ ],
+ "music": {
+  "file": "audio/music.mp3",
+  "source": "elevenlabs-music"
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "from": 0,
+   "durationInFrames": 279,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "If the Fed cuts rates, does the S&P close higher? The questions people care about are conditional.",
+     "file": "audio/vo/open_0.mp3",
+     "startFrame": 8,
+     "durationFrames": 255,
+     "words": [
+      {
+       "word": "If",
+       "start": 8,
+       "end": 14
+      },
+      {
+       "word": "the",
+       "start": 15,
+       "end": 17
+      },
+      {
+       "word": "Fed",
+       "start": 20,
+       "end": 28
+      },
+      {
+       "word": "cuts",
+       "start": 30,
+       "end": 39
+      },
+      {
+       "word": "rates,",
+       "start": 43,
+       "end": 62
+      },
+      {
+       "word": "does",
+       "start": 80,
+       "end": 85
+      },
+      {
+       "word": "the",
+       "start": 86,
+       "end": 90
+      },
+      {
+       "word": "S",
+       "start": 92,
+       "end": 99
+      },
+      {
+       "word": "and",
+       "start": 104,
+       "end": 108
+      },
+      {
+       "word": "P",
+       "start": 112,
+       "end": 115
+      },
+      {
+       "word": "close",
+       "start": 121,
+       "end": 131
+      },
+      {
+       "word": "higher?",
+       "start": 133,
+       "end": 148
+      },
+      {
+       "word": "The",
+       "start": 164,
+       "end": 168
+      },
+      {
+       "word": "questions",
+       "start": 170,
+       "end": 185
+      },
+      {
+       "word": "people",
+       "start": 186,
+       "end": 196
+      },
+      {
+       "word": "care",
+       "start": 197,
+       "end": 206
+      },
+      {
+       "word": "about",
+       "start": 207,
+       "end": 219
+      },
+      {
+       "word": "are",
+       "start": 225,
+       "end": 231
+      },
+      {
+       "word": "conditional.",
+       "start": 232,
+       "end": 263
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "from": 279,
+   "durationInFrames": 356,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "But a prediction market prices one event at a time. A market on B blends every world: the one where A happens, and the one where it doesn't.",
+     "file": "audio/vo/problem_0.mp3",
+     "startFrame": 287,
+     "durationFrames": 336,
+     "words": [
+      {
+       "word": "But",
+       "start": 287,
+       "end": 295
+      },
+      {
+       "word": "a",
+       "start": 296,
+       "end": 297
+      },
+      {
+       "word": "prediction",
+       "start": 300,
+       "end": 318
+      },
+      {
+       "word": "market",
+       "start": 320,
+       "end": 333
+      },
+      {
+       "word": "prices",
+       "start": 336,
+       "end": 352
+      },
+      {
+       "word": "one",
+       "start": 359,
+       "end": 366
+      },
+      {
+       "word": "event",
+       "start": 367,
+       "end": 377
+      },
+      {
+       "word": "at",
+       "start": 379,
+       "end": 383
+      },
+      {
+       "word": "a",
+       "start": 384,
+       "end": 385
+      },
+      {
+       "word": "time.",
+       "start": 387,
+       "end": 400
+      },
+      {
+       "word": "A",
+       "start": 418,
+       "end": 420
+      },
+      {
+       "word": "market",
+       "start": 423,
+       "end": 433
+      },
+      {
+       "word": "on",
+       "start": 435,
+       "end": 438
+      },
+      {
+       "word": "B",
+       "start": 441,
+       "end": 444
+      },
+      {
+       "word": "blends",
+       "start": 454,
+       "end": 467
+      },
+      {
+       "word": "every",
+       "start": 472,
+       "end": 481
+      },
+      {
+       "word": "world:",
+       "start": 483,
+       "end": 497
+      },
+      {
+       "word": "the",
+       "start": 510,
+       "end": 513
+      },
+      {
+       "word": "one",
+       "start": 515,
+       "end": 520
+      },
+      {
+       "word": "where",
+       "start": 521,
+       "end": 527
+      },
+      {
+       "word": "A",
+       "start": 528,
+       "end": 532
+      },
+      {
+       "word": "happens,",
+       "start": 536,
+       "end": 559
+      },
+      {
+       "word": "and",
+       "start": 565,
+       "end": 570
+      },
+      {
+       "word": "the",
+       "start": 571,
+       "end": 573
+      },
+      {
+       "word": "one",
+       "start": 575,
+       "end": 581
+      },
+      {
+       "word": "where",
+       "start": 585,
+       "end": 592
+      },
+      {
+       "word": "it",
+       "start": 594,
+       "end": 596
+      },
+      {
+       "word": "doesn't.",
+       "start": 598,
+       "end": 623
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pain",
+   "from": 635,
+   "durationInFrames": 240,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "So you pay for a world you don't believe in. And if A never happens, your money is still on the line.",
+     "file": "audio/vo/pain_0.mp3",
+     "startFrame": 643,
+     "durationFrames": 205,
+     "words": [
+      {
+       "word": "So",
+       "start": 643,
+       "end": 648
+      },
+      {
+       "word": "you",
+       "start": 649,
+       "end": 651
+      },
+      {
+       "word": "pay",
+       "start": 653,
+       "end": 658
+      },
+      {
+       "word": "for",
+       "start": 659,
+       "end": 664
+      },
+      {
+       "word": "a",
+       "start": 665,
+       "end": 666
+      },
+      {
+       "word": "world",
+       "start": 667,
+       "end": 673
+      },
+      {
+       "word": "you",
+       "start": 675,
+       "end": 677
+      },
+      {
+       "word": "don't",
+       "start": 678,
+       "end": 683
+      },
+      {
+       "word": "believe",
+       "start": 684,
+       "end": 696
+      },
+      {
+       "word": "in.",
+       "start": 697,
+       "end": 707
+      },
+      {
+       "word": "And",
+       "start": 720,
+       "end": 724
+      },
+      {
+       "word": "if",
+       "start": 725,
+       "end": 728
+      },
+      {
+       "word": "A",
+       "start": 731,
+       "end": 736
+      },
+      {
+       "word": "never",
+       "start": 740,
+       "end": 747
+      },
+      {
+       "word": "happens,",
+       "start": 749,
+       "end": 773
+      },
+      {
+       "word": "your",
+       "start": 779,
+       "end": 784
+      },
+      {
+       "word": "money",
+       "start": 786,
+       "end": 796
+      },
+      {
+       "word": "is",
+       "start": 799,
+       "end": 804
+      },
+      {
+       "word": "still",
+       "start": 805,
+       "end": 815
+      },
+      {
+       "word": "on",
+       "start": 819,
+       "end": 823
+      },
+      {
+       "word": "the",
+       "start": 824,
+       "end": 826
+      },
+      {
+       "word": "line.",
+       "start": 828,
+       "end": 848
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "from": 875,
+   "durationInFrames": 127,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Sequitur. Trade what follows.",
+     "file": "audio/vo/turn_0.mp3",
+     "startFrame": 883,
+     "durationFrames": 90,
+     "words": [
+      {
+       "word": "Sequitur.",
+       "start": 883,
+       "end": 913
+      },
+      {
+       "word": "Trade",
+       "start": 923,
+       "end": 933
+      },
+      {
+       "word": "what",
+       "start": 933,
+       "end": 938
+      },
+      {
+       "word": "follows.",
+       "start": 940,
+       "end": 972
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "from": 1002,
+   "durationInFrames": 363,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "It runs on Solana, on top of the PREDICT pm-AMM, a market maker built for prediction markets. Sequitur adds the condition.",
+     "file": "audio/vo/stack_0.mp3",
+     "startFrame": 1010,
+     "durationFrames": 343,
+     "words": [
+      {
+       "word": "It",
+       "start": 1010,
+       "end": 1016
+      },
+      {
+       "word": "runs",
+       "start": 1019,
+       "end": 1030
+      },
+      {
+       "word": "on",
+       "start": 1034,
+       "end": 1039
+      },
+      {
+       "word": "Solana,",
+       "start": 1041,
+       "end": 1060
+      },
+      {
+       "word": "on",
+       "start": 1064,
+       "end": 1069
+      },
+      {
+       "word": "top",
+       "start": 1072,
+       "end": 1084
+      },
+      {
+       "word": "of",
+       "start": 1089,
+       "end": 1093
+      },
+      {
+       "word": "the",
+       "start": 1095,
+       "end": 1097
+      },
+      {
+       "word": "PREDICT",
+       "start": 1099,
+       "end": 1114
+      },
+      {
+       "word": "pm-AMM,",
+       "start": 1117,
+       "end": 1158
+      },
+      {
+       "word": "a",
+       "start": 1170,
+       "end": 1172
+      },
+      {
+       "word": "market",
+       "start": 1175,
+       "end": 1185
+      },
+      {
+       "word": "maker",
+       "start": 1187,
+       "end": 1198
+      },
+      {
+       "word": "built",
+       "start": 1204,
+       "end": 1215
+      },
+      {
+       "word": "for",
+       "start": 1219,
+       "end": 1224
+      },
+      {
+       "word": "prediction",
+       "start": 1227,
+       "end": 1245
+      },
+      {
+       "word": "markets.",
+       "start": 1247,
+       "end": 1269
+      },
+      {
+       "word": "Sequitur",
+       "start": 1280,
+       "end": 1300
+      },
+      {
+       "word": "adds",
+       "start": 1305,
+       "end": 1317
+      },
+      {
+       "word": "the",
+       "start": 1322,
+       "end": 1325
+      },
+      {
+       "word": "condition.",
+       "start": 1327,
+       "end": 1353
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "from": 1365,
+   "durationInFrames": 310,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Sequitur splits one USDC into two world tokens. One pays out if A happens. The other, if it doesn't.",
+     "file": "audio/vo/split_0.mp3",
+     "startFrame": 1373,
+     "durationFrames": 290,
+     "words": [
+      {
+       "word": "Sequitur",
+       "start": 1373,
+       "end": 1394
+      },
+      {
+       "word": "splits",
+       "start": 1397,
+       "end": 1411
+      },
+      {
+       "word": "one",
+       "start": 1413,
+       "end": 1420
+      },
+      {
+       "word": "USDC",
+       "start": 1421,
+       "end": 1437
+      },
+      {
+       "word": "into",
+       "start": 1447,
+       "end": 1455
+      },
+      {
+       "word": "two",
+       "start": 1458,
+       "end": 1468
+      },
+      {
+       "word": "world",
+       "start": 1472,
+       "end": 1483
+      },
+      {
+       "word": "tokens.",
+       "start": 1485,
+       "end": 1508
+      },
+      {
+       "word": "One",
+       "start": 1521,
+       "end": 1528
+      },
+      {
+       "word": "pays",
+       "start": 1530,
+       "end": 1538
+      },
+      {
+       "word": "out",
+       "start": 1540,
+       "end": 1548
+      },
+      {
+       "word": "if",
+       "start": 1553,
+       "end": 1559
+      },
+      {
+       "word": "A",
+       "start": 1562,
+       "end": 1566
+      },
+      {
+       "word": "happens.",
+       "start": 1569,
+       "end": 1590
+      },
+      {
+       "word": "The",
+       "start": 1601,
+       "end": 1606
+      },
+      {
+       "word": "other,",
+       "start": 1608,
+       "end": 1622
+      },
+      {
+       "word": "if",
+       "start": 1629,
+       "end": 1633
+      },
+      {
+       "word": "it",
+       "start": 1635,
+       "end": 1637
+      },
+      {
+       "word": "doesn't.",
+       "start": 1639,
+       "end": 1663
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worlds",
+   "from": 1675,
+   "durationInFrames": 253,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Each token backs its own market for B. Two live prices for one event, one in each world.",
+     "file": "audio/vo/worlds_0.mp3",
+     "startFrame": 1683,
+     "durationFrames": 233,
+     "words": [
+      {
+       "word": "Each",
+       "start": 1683,
+       "end": 1691
+      },
+      {
+       "word": "token",
+       "start": 1693,
+       "end": 1707
+      },
+      {
+       "word": "backs",
+       "start": 1714,
+       "end": 1727
+      },
+      {
+       "word": "its",
+       "start": 1729,
+       "end": 1735
+      },
+      {
+       "word": "own",
+       "start": 1738,
+       "end": 1743
+      },
+      {
+       "word": "market",
+       "start": 1745,
+       "end": 1758
+      },
+      {
+       "word": "for",
+       "start": 1760,
+       "end": 1765
+      },
+      {
+       "word": "B.",
+       "start": 1767,
+       "end": 1777
+      },
+      {
+       "word": "Two",
+       "start": 1787,
+       "end": 1794
+      },
+      {
+       "word": "live",
+       "start": 1797,
+       "end": 1804
+      },
+      {
+       "word": "prices",
+       "start": 1805,
+       "end": 1821
+      },
+      {
+       "word": "for",
+       "start": 1824,
+       "end": 1829
+      },
+      {
+       "word": "one",
+       "start": 1832,
+       "end": 1837
+      },
+      {
+       "word": "event,",
+       "start": 1838,
+       "end": 1854
+      },
+      {
+       "word": "one",
+       "start": 1866,
+       "end": 1876
+      },
+      {
+       "word": "in",
+       "start": 1878,
+       "end": 1883
+      },
+      {
+       "word": "each",
+       "start": 1885,
+       "end": 1892
+      },
+      {
+       "word": "world.",
+       "start": 1894,
+       "end": 1916
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lift",
+   "from": 1928,
+   "durationInFrames": 276,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "The gap between them is the lift: how much the market thinks A moves B. On pair six, seventy points.",
+     "file": "audio/vo/lift_0.mp3",
+     "startFrame": 1936,
+     "durationFrames": 248,
+     "words": [
+      {
+       "word": "The",
+       "start": 1936,
+       "end": 1941
+      },
+      {
+       "word": "gap",
+       "start": 1943,
+       "end": 1949
+      },
+      {
+       "word": "between",
+       "start": 1950,
+       "end": 1959
+      },
+      {
+       "word": "them",
+       "start": 1961,
+       "end": 1966
+      },
+      {
+       "word": "is",
+       "start": 1973,
+       "end": 1977
+      },
+      {
+       "word": "the",
+       "start": 1979,
+       "end": 1982
+      },
+      {
+       "word": "lift:",
+       "start": 1984,
+       "end": 1999
+      },
+      {
+       "word": "how",
+       "start": 2009,
+       "end": 2014
+      },
+      {
+       "word": "much",
+       "start": 2015,
+       "end": 2020
+      },
+      {
+       "word": "the",
+       "start": 2021,
+       "end": 2023
+      },
+      {
+       "word": "market",
+       "start": 2024,
+       "end": 2035
+      },
+      {
+       "word": "thinks",
+       "start": 2037,
+       "end": 2049
+      },
+      {
+       "word": "A",
+       "start": 2059,
+       "end": 2065
+      },
+      {
+       "word": "moves",
+       "start": 2070,
+       "end": 2081
+      },
+      {
+       "word": "B.",
+       "start": 2084,
+       "end": 2097
+      },
+      {
+       "word": "On",
+       "start": 2107,
+       "end": 2112
+      },
+      {
+       "word": "pair",
+       "start": 2115,
+       "end": 2122
+      },
+      {
+       "word": "six,",
+       "start": 2125,
+       "end": 2142
+      },
+      {
+       "word": "seventy",
+       "start": 2147,
+       "end": 2159
+      },
+      {
+       "word": "points.",
+       "start": 2161,
+       "end": 2184
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pmamm",
+   "from": 2204,
+   "durationInFrames": 587,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Why the pm-AMM? Worlds mean many thin markets. An order book needs a market maker in every one, and a parimutuel pool shows no price until it closes. The pm-AMM always quotes, and it is built for exactly this: will a price end above a line?",
+     "file": "audio/vo/pmamm_0.mp3",
+     "startFrame": 2212,
+     "durationFrames": 568,
+     "words": [
+      {
+       "word": "Why",
+       "start": 2212,
+       "end": 2220
+      },
+      {
+       "word": "the",
+       "start": 2222,
+       "end": 2225
+      },
+      {
+       "word": "pm-AMM?",
+       "start": 2228,
+       "end": 2271
+      },
+      {
+       "word": "Worlds",
+       "start": 2277,
+       "end": 2289
+      },
+      {
+       "word": "mean",
+       "start": 2291,
+       "end": 2297
+      },
+      {
+       "word": "many",
+       "start": 2300,
+       "end": 2307
+      },
+      {
+       "word": "thin",
+       "start": 2309,
+       "end": 2314
+      },
+      {
+       "word": "markets.",
+       "start": 2316,
+       "end": 2337
+      },
+      {
+       "word": "An",
+       "start": 2345,
+       "end": 2349
+      },
+      {
+       "word": "order",
+       "start": 2352,
+       "end": 2360
+      },
+      {
+       "word": "book",
+       "start": 2362,
+       "end": 2368
+      },
+      {
+       "word": "needs",
+       "start": 2370,
+       "end": 2377
+      },
+      {
+       "word": "a",
+       "start": 2378,
+       "end": 2379
+      },
+      {
+       "word": "market",
+       "start": 2381,
+       "end": 2391
+      },
+      {
+       "word": "maker",
+       "start": 2393,
+       "end": 2405
+      },
+      {
+       "word": "in",
+       "start": 2408,
+       "end": 2411
+      },
+      {
+       "word": "every",
+       "start": 2414,
+       "end": 2423
+      },
+      {
+       "word": "one,",
+       "start": 2425,
+       "end": 2434
+      },
+      {
+       "word": "and",
+       "start": 2442,
+       "end": 2446
+      },
+      {
+       "word": "a",
+       "start": 2448,
+       "end": 2449
+      },
+      {
+       "word": "parimutuel",
+       "start": 2451,
+       "end": 2469
+      },
+      {
+       "word": "pool",
+       "start": 2471,
+       "end": 2482
+      },
+      {
+       "word": "shows",
+       "start": 2485,
+       "end": 2494
+      },
+      {
+       "word": "no",
+       "start": 2497,
+       "end": 2501
+      },
+      {
+       "word": "price",
+       "start": 2504,
+       "end": 2520
+      },
+      {
+       "word": "until",
+       "start": 2521,
+       "end": 2530
+      },
+      {
+       "word": "it",
+       "start": 2532,
+       "end": 2534
+      },
+      {
+       "word": "closes.",
+       "start": 2536,
+       "end": 2558
+      },
+      {
+       "word": "The",
+       "start": 2567,
+       "end": 2570
+      },
+      {
+       "word": "pm-AMM",
+       "start": 2572,
+       "end": 2604
+      },
+      {
+       "word": "always",
+       "start": 2605,
+       "end": 2616
+      },
+      {
+       "word": "quotes,",
+       "start": 2618,
+       "end": 2637
+      },
+      {
+       "word": "and",
+       "start": 2644,
+       "end": 2648
+      },
+      {
+       "word": "it",
+       "start": 2649,
+       "end": 2652
+      },
+      {
+       "word": "is",
+       "start": 2653,
+       "end": 2656
+      },
+      {
+       "word": "built",
+       "start": 2658,
+       "end": 2666
+      },
+      {
+       "word": "for",
+       "start": 2668,
+       "end": 2672
+      },
+      {
+       "word": "exactly",
+       "start": 2674,
+       "end": 2687
+      },
+      {
+       "word": "this:",
+       "start": 2689,
+       "end": 2703
+      },
+      {
+       "word": "will",
+       "start": 2711,
+       "end": 2717
+      },
+      {
+       "word": "a",
+       "start": 2718,
+       "end": 2719
+      },
+      {
+       "word": "price",
+       "start": 2721,
+       "end": 2732
+      },
+      {
+       "word": "end",
+       "start": 2735,
+       "end": 2744
+      },
+      {
+       "word": "above",
+       "start": 2747,
+       "end": 2758
+      },
+      {
+       "word": "a",
+       "start": 2759,
+       "end": 2760
+      },
+      {
+       "word": "line?",
+       "start": 2761,
+       "end": 2779
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "refund",
+   "from": 2791,
+   "durationInFrames": 364,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Trade B in the world where A happens, and keep the other token. If A doesn't happen, it redeems one to one. Your stake comes back in full.",
+     "file": "audio/vo/refund_0.mp3",
+     "startFrame": 2799,
+     "durationFrames": 336,
+     "words": [
+      {
+       "word": "Trade",
+       "start": 2799,
+       "end": 2808
+      },
+      {
+       "word": "B",
+       "start": 2809,
+       "end": 2811
+      },
+      {
+       "word": "in",
+       "start": 2816,
+       "end": 2819
+      },
+      {
+       "word": "the",
+       "start": 2820,
+       "end": 2823
+      },
+      {
+       "word": "world",
+       "start": 2824,
+       "end": 2835
+      },
+      {
+       "word": "where",
+       "start": 2838,
+       "end": 2846
+      },
+      {
+       "word": "A",
+       "start": 2848,
+       "end": 2854
+      },
+      {
+       "word": "happens,",
+       "start": 2860,
+       "end": 2882
+      },
+      {
+       "word": "and",
+       "start": 2889,
+       "end": 2894
+      },
+      {
+       "word": "keep",
+       "start": 2896,
+       "end": 2903
+      },
+      {
+       "word": "the",
+       "start": 2905,
+       "end": 2908
+      },
+      {
+       "word": "other",
+       "start": 2910,
+       "end": 2917
+      },
+      {
+       "word": "token.",
+       "start": 2920,
+       "end": 2938
+      },
+      {
+       "word": "If",
+       "start": 2949,
+       "end": 2954
+      },
+      {
+       "word": "A",
+       "start": 2957,
+       "end": 2961
+      },
+      {
+       "word": "doesn't",
+       "start": 2964,
+       "end": 2973
+      },
+      {
+       "word": "happen,",
+       "start": 2975,
+       "end": 2991
+      },
+      {
+       "word": "it",
+       "start": 2999,
+       "end": 3003
+      },
+      {
+       "word": "redeems",
+       "start": 3005,
+       "end": 3018
+      },
+      {
+       "word": "one",
+       "start": 3022,
+       "end": 3032
+      },
+      {
+       "word": "to",
+       "start": 3035,
+       "end": 3039
+      },
+      {
+       "word": "one.",
+       "start": 3043,
+       "end": 3053
+      },
+      {
+       "word": "Your",
+       "start": 3066,
+       "end": 3071
+      },
+      {
+       "word": "stake",
+       "start": 3073,
+       "end": 3085
+      },
+      {
+       "word": "comes",
+       "start": 3087,
+       "end": 3095
+      },
+      {
+       "word": "back",
+       "start": 3097,
+       "end": 3103
+      },
+      {
+       "word": "in",
+       "start": 3106,
+       "end": 3110
+      },
+      {
+       "word": "full.",
+       "start": 3113,
+       "end": 3135
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "try",
+   "from": 3155,
+   "durationInFrames": 219,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Trying it takes one tap. A test wallet, funded in seconds. Nothing to install.",
+     "file": "audio/vo/try_0.mp3",
+     "startFrame": 3163,
+     "durationFrames": 200,
+     "words": [
+      {
+       "word": "Trying",
+       "start": 3163,
+       "end": 3174
+      },
+      {
+       "word": "it",
+       "start": 3176,
+       "end": 3178
+      },
+      {
+       "word": "takes",
+       "start": 3179,
+       "end": 3189
+      },
+      {
+       "word": "one",
+       "start": 3193,
+       "end": 3200
+      },
+      {
+       "word": "tap.",
+       "start": 3201,
+       "end": 3215
+      },
+      {
+       "word": "A",
+       "start": 3227,
+       "end": 3230
+      },
+      {
+       "word": "test",
+       "start": 3234,
+       "end": 3244
+      },
+      {
+       "word": "wallet,",
+       "start": 3246,
+       "end": 3260
+      },
+      {
+       "word": "funded",
+       "start": 3262,
+       "end": 3275
+      },
+      {
+       "word": "in",
+       "start": 3278,
+       "end": 3281
+      },
+      {
+       "word": "seconds.",
+       "start": 3284,
+       "end": 3306
+      },
+      {
+       "word": "Nothing",
+       "start": 3318,
+       "end": 3327
+      },
+      {
+       "word": "to",
+       "start": 3329,
+       "end": 3331
+      },
+      {
+       "word": "install.",
+       "start": 3334,
+       "end": 3362
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trade",
+   "from": 3374,
+   "durationInFrames": 321,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Pick a world and a side. The ticket shows the payout, the refund and the fee, and warns you before a thin pool moves against you.",
+     "file": "audio/vo/trade_0.mp3",
+     "startFrame": 3382,
+     "durationFrames": 301,
+     "words": [
+      {
+       "word": "Pick",
+       "start": 3382,
+       "end": 3393
+      },
+      {
+       "word": "a",
+       "start": 3396,
+       "end": 3398
+      },
+      {
+       "word": "world",
+       "start": 3401,
+       "end": 3412
+      },
+      {
+       "word": "and",
+       "start": 3414,
+       "end": 3417
+      },
+      {
+       "word": "a",
+       "start": 3419,
+       "end": 3419
+      },
+      {
+       "word": "side.",
+       "start": 3422,
+       "end": 3436
+      },
+      {
+       "word": "The",
+       "start": 3449,
+       "end": 3453
+      },
+      {
+       "word": "ticket",
+       "start": 3456,
+       "end": 3469
+      },
+      {
+       "word": "shows",
+       "start": 3473,
+       "end": 3482
+      },
+      {
+       "word": "the",
+       "start": 3483,
+       "end": 3485
+      },
+      {
+       "word": "payout,",
+       "start": 3487,
+       "end": 3505
+      },
+      {
+       "word": "the",
+       "start": 3515,
+       "end": 3519
+      },
+      {
+       "word": "refund",
+       "start": 3521,
+       "end": 3538
+      },
+      {
+       "word": "and",
+       "start": 3545,
+       "end": 3553
+      },
+      {
+       "word": "the",
+       "start": 3553,
+       "end": 3556
+      },
+      {
+       "word": "fee,",
+       "start": 3558,
+       "end": 3571
+      },
+      {
+       "word": "and",
+       "start": 3581,
+       "end": 3585
+      },
+      {
+       "word": "warns",
+       "start": 3588,
+       "end": 3596
+      },
+      {
+       "word": "you",
+       "start": 3598,
+       "end": 3602
+      },
+      {
+       "word": "before",
+       "start": 3607,
+       "end": 3618
+      },
+      {
+       "word": "a",
+       "start": 3619,
+       "end": 3620
+      },
+      {
+       "word": "thin",
+       "start": 3622,
+       "end": 3629
+      },
+      {
+       "word": "pool",
+       "start": 3632,
+       "end": 3642
+      },
+      {
+       "word": "moves",
+       "start": 3647,
+       "end": 3655
+      },
+      {
+       "word": "against",
+       "start": 3657,
+       "end": 3668
+      },
+      {
+       "word": "you.",
+       "start": 3670,
+       "end": 3683
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "from": 3695,
+   "durationInFrames": 375,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Pair five ran end to end on devnet. Bots created it, kept its prices coherent, and settled every market from Pyth, with the evidence on chain.",
+     "file": "audio/vo/proof_0.mp3",
+     "startFrame": 3703,
+     "durationFrames": 356,
+     "words": [
+      {
+       "word": "Pair",
+       "start": 3703,
+       "end": 3711
+      },
+      {
+       "word": "five",
+       "start": 3713,
+       "end": 3726
+      },
+      {
+       "word": "ran",
+       "start": 3731,
+       "end": 3739
+      },
+      {
+       "word": "end",
+       "start": 3742,
+       "end": 3750
+      },
+      {
+       "word": "to",
+       "start": 3753,
+       "end": 3757
+      },
+      {
+       "word": "end",
+       "start": 3760,
+       "end": 3767
+      },
+      {
+       "word": "on",
+       "start": 3771,
+       "end": 3775
+      },
+      {
+       "word": "devnet.",
+       "start": 3777,
+       "end": 3796
+      },
+      {
+       "word": "Bots",
+       "start": 3807,
+       "end": 3817
+      },
+      {
+       "word": "created",
+       "start": 3819,
+       "end": 3836
+      },
+      {
+       "word": "it,",
+       "start": 3838,
+       "end": 3849
+      },
+      {
+       "word": "kept",
+       "start": 3857,
+       "end": 3864
+      },
+      {
+       "word": "its",
+       "start": 3866,
+       "end": 3869
+      },
+      {
+       "word": "prices",
+       "start": 3872,
+       "end": 3885
+      },
+      {
+       "word": "coherent,",
+       "start": 3887,
+       "end": 3914
+      },
+      {
+       "word": "and",
+       "start": 3920,
+       "end": 3925
+      },
+      {
+       "word": "settled",
+       "start": 3927,
+       "end": 3941
+      },
+      {
+       "word": "every",
+       "start": 3944,
+       "end": 3953
+      },
+      {
+       "word": "market",
+       "start": 3954,
+       "end": 3965
+      },
+      {
+       "word": "from",
+       "start": 3967,
+       "end": 3972
+      },
+      {
+       "word": "Pyth,",
+       "start": 3976,
+       "end": 3991
+      },
+      {
+       "word": "with",
+       "start": 3999,
+       "end": 4005
+      },
+      {
+       "word": "the",
+       "start": 4006,
+       "end": 4008
+      },
+      {
+       "word": "evidence",
+       "start": 4011,
+       "end": 4027
+      },
+      {
+       "word": "on",
+       "start": 4029,
+       "end": 4034
+      },
+      {
+       "word": "chain.",
+       "start": 4036,
+       "end": 4058
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rounds",
+   "from": 4070,
+   "durationInFrames": 360,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Since then, the bots have opened a live round every thirty minutes, each one three new markets on the pm-AMM, and settled every round that closed.",
+     "file": "audio/vo/rounds_0.mp3",
+     "startFrame": 4078,
+     "durationFrames": 308,
+     "words": [
+      {
+       "word": "Since",
+       "start": 4078,
+       "end": 4088
+      },
+      {
+       "word": "then,",
+       "start": 4089,
+       "end": 4100
+      },
+      {
+       "word": "the",
+       "start": 4104,
+       "end": 4107
+      },
+      {
+       "word": "bots",
+       "start": 4108,
+       "end": 4116
+      },
+      {
+       "word": "have",
+       "start": 4118,
+       "end": 4123
+      },
+      {
+       "word": "opened",
+       "start": 4125,
+       "end": 4136
+      },
+      {
+       "word": "a",
+       "start": 4138,
+       "end": 4138
+      },
+      {
+       "word": "live",
+       "start": 4141,
+       "end": 4149
+      },
+      {
+       "word": "round",
+       "start": 4150,
+       "end": 4158
+      },
+      {
+       "word": "every",
+       "start": 4162,
+       "end": 4170
+      },
+      {
+       "word": "thirty",
+       "start": 4172,
+       "end": 4181
+      },
+      {
+       "word": "minutes,",
+       "start": 4182,
+       "end": 4197
+      },
+      {
+       "word": "each",
+       "start": 4207,
+       "end": 4213
+      },
+      {
+       "word": "one",
+       "start": 4216,
+       "end": 4222
+      },
+      {
+       "word": "three",
+       "start": 4224,
+       "end": 4233
+      },
+      {
+       "word": "new",
+       "start": 4235,
+       "end": 4239
+      },
+      {
+       "word": "markets",
+       "start": 4241,
+       "end": 4256
+      },
+      {
+       "word": "on",
+       "start": 4258,
+       "end": 4262
+      },
+      {
+       "word": "the",
+       "start": 4263,
+       "end": 4265
+      },
+      {
+       "word": "pm-AMM,",
+       "start": 4267,
+       "end": 4297
+      },
+      {
+       "word": "and",
+       "start": 4307,
+       "end": 4312
+      },
+      {
+       "word": "settled",
+       "start": 4314,
+       "end": 4327
+      },
+      {
+       "word": "every",
+       "start": 4332,
+       "end": 4341
+      },
+      {
+       "word": "round",
+       "start": 4343,
+       "end": 4352
+      },
+      {
+       "word": "that",
+       "start": 4355,
+       "end": 4360
+      },
+      {
+       "word": "closed.",
+       "start": 4363,
+       "end": 4386
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "from": 4430,
+   "durationInFrames": 281,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "No new market maker. No admin withdraw. One small escrow on top of PREDICT, where every payout is matched by a burn.",
+     "file": "audio/vo/why_0.mp3",
+     "startFrame": 4438,
+     "durationFrames": 261,
+     "words": [
+      {
+       "word": "No",
+       "start": 4438,
+       "end": 4444
+      },
+      {
+       "word": "new",
+       "start": 4446,
+       "end": 4449
+      },
+      {
+       "word": "market",
+       "start": 4451,
+       "end": 4460
+      },
+      {
+       "word": "maker.",
+       "start": 4462,
+       "end": 4477
+      },
+      {
+       "word": "No",
+       "start": 4483,
+       "end": 4488
+      },
+      {
+       "word": "admin",
+       "start": 4491,
+       "end": 4504
+      },
+      {
+       "word": "withdraw.",
+       "start": 4508,
+       "end": 4531
+      },
+      {
+       "word": "One",
+       "start": 4542,
+       "end": 4549
+      },
+      {
+       "word": "small",
+       "start": 4549,
+       "end": 4557
+      },
+      {
+       "word": "escrow",
+       "start": 4560,
+       "end": 4573
+      },
+      {
+       "word": "on",
+       "start": 4578,
+       "end": 4583
+      },
+      {
+       "word": "top",
+       "start": 4586,
+       "end": 4594
+      },
+      {
+       "word": "of",
+       "start": 4596,
+       "end": 4598
+      },
+      {
+       "word": "PREDICT,",
+       "start": 4601,
+       "end": 4618
+      },
+      {
+       "word": "where",
+       "start": 4625,
+       "end": 4631
+      },
+      {
+       "word": "every",
+       "start": 4632,
+       "end": 4638
+      },
+      {
+       "word": "payout",
+       "start": 4640,
+       "end": 4652
+      },
+      {
+       "word": "is",
+       "start": 4654,
+       "end": 4657
+      },
+      {
+       "word": "matched",
+       "start": 4661,
+       "end": 4670
+      },
+      {
+       "word": "by",
+       "start": 4671,
+       "end": 4675
+      },
+      {
+       "word": "a",
+       "start": 4677,
+       "end": 4678
+      },
+      {
+       "word": "burn.",
+       "start": 4680,
+       "end": 4699
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "from": 4711,
+   "durationInFrames": 309,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Sequitur. If A, then B. Try a live round, free, at onsequitur.vercel.app.",
+     "file": "audio/vo/close_0.mp3",
+     "startFrame": 4719,
+     "durationFrames": 226,
+     "words": [
+      {
+       "word": "Sequitur.",
+       "start": 4719,
+       "end": 4743
+      },
+      {
+       "word": "If",
+       "start": 4748,
+       "end": 4754
+      },
+      {
+       "word": "A,",
+       "start": 4756,
+       "end": 4765
+      },
+      {
+       "word": "then",
+       "start": 4767,
+       "end": 4773
+      },
+      {
+       "word": "B.",
+       "start": 4776,
+       "end": 4784
+      },
+      {
+       "word": "Try",
+       "start": 4793,
+       "end": 4801
+      },
+      {
+       "word": "a",
+       "start": 4803,
+       "end": 4804
+      },
+      {
+       "word": "live",
+       "start": 4806,
+       "end": 4814
+      },
+      {
+       "word": "round,",
+       "start": 4814,
+       "end": 4826
+      },
+      {
+       "word": "free,",
+       "start": 4829,
+       "end": 4844
+      },
+      {
+       "word": "at",
+       "start": 4852,
+       "end": 4857
+      },
+      {
+       "word": "on",
+       "start": 4859,
+       "end": 4862
+      },
+      {
+       "word": "Sequitur",
+       "start": 4865,
+       "end": 4884
+      },
+      {
+       "word": "dot",
+       "start": 4889,
+       "end": 4898
+      },
+      {
+       "word": "vercel",
+       "start": 4901,
+       "end": 4914
+      },
+      {
+       "word": "dot",
+       "start": 4917,
+       "end": 4924
+      },
+      {
+       "word": "app.",
+       "start": 4928,
+       "end": 4945
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

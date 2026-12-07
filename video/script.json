@@ -1,0 +1,184 @@
+{
+  "title": "Sequitur: trade what follows",
+  "model": "eleven_multilingual_v2",
+  "voices": {
+    "narrator": {
+      "name": "Michael Onoja",
+      "id": "lessJP1z7bvQVbfEDaZ9",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.22,
+        "use_speaker_boost": true
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "seconds": 7,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "If the Fed cuts rates, does the S&P close higher? The questions people care about are conditional.",
+          "say": "If the Fed cuts rates, does the S and P close higher? The questions people care about are conditional."
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "seconds": 9,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "But a prediction market prices one event at a time. A market on B blends every world: the one where A happens, and the one where it doesn't."
+        }
+      ]
+    },
+    {
+      "id": "pain",
+      "seconds": 8,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "So you pay for a world you don't believe in. And if A never happens, your money is still on the line."
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "seconds": 4,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Sequitur. Trade what follows."
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "seconds": 10,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "It runs on Solana, on top of the PREDICT pm-AMM, a market maker built for prediction markets. Sequitur adds the condition.",
+          "say": "It runs on Solana, on top of the PREDICT P.M.A.M.M., a market maker built for prediction markets. Sequitur adds the condition."
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "seconds": 8,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Sequitur splits one USDC into two world tokens. One pays out if A happens. The other, if it doesn't."
+        }
+      ]
+    },
+    {
+      "id": "worlds",
+      "seconds": 8,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Each token backs its own market for B. Two live prices for one event, one in each world."
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "seconds": 7,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "The gap between them is the lift: how much the market thinks A moves B. On pair six, seventy points."
+        }
+      ]
+    },
+    {
+      "id": "pmamm",
+      "seconds": 16,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Why the pm-AMM? Worlds mean many thin markets. An order book needs a market maker in every one, and a parimutuel pool shows no price until it closes. The pm-AMM always quotes, and it is built for exactly this: will a price end above a line?",
+          "say": "Why the P.M.A.M.M.? Worlds mean many thin markets. An order book needs a market maker in every one, and a parimutuel pool shows no price until it closes. The P.M.A.M.M. always quotes, and it is built for exactly this: will a price end above a line?"
+        }
+      ]
+    },
+    {
+      "id": "refund",
+      "seconds": 9,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Trade B in the world where A happens, and keep the other token. If A doesn't happen, it redeems one to one. Your stake comes back in full."
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "seconds": 7,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Trying it takes one tap. A test wallet, funded in seconds. Nothing to install."
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "seconds": 10,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Pick a world and a side. The ticket shows the payout, the refund and the fee, and warns you before a thin pool moves against you."
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "seconds": 10,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Pair five ran end to end on devnet. Bots created it, kept its prices coherent, and settled every market from Pyth, with the evidence on chain.",
+          "say": "Pair five ran end to end on devnet. Bots created it, kept its prices coherent, and settled every market from Pith, with the evidence on chain."
+        }
+      ]
+    },
+    {
+      "id": "rounds",
+      "seconds": 12,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Since then, the bots have opened a live round every thirty minutes, each one three new markets on the pm-AMM, and settled every round that closed.",
+          "say": "Since then, the bots have opened a live round every thirty minutes, each one three new markets on the P.M.A.M.M., and settled every round that closed."
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "seconds": 8,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "No new market maker. No admin withdraw. One small escrow on top of PREDICT, where every payout is matched by a burn."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "seconds": 7,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Sequitur. If A, then B. Try a live round, free, at onsequitur.vercel.app.",
+          "say": "Sequitur. If A, then B. Try a live round, free, at on sequitur dot vercel dot app."
+        }
+      ]
+    }
+  ]
+}
