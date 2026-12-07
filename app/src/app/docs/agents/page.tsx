@@ -21,7 +21,7 @@ export default function Agents() {
       lead={
         <>
           <strong>Sequitur runs a Model Context Protocol server at <C>/api/mcp</C>.</strong> An agent such as Claude, Codex,
-          Antigravity, Cursor or your own can list the markets, price a trade against the live pools and prepare it. The trade itself still needs a
+          Cursor, Grok, Antigravity or your own can list the markets, price a trade against the live pools and prepare it. The trade itself still needs a
           person: it executes only when they open the link the agent gives them and sign with their own wallet.
         </>
       }
@@ -38,6 +38,7 @@ export default function Agents() {
           ["Claude Code", <C key="1">{`claude mcp add --transport http sequitur ${MCP_URL}`}</C>],
           ["Claude (web and desktop)", "Settings, Connectors, Add custom connector, then paste the URL"],
           ["Codex (OpenAI)", <C key="c">{`codex mcp add sequitur --url ${MCP_URL}`}</C>],
+          ["Grok (xAI API)", <C key="x">{`"tools": [{ "type": "mcp", "server_label": "sequitur", "server_url": "${MCP_URL}" }]`}</C>],
           ["Antigravity (Google)", <C key="g">{`{ "mcpServers": { "sequitur": { "serverUrl": "${MCP_URL}" } } }`}</C>],
           ["Cursor, Windsurf, others", <C key="3">{`{ "mcpServers": { "sequitur": { "url": "${MCP_URL}" } } }`}</C>],
         ]}

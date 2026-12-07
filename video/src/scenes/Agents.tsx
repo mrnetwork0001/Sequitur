@@ -72,6 +72,17 @@ export const Agents: React.FC = () => {
 
       {agents.map((a, i) => <Agent key={a.name} {...a} top={tops[i]} lit={(i === 3 ? tgWire : wire) > 0.5 ? 1 : 0} />)}
 
+      {/* more MCP clients, without a voice cue: right after the three named agents */}
+      <In at={rel("Antigravity") + 12} y={14} style={{ position: "absolute", left: 140, top: 752, display: "flex", alignItems: "center", gap: 22 }}>
+        <Label size={13}>Also</Label>
+        {[["cursor.svg", "Cursor"], ["grok.svg", "Grok"]].map(([logo, name]) => (
+          <div key={name} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 24, color: C.muted }}>
+            <Img src={staticFile(`logos/${logo}`)} style={{ width: 28, height: 28 }} />{name}
+          </div>
+        ))}
+        <div style={{ fontSize: 24, color: C.faint }}>and any MCP client</div>
+      </In>
+
       {/* the MCP server */}
       <div style={{
         position: "absolute", left: 790, top: 285, width: 460, padding: "28px 30px", boxSizing: "border-box",

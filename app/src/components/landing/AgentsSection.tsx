@@ -31,6 +31,20 @@ export function McpMark({ className }: { className?: string }) {
     </svg>
   );
 }
+export function CursorMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <path fill="currentColor" d={AGENT_PATHS.cursor} />
+    </svg>
+  );
+}
+export function GrokMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <path fill="currentColor" fillRule="evenodd" d={AGENT_PATHS.grok} />
+    </svg>
+  );
+}
 export function AntigravityMark({ className }: { className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
   return <img src="/logos/antigravity.svg" alt="" aria-hidden className={cx("object-contain", className)} />;
@@ -39,6 +53,8 @@ export function AntigravityMark({ className }: { className?: string }) {
 export const AGENTS = [
   { name: "Claude", by: "Anthropic", mark: ClaudeMark },
   { name: "Codex", by: "OpenAI", mark: OpenAIMark },
+  { name: "Cursor", by: "Anysphere", mark: CursorMark },
+  { name: "Grok", by: "xAI", mark: GrokMark },
   { name: "Antigravity", by: "Google", mark: AntigravityMark },
 ] as const;
 
@@ -50,6 +66,18 @@ const SETUP: { id: string; label: string; hint: string; code: string }[] = [
     label: "Antigravity",
     hint: "Agent panel, MCP Servers, Manage, View raw config",
     code: `{\n  "mcpServers": {\n    "sequitur": { "serverUrl": "${MCP_URL}" }\n  }\n}`,
+  },
+  {
+    id: "cursor",
+    label: "Cursor",
+    hint: "~/.cursor/mcp.json, or Settings, MCP, Add new server",
+    code: `{\n  "mcpServers": {\n    "sequitur": { "url": "${MCP_URL}" }\n  }\n}`,
+  },
+  {
+    id: "grok",
+    label: "Grok",
+    hint: "xAI API: add to the request's tools",
+    code: `"tools": [{\n  "type": "mcp",\n  "server_label": "sequitur",\n  "server_url": "${MCP_URL}"\n}]`,
   },
   { id: "claude-app", label: "Claude app", hint: "Settings, Connectors, Add custom connector", code: MCP_URL },
 ];
@@ -74,7 +102,7 @@ function SetupCard() {
     }
   };
   return (
-    <div className="border border-line-strong bg-sheet shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
+    <div className="min-w-0 border border-line-strong bg-sheet shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
       <div className="flex items-center gap-3 border-b border-line px-5 py-3.5">
         <McpMark className="h-[18px] w-[18px] text-fg" />
         <span className="font-mono text-[11px] tracking-[0.12em] text-muted">MCP SERVER · NO KEY · READ-ONLY TOOLS</span>
@@ -116,8 +144,8 @@ export function AgentsSection() {
   return (
     <section id="agents" className="relative scroll-mt-20 border-t border-line bg-sheet/50 py-24">
       <div className="wrap">
-        <Reveal className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start">
-          <div>
+        <Reveal className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start">
+          <div className="min-w-0">
             <Kicker no="New">AI agents · Telegram</Kicker>
             <h2 className="display mt-6 text-[clamp(2.2rem,4.6vw,4rem)]">
               <Words text="Your AI agent trades it." />{" "}
@@ -126,23 +154,27 @@ export function AgentsSection() {
               </span>
             </h2>
             <p className="rv mt-6 max-w-[36rem] text-[16px] leading-relaxed text-muted" style={{ "--d": 3 } as CSSProperties}>
-              Sequitur runs a Model Context Protocol server. Claude, Codex, Antigravity or any MCP client can read the
+              Sequitur runs a Model Context Protocol server. Claude, Codex, Cursor, Grok, Antigravity or any MCP client can read the
               markets, quote a trade and prepare it for your wallet. Nothing moves until you approve it.
             </p>
 
-            <div className="rv mt-9 grid grid-cols-3 gap-px border border-line bg-line" style={{ "--d": 4 } as CSSProperties}>
+            <div className="rv mt-9 grid grid-cols-3 gap-px border border-line bg-line sm:grid-cols-5" style={{ "--d": 4 } as CSSProperties}>
               {AGENTS.map(({ name, by, mark: Mark }) => (
-                <div key={name} className="flex flex-col items-start gap-4 bg-bg p-5 sm:flex-row sm:items-center">
-                  <Mark className="h-10 w-10 shrink-0 text-fg" />
-                  <div className="min-w-0">
-                    <div className="truncate text-[19px] tracking-[-0.02em]">{name}</div>
+                <div key={name} className="flex flex-col items-start gap-3.5 bg-bg p-4">
+                  <Mark className="h-9 w-9 shrink-0 text-fg" />
+                  <div className="min-w-0 max-w-full">
+                    <div className="truncate text-[16px] tracking-[-0.02em]">{name}</div>
                     <div className="font-mono text-[10.5px] tracking-[0.12em] text-faint">{by.toUpperCase()}</div>
                   </div>
                 </div>
               ))}
+              <div className="flex flex-col items-start gap-3.5 bg-bg p-4 sm:hidden">
+                <McpMark className="h-9 w-9 shrink-0 text-faint" />
+                <div className="text-[13px] leading-tight text-muted">Any MCP client</div>
+              </div>
             </div>
             <div className="rv mt-2 font-mono text-[11px] tracking-[0.08em] text-faint" style={{ "--d": 5 } as CSSProperties}>
-              AND ANY OTHER MCP CLIENT: CURSOR, WINDSURF, YOUR OWN
+              AND ANY OTHER MCP CLIENT: WINDSURF, VS CODE, YOUR OWN
             </div>
 
             <ol className="rv mt-9 grid gap-5 sm:grid-cols-3" style={{ "--d": 6 } as CSSProperties}>
@@ -156,7 +188,7 @@ export function AgentsSection() {
             </ol>
           </div>
 
-          <div className="rv flex flex-col gap-4" style={{ "--d": 4 } as CSSProperties}>
+          <div className="rv flex min-w-0 flex-col gap-4" style={{ "--d": 4 } as CSSProperties}>
             <SetupCard />
             <div className="flex flex-wrap gap-3">
               <Link href="/docs/agents" className="inline-flex h-11 items-center gap-2 bg-paper px-5 text-[14px] font-medium text-ink transition-colors hover:opacity-90">
@@ -195,7 +227,7 @@ export function AgentsPill() {
         ))}
       </span>
       <span className="truncate">
-        <span className="text-fg">New:</span> trade from Claude, Codex or Antigravity over MCP
+        <span className="text-fg">New:</span> trade from Claude, Codex, Cursor, Grok or Antigravity over MCP
       </span>
       <span aria-hidden className="text-faint transition-transform group-hover:translate-x-0.5">→</span>
     </a>
