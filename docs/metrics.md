@@ -35,7 +35,7 @@ Nine browser test wallets are listed under `test` in the same file, each with wh
 
 ## Latest count
 
-Read from devnet on 2026-12-07 at 18:04 UTC.
+Read from devnet on 2026-12-07 at 18:38 UTC.
 
 | | Count |
 | --- | --- |
