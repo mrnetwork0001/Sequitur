@@ -15,10 +15,13 @@ Built for the Solana Perps & Prediction Markets Hackathon (December 2026), PREDI
 | --- | --- |
 | **Status** | Devnet only. Test tokens with no value. Not audited. |
 | **App** | [onsequitur.vercel.app](https://onsequitur.vercel.app) |
-| **Demo video** | `<VIDEO_URL>` |
+| **Demo video (3 min)** | [youtube.com/watch?v=IoES4ImRyOU](https://www.youtube.com/watch?v=IoES4ImRyOU) |
+| **Technical walkthrough (5 min)** | [youtube.com/watch?v=vwUiaVV-P20](https://www.youtube.com/watch?v=vwUiaVV-P20) |
 | **Escrow program (devnet)** | [`7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp`](https://explorer.solana.com/address/7ZXCxKLZTTPnto5Z4YmLv3vgogFAYEiVhshawoMzzFKp?cluster=devnet) |
-| **Code** | Private GitHub repo `mrnetwork0001/Sequitur`, access on request |
-| **Docs** | [onsequitur.vercel.app/docs](https://onsequitur.vercel.app/docs) (11 pages, also in this repo under `app/src/app/docs`) |
+| **Code** | [github.com/mrnetwork0001/Sequitur](https://github.com/mrnetwork0001/Sequitur) |
+| **Docs** | [onsequitur.vercel.app/docs](https://onsequitur.vercel.app/docs) (13 pages, also in this repo under `app/src/app/docs`) |
+| **AI agents (MCP)** | `https://onsequitur.vercel.app/api/mcp`, see [docs/agents](https://onsequitur.vercel.app/docs/agents) |
+| **Telegram** | [@OnSequiturBot](https://t.me/OnSequiturBot): live rounds, alerts and the app inside Telegram, signed in the Solflare app |
 
 **Judges, start here.** Open [onsequitur.vercel.app/markets/5](https://onsequitur.vercel.app/markets/5): a pair that ran end to end on devnet with no manual step. The resolver bot's key created it, the keeper bot kept it coherent, and every market settled from Pyth prices ([transactions below](#a-real-run-pair-5-end-to-end)). No wallet is needed to read it. Then open the landing page: when the bots are funded, a **live round** card shows a pair that settles within minutes, and its **Try a live round, free** link (`/markets/<id>?try=1`) connects a browser test wallet and funds it from the faucet in one tap. AI agents can trade it too: Claude, Codex, Cursor, Grok or Antigravity connect to the [MCP server](#ai-agents-mcp) and prepare a trade that the person signs, and [@OnSequiturBot](https://t.me/OnSequiturBot) brings rounds and signing (Solflare app) into Telegram.
 

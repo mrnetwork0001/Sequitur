@@ -1,39 +1,41 @@
 {
- "readAt": "2026-12-07T07:39:54.552Z",
+ "readAt": "2026-12-07T18:07:46.936Z",
  "cluster": "devnet",
  "note": "Devnet, test USDC. Volume is the USDC leg of each swap (collateral, incl. cA world tokens, which are 1:1 USDC). Fees are the pm-AMM's 2% on that leg.",
- "pairs": 48,
- "markets": 150,
- "marketsCreatedSeen": 150,
- "liquidityDeposits": 150,
- "liquidityUsdc": 35270,
+ "pairs": 70,
+ "markets": 216,
+ "marketsCreatedSeen": 216,
+ "liquidityDeposits": 216,
+ "liquidityUsdc": 52870,
  "window": {
   "first": "2026-12-05T23:37:26.000Z",
-  "last": "2026-12-07T07:28:31.000Z"
+  "last": "2026-12-07T16:55:15.000Z"
  },
  "total": {
-  "swaps": 26,
-  "buys": 20,
+  "swaps": 31,
+  "buys": 25,
   "sells": 6,
-  "txs": 26,
-  "wallets": 10,
-  "volumeUsdc": 1595.36,
-  "feesUsdc": 31.91
+  "txs": 31,
+  "wallets": 13,
+  "volumeUsdc": 1638.4,
+  "feesUsdc": 32.77
  },
  "rules": "A swap is a PREDICT swap instruction on a market linked by a Sequitur pair. It is team activity if the signer is in data/team-wallets.json or the transaction carries a sequitur: memo; every other signer is an outside wallet.",
  "memoTaggedSwaps": 12,
  "bots": {
-  "swaps": 26,
-  "buys": 20,
+  "swaps": 30,
+  "buys": 24,
   "sells": 6,
-  "txs": 26,
-  "wallets": 10,
-  "volumeUsdc": 1595.36,
-  "feesUsdc": 31.91,
+  "txs": 30,
+  "wallets": 12,
+  "volumeUsdc": 1629.36,
+  "feesUsdc": 32.59,
   "byBot": {
    "keeper": 12
   },
   "teamTestSwaps": {
+   "CgJsuTQtvR4UpJsYnxEdcLRvQwBcTQ3KT3DHVwYjp3j3": 2,
+   "HEjbKbNUFHfY1Wexcis56BqAfg3hphCjU5NsuRsuTSC3": 2,
    "FvYXhxYcsLPniYFwBGyhUgUYHWSSN5Cw1vy9eiYjqHHv": 1,
    "73kH2DvEneVJkaGpT9RkcBJhvxmP6wx61GLFb9YPQ7BQ": 1,
    "HohxS59q7fbX71eFResf81ARUZVPncUCPS8qL51YQcK": 1,
@@ -46,13 +48,19 @@
   }
  },
  "people": {
-  "swaps": 0,
-  "buys": 0,
+  "swaps": 1,
+  "buys": 1,
   "sells": 0,
-  "txs": 0,
-  "wallets": 0,
-  "volumeUsdc": 0,
-  "feesUsdc": 0,
-  "perWallet": {}
+  "txs": 1,
+  "wallets": 1,
+  "volumeUsdc": 9.04,
+  "feesUsdc": 0.18,
+  "perWallet": {
+   "5dtumTG7NEK5LbQZdjqeZwDgF8WMEvxsMbtTE2W5S48i": {
+    "swaps": 1,
+    "first": "2026-12-07T09:35:04.000Z",
+    "last": "2026-12-07T09:35:04.000Z"
+   }
+  }
  }
 }
