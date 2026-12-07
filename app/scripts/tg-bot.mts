@@ -7,8 +7,9 @@
 //
 //   TELEGRAM_BOT_TOKEN=<from @BotFather> npx tsx scripts/tg-bot.mts
 // Optional: SEQUITUR_APP_URL (default https://onsequitur.vercel.app),
-//           TG_STATE_FILE (default ./.tg-bot-state.json).
-import { readFileSync, renameSync, writeFileSync } from "node:fs";
+//           TG_STATE_FILE (default ./.tg-bot-state.json),
+//           TG_DEMO_VIDEO (an mp4 under 50 MB: the demo film, sent on /start and /demo).
+import { existsSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN ?? "";
@@ -20,6 +21,7 @@ if (!PREVIEW && !/^\d+:[A-Za-z0-9_-]{30,}$/.test(TOKEN)) {
 }
 const APP = (process.env.SEQUITUR_APP_URL || "https://onsequitur.vercel.app").replace(/\/$/, "");
 const STATE_FILE = resolve(process.env.TG_STATE_FILE || ".tg-bot-state.json");
+const DEMO_VIDEO = process.env.TG_DEMO_VIDEO ? resolve(process.env.TG_DEMO_VIDEO) : "";
 const ROUND_EVERY_MS = 20_000;
 const WATCH_EVERY_MS = 60_000;
 const MAX_WALLETS = 3;
@@ -47,6 +49,8 @@ interface State {
   /** wallet -> pair id -> last seen */
   marks: Record<string, Record<string, WalletMark>>;
   seeded: boolean;
+  /** Telegram's file id for the uploaded demo film, and which file it was (size:mtime). */
+  demo?: { fileId: string; key: string };
 }
 
 function loadState(): State {
@@ -105,6 +109,37 @@ async function send(chatId: number | string, text: string, buttons: Button[][] =
     link_preview_options: { is_disabled: true },
     ...(buttons.length ? { reply_markup: { inline_keyboard: buttons } } : {}),
   });
+}
+
+const DEMO_CAPTION =
+  "<b>Sequitur in under three minutes.</b> Conditional markets on Solana: trade B only in the world where A happens, " +
+  "and get your stake back if it doesn't. Live rounds every 30 minutes, and AI agents (Claude, Codex, Antigravity) can prepare trades over MCP for you to sign.";
+
+/** Sends the demo film. The first send uploads it; later sends reuse Telegram's file id. */
+async function sendDemo(chatId: number | string, chatType: string) {
+  const buttons = { inline_keyboard: [[open("Try a live round", "r", chatType)]] };
+  if (PREVIEW) return console.log(`[video ${DEMO_VIDEO || "(TG_DEMO_VIDEO not set)"}]\n${DEMO_CAPTION}\n${"-".repeat(40)}`);
+  if (!DEMO_VIDEO || !existsSync(DEMO_VIDEO)) return send(chatId, `The demo film is on the site: ${APP}`);
+  const st = statSync(DEMO_VIDEO);
+  const key = `${st.size}:${Math.round(st.mtimeMs)}`;
+  const common = { chat_id: String(chatId), caption: DEMO_CAPTION, parse_mode: "HTML", supports_streaming: "true" };
+  if (state.demo?.key === key) {
+    return tg("sendVideo", { ...common, video: state.demo.fileId, reply_markup: buttons });
+  }
+  await tg("sendChatAction", { chat_id: chatId, action: "upload_video" }).catch(() => {});
+  const form = new FormData();
+  for (const [k, v] of Object.entries(common)) form.append(k, v);
+  form.append("width", "1280");
+  form.append("height", "720");
+  form.append("reply_markup", JSON.stringify(buttons));
+  form.append("video", new Blob([readFileSync(DEMO_VIDEO)], { type: "video/mp4" }), "sequitur-demo.mp4");
+  const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendVideo`, { method: "POST", body: form });
+  const json = (await res.json()) as { ok: boolean; description?: string; result?: { video?: { file_id: string } } };
+  if (!json.ok) throw new Error(`sendVideo: ${json.description}`);
+  if (json.result?.video?.file_id) {
+    state.demo = { fileId: json.result.video.file_id, key };
+    save();
+  }
 }
 
 // ---------------------------------------------------------------- Sequitur data
@@ -214,14 +249,19 @@ const HELP = [
   "/watch &lt;wallet&gt;  tell me when a position settles or can be collected",
   "/unwatch  stop watching",
   "/positions  your watched wallets' positions",
+  "/demo  the three-minute demo film",
+  "",
+  `AI agents: Claude, Codex or Antigravity can read markets and prepare trades over MCP at ${APP}/api/mcp. You still sign.`,
   "",
   "Trades open in the Sequitur app inside Telegram and are signed in your own wallet (Solflare, or a free test wallet). This runs on Solana devnet with test USDC.",
 ].join("\n");
 
-async function cmdStart(chatId: number, chatType: string) {
+async function cmdStart(chatId: number, chatType: string, withDemo = false) {
+  if (withDemo) await sendDemo(chatId, chatType).catch((e) => log("demo", (e as Error).message));
   await send(chatId, HELP, [
     [open("Open Sequitur", null, chatType)],
     [{ text: "Live round", callback_data: "round" }, { text: "Markets", callback_data: "markets" }],
+    [{ text: "Watch the demo", callback_data: "demo" }],
   ]);
 }
 
@@ -313,6 +353,7 @@ async function handle(update: Update) {
     if (!chatId) return;
     if (q.data === "round") return cmdRound(chatId, chatType);
     if (q.data === "markets") return cmdMarkets(chatId, chatType);
+    if (q.data === "demo") return sendDemo(chatId, chatType);
     return;
   }
   const m = update.message;
@@ -325,7 +366,9 @@ async function handle(update: Update) {
   switch (cmd) {
     case "/start":
       if (/^m\d+$/.test(arg)) return send(chatId, "Open it here:", [[open(`Pair #${arg.slice(1)}`, arg, chatType)]]);
-      return cmdStart(chatId, chatType);
+      return cmdStart(chatId, chatType, true);
+    case "/demo":
+      return sendDemo(chatId, chatType);
     case "/help":
       return cmdStart(chatId, chatType);
     case "/round":
@@ -448,6 +491,7 @@ async function main() {
       { command: "watch", description: "Watch a wallet's positions" },
       { command: "positions", description: "Watched wallets' positions" },
       { command: "unwatch", description: "Stop watching" },
+      { command: "demo", description: "The three-minute demo film" },
       { command: "help", description: "What this bot does" },
     ],
   });

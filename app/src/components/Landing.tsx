@@ -21,6 +21,7 @@ import { useLivePairs } from "./landing/useLivePairs";
 import { useRounds } from "../hooks/useRounds";
 import { LiveRoundCard, LiveTicker, tryHref } from "./LiveRound";
 import { AutopilotSection } from "./landing/AutopilotSection";
+import { AgentsPill, AgentsSection } from "./landing/AgentsSection";
 import { Art } from "./Art";
 import type { ArtName } from "../lib/art";
 import { ThemeToggle } from "./ThemeToggle";
@@ -60,6 +61,7 @@ function LineLink({ href, children, className }: { href: string; children: React
 }
 
 const SECTIONS = [
+  ["#agents", "AI agents"],
   ["#mechanism", "Mechanism"],
   ["#worlds", "Two worlds"],
   ["#payoffs", "Payoffs"],
@@ -292,7 +294,10 @@ function Hero({ live, rounds }: { live: ReturnType<typeof useLivePairs>; rounds:
               </>
             )}
           </div>
-          <div className="rv mt-14 grid max-w-[40rem] grid-cols-2 gap-y-6 border-t border-line pt-6 sm:grid-cols-4" style={{ "--d": 8 } as CSSProperties}>
+          <div className="rv mt-6" style={{ "--d": 7 } as CSSProperties}>
+            <AgentsPill />
+          </div>
+          <div className="rv mt-12 grid max-w-[40rem] grid-cols-2 gap-y-6 border-t border-line pt-6 sm:grid-cols-4" style={{ "--d": 8 } as CSSProperties}>
             {[
               ["100%", "refund if your condition fails"],
               ["1 tx", "split + swap, signed once"],
@@ -1067,6 +1072,7 @@ export function Landing() {
       <Hero live={live} rounds={rounds} />
       <LedgerStrip live={live} />
       <BuiltOn />
+      <AgentsSection />
       <Gap />
       <Mechanism />
       <WorldsSection worlds={worlds} setWorlds={setWorlds} presets={live.open} />
