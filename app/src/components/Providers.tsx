@@ -5,6 +5,9 @@ import { ConnectionProvider, WalletProvider, useConnection, useWallet } from "@s
 import { SequiturWalletModalProvider } from "./WalletKit";
 import { PhantomWalletAdapter, SolflareWalletAdapter } from "@solana/wallet-adapter-wallets";
 import { TestWalletAdapter } from "../lib/test-wallet";
+import { inTelegram } from "../lib/tg/client";
+import { TelegramSolflareAdapter } from "../lib/tg/solflare-adapter";
+import { TelegramBridge } from "./tg/TelegramBridge";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import type { PublicKey } from "@solana/web3.js";
 import "@solana/wallet-adapter-react-ui/styles.css";
@@ -157,20 +160,21 @@ function ActivityProvider({ children }: { children: ReactNode }) {
 // ---------------------------------------------------------------- root
 
 export function Providers({ children }: { children: ReactNode }) {
-  const wallets = useMemo(
-    () => [
-      new PhantomWalletAdapter(),
-      new SolflareWalletAdapter(),
-      ...(DEMO_FEATURES ? [new TestWalletAdapter()] : []),
-    ],
-    []
-  );
+  const wallets = useMemo(() => {
+    const test = DEMO_FEATURES ? [new TestWalletAdapter()] : [];
+    // Inside the Telegram Mini App there is no extension: Solflare's mobile app, through deeplinks.
+    if (inTelegram()) return [new TelegramSolflareAdapter(new SolflareWalletAdapter().icon), ...test];
+    return [new PhantomWalletAdapter(), new SolflareWalletAdapter(), ...test];
+  }, []);
   return (
     <ConnectionProvider endpoint={RPC_URL} config={{ commitment: "confirmed" }}>
       <WalletProvider wallets={wallets} autoConnect>
         <SequiturWalletModalProvider>
           <ActivityProvider>
-            <MarketDataProvider>{children}</MarketDataProvider>
+            <MarketDataProvider>
+              {children}
+              <TelegramBridge />
+            </MarketDataProvider>
           </ActivityProvider>
         </SequiturWalletModalProvider>
       </WalletProvider>

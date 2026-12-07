@@ -11,6 +11,7 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { WalletModalContext } from "@solana/wallet-adapter-react-ui";
 import { WalletReadyState, type WalletName } from "@solana/wallet-adapter-base";
 import { CLUSTER, explorerTx } from "../lib/config";
+import { SOLFLARE_APP, inTelegram, openExternal, solflareBrowseLink } from "../lib/tg/client";
 import { useActivity, type Activity } from "./Providers";
 import { openShareCard } from "./ShareCard";
 import { ForkGlyph } from "./Logo";
@@ -76,6 +77,7 @@ function WalletIcon({ name, icon }: { name: string; icon: string }) {
 
 function ConnectModal({ onClose }: { onClose: () => void }) {
   const { wallets, select } = useWallet();
+  const telegram = inTelegram();
   const list = useMemo(() => {
     const rank = (s: WalletReadyState) => (s === WalletReadyState.Installed ? 0 : s === WalletReadyState.Loadable ? 1 : 2);
     return [...wallets].sort((a, b) => rank(a.readyState) - rank(b.readyState));
@@ -106,7 +108,8 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
         {list.map((w, i) => {
           const name = w.adapter.name;
           const burner = isTestWallet(name);
-          const status =
+          const mobileApp = name === SOLFLARE_APP;
+          const status = mobileApp ? "Mobile app" :
             w.readyState === WalletReadyState.Installed
               ? "Detected"
               : w.readyState === WalletReadyState.Loadable
@@ -125,7 +128,7 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
                 <span className="min-w-0">
                   <span className="block text-[14.5px] text-fg">{burner ? "Test wallet" : name}</span>
                   <span className="block text-[11.5px] text-faint">
-                    {burner ? `Free, no install · key saved in this browser · ${CLUSTER} only` : w.readyState === WalletReadyState.Installed ? "Browser extension" : w.readyState === WalletReadyState.Loadable ? "Web wallet or extension" : "Not installed · opens the wallet’s site"}
+                    {burner ? `Free, no install · key saved in this browser · ${CLUSTER} only` : mobileApp ? "Approve each step in the Solflare app" : w.readyState === WalletReadyState.Installed ? "Browser extension" : w.readyState === WalletReadyState.Loadable ? "Web wallet or extension" : "Not installed · opens the wallet’s site"}
                   </span>
                 </span>
                 <span
@@ -142,6 +145,16 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
           );
         })}
       </ul>
+      {telegram && (
+        <button
+          type="button"
+          onClick={() => openExternal(solflareBrowseLink(window.location.origin + window.location.pathname))}
+          className="w-full border-t border-line px-6 py-3.5 text-left transition-colors hover:bg-raised"
+        >
+          <span className="block text-[14px] text-fg">Or open Sequitur inside Solflare</span>
+          <span className="block text-[11.5px] text-faint">Leaves Telegram for the Solflare app&apos;s own browser, where it connects as usual</span>
+        </button>
+      )}
       <div className="border-t border-line px-6 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
         Solana · {CLUSTER}
       </div>
