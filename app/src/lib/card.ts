@@ -16,12 +16,19 @@ export * from "./card-shared";
 
 const LEGS: CardLeg[] = ["bAYes", "bANo", "bNAYes", "bNANo", "cYes", "cNo"];
 
-/** The leg with the largest amount ever bought; escrow legs only if nothing else was traded. */
-function mainLeg(events: WalletEvent[]): CardLeg {
+const worldOf = (l: CardLeg) => (l === "bAYes" || l === "bANo" ? "a" : l === "bNAYes" || l === "bNANo" ? "n" : null);
+
+/**
+ * The leg with the largest amount ever bought; escrow legs only if nothing else was traded.
+ * Once A has resolved, a wallet that traded both worlds is described by its bet in the world that happened:
+ * the other world's stake came back, so calling the whole position "refunded" would hide a real result.
+ */
+function mainLeg(events: WalletEvent[], happened: "a" | "n" | null): CardLeg {
   const bought = new Map<CardLeg, number>();
   for (const e of events) for (const l of LEGS) if ((e.legs[l] ?? 0) > 0) bought.set(l, (bought.get(l) ?? 0) + (e.legs[l] ?? 0));
   const ranked = [...bought].sort((a, b) => b[1] - a[1]);
-  return (ranked.find(([l]) => l !== "cYes" && l !== "cNo") ?? ranked[0])?.[0] ?? "cYes";
+  const inHappened = happened ? ranked.find(([l]) => worldOf(l) === happened) : undefined;
+  return (inHappened ?? ranked.find(([l]) => l !== "cYes" && l !== "cNo") ?? ranked[0])?.[0] ?? "cYes";
 }
 
 /** Probability of the leg paying out, from one set of prices. */
@@ -62,9 +69,9 @@ export async function loadCard(walletAddress: string, pairId: number, connection
   const { pairs, series } = computePnl([view], current, events, new Map([[pairId, snaps]]), now);
   const p = pairs[0];
 
-  const leg = mainLeg(events);
-  const world = leg === "bAYes" || leg === "bANo" ? "a" : leg === "bNAYes" || leg === "bNANo" ? "n" : null;
   const aOutcome = view.a.resolved ? (view.a.winningSide === 1 ? "yes" : "no") : null;
+  const leg = mainLeg(events, aOutcome === "yes" ? "a" : aOutcome === "no" ? "n" : null);
+  const world = worldOf(leg);
 
   const cost = (p.netCost + p.received) / 1e6;
   const pnl = p.pnl / 1e6;
