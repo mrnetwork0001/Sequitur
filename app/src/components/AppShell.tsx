@@ -16,6 +16,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { StatusMark } from "./glyphs";
 import { TxModal, WalletButton } from "./WalletKit";
 import { ShareCardHost } from "./ShareCard";
+import { Tour, TourButton } from "./Tour";
 import { Button, cx } from "./ui";
 
 
@@ -31,7 +32,7 @@ function Faucet() {
   const { available, busy, claim } = useFaucet();
   if (!available) return null;
   return (
-    <Button size="sm" variant="ghost" onClick={claim} disabled={busy}>
+    <Button size="sm" variant="ghost" className="whitespace-nowrap" onClick={claim} disabled={busy}>
       {busy ? <StatusMark state="pending" /> : null}
       Get test USDC
     </Button>
@@ -92,6 +93,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Link
                   key={n.href}
                   href={n.href}
+                  data-tour={n.href === "/docs" ? "nav-docs" : undefined}
                   className={cx(
                     "relative px-2.5 py-1.5 text-[13px]",
                     active
@@ -104,16 +106,23 @@ export function AppShell({ children }: { children: ReactNode }) {
               );
             })}
           </nav>
-          <div className="flex items-center justify-self-end gap-3">
+          <div data-tour="wallet" className="flex items-center justify-self-end gap-3">
             <NetworkSwitch />
             {usdc !== null && (
-              <span className="text-[12px] text-muted tabular-nums phone:hidden">
-                {usd(usdc)} <span className="text-faint">USDC</span>
-                {sol !== null && <span className="ml-2 text-faint">{sol.toFixed(3)} SOL</span>}
+              <span className="flex flex-col items-end whitespace-nowrap tabular-nums leading-[1.25] phone:hidden">
+                <span className="text-[12.5px] text-fg">
+                  {usd(usdc)} <span className="text-faint">USDC</span>
+                </span>
+                {sol !== null && (
+                  <span className="text-[11px] text-muted">
+                    {sol.toFixed(3)} <span className="text-faint">SOL</span>
+                  </span>
+                )}
               </span>
             )}
             <span className="contents phone:hidden">
               <Faucet />
+              <TourButton />
               <ThemeToggle />
             </span>
             <WalletButton />
@@ -131,6 +140,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <ActivityFeed />
       <TxModal />
       <ShareCardHost />
+      <Tour />
     </div>
   );
 }

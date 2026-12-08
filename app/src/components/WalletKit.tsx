@@ -197,7 +197,7 @@ export function WalletButton() {
         type="button"
         onClick={() => modal.setVisible(true)}
         disabled={connecting}
-        className="inline-flex h-8 items-center bg-paper px-3.5 text-[12.5px] font-medium text-ink transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="inline-flex h-8 shrink-0 whitespace-nowrap items-center bg-paper px-3.5 text-[12.5px] font-medium text-ink transition-opacity hover:opacity-90 disabled:opacity-60"
       >
         {connecting ? "Connecting…" : "Connect wallet"}
       </button>
@@ -212,9 +212,9 @@ export function WalletButton() {
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="inline-flex h-8 items-center gap-2 border border-line-strong px-3 font-mono text-[11.5px] text-fg transition-colors hover:border-muted"
+        className="inline-flex h-8 shrink-0 whitespace-nowrap items-center gap-2 border border-line-strong px-3 font-mono text-[11.5px] text-fg transition-colors hover:border-muted"
       >
-        <span className="h-1.5 w-1.5 bg-yes" />
+        <span className="h-1.5 w-1.5 shrink-0 bg-yes" />
         {addr.slice(0, 4)}…{addr.slice(-4)}
       </button>
       {open && (

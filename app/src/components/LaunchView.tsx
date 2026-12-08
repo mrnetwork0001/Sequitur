@@ -345,7 +345,7 @@ export function LaunchView() {
           )}
         </div>
 
-        <Panel title="Condition · A">
+        <Panel title="Condition · A" tour="launch-a">
           <div className="space-y-3">
             <Segmented
               className="w-fit max-w-full phone:w-full phone:!grid-cols-1"
@@ -457,7 +457,7 @@ export function LaunchView() {
       </div>
 
       <div className="space-y-4 lg:sticky lg:top-[calc(4rem+var(--net-bar,0px))] lg:self-start">
-        <Panel title="Summary">
+        <Panel title="Summary" tour="launch-summary">
           <div className="text-[12.5px]">
             {form.aMode === "new" && <Row label="Market A liquidity" value={usd(seedA)} />}
             {form.aMode === "pyth" && <Row label="Market A liquidity" value="Seeded by the resolver" tone="muted" />}

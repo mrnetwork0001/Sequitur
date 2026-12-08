@@ -13,15 +13,18 @@ export function Panel({
   children,
   className,
   bodyClassName,
+  tour,
 }: {
   title?: ReactNode;
   actions?: ReactNode;
   children: ReactNode;
   className?: string;
   bodyClassName?: string;
+  /** Marks the panel as a stop on the guided tour. */
+  tour?: string;
 }) {
   return (
-    <section className={cx("border border-line bg-panel", className)}>
+    <section data-tour={tour} className={cx("border border-line bg-panel", className)}>
       {(title || actions) && (
         <header className="flex h-10 items-center justify-between border-b border-line px-4">
           <h2 className="font-mono text-[10.5px] font-normal uppercase tracking-[0.14em] text-muted">{title}</h2>

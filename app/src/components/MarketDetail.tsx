@@ -192,7 +192,7 @@ export function MarketDetail({ pairId }: { pairId: number }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-x-6 gap-y-3 border border-line bg-panel px-4 py-3 sm:grid-cols-4 lg:grid-cols-7">
+      <div data-tour="stats" className="grid grid-cols-2 gap-x-6 gap-y-3 border border-line bg-panel px-4 py-3 sm:grid-cols-4 lg:grid-cols-7">
         <Stat label="P(A)" value={pct(v.prices.pA)} />
         <Stat label="B if A" value={pct(v.prices.pBGivenA)} />
         <Stat label="B if not A" value={pct(v.prices.pBGivenNotA)} />
@@ -204,7 +204,7 @@ export function MarketDetail({ pairId }: { pairId: number }) {
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-4">
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div data-tour="worlds" className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <Panel title="B in each world">
               <WorldBars v={v} />
             </Panel>

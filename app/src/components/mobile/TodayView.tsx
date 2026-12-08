@@ -193,7 +193,7 @@ export function TodayView() {
         </span>
       </header>
 
-      {card}
+      <div data-tour="today-card">{card}</div>
 
       {publicKey && positions.length > 0 && <LiveRoundBanner data={rounds.data} now={rounds.now} connected />}
 

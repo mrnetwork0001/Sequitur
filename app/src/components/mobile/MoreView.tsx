@@ -1,6 +1,7 @@
 "use client";
 
 // Phone "More": everything the desktop header, footer and wallet menu carry, as plain rows.
+import { TourGlyph, startTour } from "../Tour";
 import Link from "next/link";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
@@ -64,6 +65,7 @@ export function MoreView() {
         )}
       </RowGroup>
 
+      <div data-tour="more-do">
       <RowGroup title="Do">
         <ListRow href="/launch" icon={<NavGlyph name="launch" />} title="Launch a pair" line="Pair two events, or condition on a Pyth price" />
         {faucet.available && (
@@ -82,8 +84,12 @@ export function MoreView() {
           line={theme === "dark" ? "Dark. Tap for light." : "Light. Tap for dark."}
         />
       </RowGroup>
+      </div>
 
       <RowGroup title="Learn">
+        <div data-tour="tour-row">
+          <ListRow onClick={startTour} icon={<TourGlyph />} title="Take the tour" line="A one minute walk through the app" />
+        </div>
         <ListRow href="/" icon={<NavGlyph name="today" />} title="How Sequitur works" line="Two worlds, one stake, a full refund if A misses" />
         <ListRow href="/docs" icon={<Mark>Doc</Mark>} title="Docs" line="Every route, fee, limit and how to self-host" />
         <ListRow href="/#autopilot" icon={<NavGlyph name="markets" />} title="Autopilot" line="The keeper and the Pyth resolver, live" />

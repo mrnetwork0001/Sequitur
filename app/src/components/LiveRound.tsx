@@ -172,6 +172,7 @@ export function LiveRoundBanner({ data, now, connected, className, children }: {
   return (
     <Link
       href={connected ? `/markets/${r.pairId}` : tryHref(r.pairId)}
+      data-tour="live-round"
       className={cx(
         "press group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border border-line-strong bg-sheet px-4 py-3 transition-colors hover:border-muted",
         className

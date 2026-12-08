@@ -67,7 +67,7 @@ export function PortfolioView() {
 
   if (!publicKey) {
     return (
-      <Panel>
+      <Panel tour="portfolio">
         <Empty title="Connect a wallet to see your positions">
           <Button variant="primary" className="mt-3" onClick={() => setVisible(true)}>
             Connect wallet
@@ -107,7 +107,7 @@ export function PortfolioView() {
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-x-6 gap-y-3 border border-line bg-panel px-4 py-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div data-tour="portfolio" className="grid grid-cols-2 gap-x-6 gap-y-3 border border-line bg-panel px-4 py-3 sm:grid-cols-3 lg:grid-cols-6">
         <Stat label="Position value" value={usd(total)} />
         <Stat
           label="Total P&L"

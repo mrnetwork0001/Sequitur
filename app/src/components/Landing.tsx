@@ -284,7 +284,7 @@ function Hero({ live, rounds }: { live: ReturnType<typeof useLivePairs>; rounds:
           <div className="rv mt-10 flex flex-wrap gap-3" style={{ "--d": 6 } as CSSProperties}>
             {round ? (
               <>
-                <PaperLink href={tryHref(round.pairId)}>Try a live round, free</PaperLink>
+                <PaperLink href={`${tryHref(round.pairId)}&tour=1`}>Try a live round, free</PaperLink>
                 <LineLink href="/markets">Browse markets</LineLink>
               </>
             ) : (

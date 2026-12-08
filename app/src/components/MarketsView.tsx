@@ -110,7 +110,7 @@ export function MarketsView() {
 
       <LiveRoundBanner data={rounds.data} now={rounds.now} connected={connected} />
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div data-tour="filters" className="flex flex-wrap items-center gap-3">
         <Segmented
           className="w-[420px] max-w-full"
           value={filter}
@@ -134,7 +134,7 @@ export function MarketsView() {
       </div>
 
       {/* Phones: one card per pair with the numbers under the titles, no sideways scrolling. */}
-      <div className="divide-y divide-line border border-line bg-panel desk:hidden">
+      <div data-tour="pairs" className="divide-y divide-line border border-line bg-panel desk:hidden">
         {views === null && Array.from({ length: 3 }).map((_, i) => <div key={i} className="m-3 h-24 animate-pulse bg-raised" />)}
         {rows.map((v) => (
           <Link key={v.pair.pairId} href={`/markets/${v.pair.pairId}`} className="press block px-3.5 py-3.5">
@@ -186,7 +186,7 @@ export function MarketsView() {
         )}
       </div>
 
-      <div className="overflow-x-auto border border-line bg-panel phone:hidden">
+      <div data-tour="pairs" className="overflow-x-auto border border-line bg-panel phone:hidden">
         <table className="w-full min-w-[980px] border-collapse text-left">
           <thead>
             <tr className="border-b border-line font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
